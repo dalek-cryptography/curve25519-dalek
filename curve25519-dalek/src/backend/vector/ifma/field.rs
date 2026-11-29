@@ -18,7 +18,7 @@
 use crate::backend::vector::packed_simd::u64x4;
 use core::ops::{Add, Mul, Neg};
 
-use crate::backend::serial::u64::field::FieldElement51;
+use crate::backend::serial::u64::field::{FieldElement51, p_times};
 
 use curve25519_dalek_derive::unsafe_target_feature;
 
@@ -173,10 +173,18 @@ impl F51x4Unreduced {
         tmp1 + tmp2
     }
 
+    /// Computes 32p - self, limb by limb, without reducing.
+    ///
+    /// # Requires
+    /// Each limb of `self` MUST be at most the corresponding limb of `32p`, i.e., `2^56 - 608` for
+    /// limb 0 and `2^56 - 32` for the rest.
+    // Note: Outputs of `Mul` and `square` satisfy this precondition, since their limbs are only
+    // slightly above 2^55.
     #[inline]
     pub fn negate_lazy(&self) -> F51x4Unreduced {
-        let lo = u64x4::splat(36028797018963664u64);
-        let hi = u64x4::splat(36028797018963952u64);
+        const THIRTY_TWO_P: [u64; 5] = p_times(32);
+        let lo = u64x4::splat(THIRTY_TWO_P[0]);
+        let hi = u64x4::splat(THIRTY_TWO_P[1]);
         F51x4Unreduced([
             lo - self.0[0],
             hi - self.0[1],

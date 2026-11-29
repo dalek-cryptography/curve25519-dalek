@@ -127,7 +127,7 @@ structure zeroize.DefaultIsZeroes (Self : Type _) where
   coredefaultDefaultInst : core.default.Default Self
 
 /-- [curve25519_dalek::backend::serial::u64::field::FieldElement51]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 52:0-52:47
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 67:0-67:47
     Visibility: public -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51 := Array Std.U64 5#usize
@@ -290,7 +290,7 @@ structure traits.ValidityCheck (Self : Type _) where
   is_valid : Self → Result Bool
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{closure}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 135:52-137:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 150:52-152:9 -/
 def backend.serial.u64.field.SubShared0FieldElement51SharedAFieldElement51FieldElement51.sub.closure
   :=
   backend.serial.u64.field.FieldElement51 ×
@@ -333,7 +333,7 @@ structure edwards.EdwardsPoint.«32bit-notables» where
   T : backend.serial.u32.field.FieldElement2625
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{closure}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 343:62-343:90 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 358:62-358:90 -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51.negate.closure :=
   Array Std.U64 5#usize

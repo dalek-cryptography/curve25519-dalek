@@ -18,7 +18,7 @@
 use crate::backend::vector::packed_simd::u64x4;
 use core::ops::{Add, Mul, Neg};
 
-use crate::backend::serial::u64::field::FieldElement51;
+use crate::backend::serial::u64::field::{FieldElement51, p_times};
 
 use curve25519_dalek_derive::unsafe_target_feature;
 
@@ -173,10 +173,18 @@ impl F51x4Unreduced {
         tmp1 + tmp2
     }
 
+    /// Computes 32p - self, limb by limb, without reducing.
+    ///
+    /// # Requires
+    /// Each limb of `self` MUST be at most the corresponding limb of `32p`, i.e., `2^56 - 608` for
+    /// limb 0 and `2^56 - 32` for the rest.
+    // Note: Outputs of `Mul` and `square` satisfy this precondition, since their limbs are only
+    // slightly above 2^55.
     #[inline]
     pub fn negate_lazy(&self) -> F51x4Unreduced {
-        let lo = u64x4::splat(36028797018963664u64);
-        let hi = u64x4::splat(36028797018963952u64);
+        const THIRTY_TWO_P: [u64; 5] = p_times(32);
+        let lo = u64x4::splat(THIRTY_TWO_P[0]);
+        let hi = u64x4::splat(THIRTY_TWO_P[1]);
         F51x4Unreduced([
             lo - self.0[0],
             hi - self.0[1],
@@ -842,5 +850,50 @@ mod test {
         assert_eq!(splits[1], x2);
         assert_eq!(splits[2], x2);
         assert_eq!(splits[3], x3);
+    }
+
+    /// Narrower version of the `crate::edwards::vartime_multiscalar_mul_negate_lazy_regression`
+    /// test. This loads up the intermediate values for the final `ExtendedPoint + CachedPoint`
+    /// operation in that other test's invocation of `EdwardsPoint::vartime_multiscalar_mul`, and
+    /// checks that the field element product is capable of being input to `negate_lazy`, i.e., all
+    /// its limbs are less than the bias limbs of `negate_lazy`. If it's not, then `bias[limb] -
+    /// input[limb]` underflows, which is bad.
+    #[test]
+    fn mul_output_fits_negate_lazy_bias() {
+        let negate_lazy_regression_lhs: F51x4Reduced = F51x4Reduced([
+            u64x4::new_const(2198813877130692, 1127228593326625, 1000, 2251799813685229),
+            u64x4::new_const(1246143921425160, 1694995446093793, 60, 2251799813685247),
+            u64x4::new_const(36283401104098, 1052918310625369, 100, 2251799813685249),
+            u64x4::new_const(1163908253419623, 2003466416152230, 100, 2251799813685251),
+            u64x4::new_const(
+                124216392910650,
+                1927454163887044,
+                1125899906842624,
+                2251799813685247,
+            ),
+        ]);
+
+        let negate_lazy_regression_rhs: F51x4Reduced = F51x4Reduced([
+            u64x4::new_const(2183601471027061, 2117429264890837, 243332, 2251799813685511),
+            u64x4::new_const(1553424665116387, 2014169065263690, 0, 2251799813685247),
+            u64x4::new_const(1539707378537326, 1283550760533409, 0, 2251799813685247),
+            u64x4::new_const(530696944364482, 2182736280622059, 0, 2251799813685259),
+            u64x4::new_const(2180768350229992, 1740276662888650, 0, 2133284034017604),
+        ]);
+
+        // negate_lazy(0) == bias
+        let bias = F51x4Unreduced::ZERO.negate_lazy().split();
+        let product = (&negate_lazy_regression_lhs * &negate_lazy_regression_rhs).split();
+
+        for (lane, p) in product.iter().enumerate() {
+            for limb in 0..5 {
+                assert!(
+                    p.0[limb] <= bias[lane].0[limb],
+                    "lane {lane}, limb {limb}: mul output {} exceeds negate_lazy bias {}",
+                    p.0[limb],
+                    bias[lane].0[limb],
+                );
+            }
+        }
     }
 }

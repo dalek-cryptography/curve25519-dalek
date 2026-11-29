@@ -2456,6 +2456,35 @@ mod test {
         assert_eq!(H2, H3);
     }
 
+    /// Regression test for an underflow in the AVX-512 IFMA backend's
+    /// `F51x4Unreduced::negate_lazy`, which made this sum of three valid,
+    /// prime-order points come out as an off-curve point.
+    #[test]
+    #[cfg(feature = "alloc")]
+    fn vartime_multiscalar_mul_negate_lazy_regression() {
+        let points = [
+            hex!("9fcf3efa6d9a76544361721c251451d40f9b8ddfb6e5fa7f2f259511cb593cdf"),
+            hex!("bf3f1a1b1eeffe7b314612bc48d227fe6b4af13d7ee2e4abe3466ecda70ba0d0"),
+            hex!("35d9a062e4f3baf9f2c050e43bd9acf67781133c5ce256e7f5abdc29419164de"),
+        ]
+        .map(|bytes| CompressedEdwardsY(bytes).decompress().unwrap());
+        let expected = CompressedEdwardsY(hex!(
+            "3467c6aa0cee2f61068fdcbd788b52ca056af230f04c5c3ba057f2eaaeb96b97"
+        ));
+
+        for P in &points {
+            assert!(P.is_torsion_free());
+        }
+        assert_eq!((points[0] + points[1] + points[2]).compress(), expected);
+
+        let R = EdwardsPoint::vartime_multiscalar_mul([Scalar::ONE; 3], &points);
+        assert!(
+            R.is_valid(),
+            "vartime_multiscalar_mul produced an off-curve point"
+        );
+        assert_eq!(R.compress(), expected);
+    }
+
     // Use different multiscalar sizes to hit different internal
     // parameters.
 

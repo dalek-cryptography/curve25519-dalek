@@ -24,14 +24,29 @@ use subtle::ConditionallySelectable;
 #[cfg(feature = "zeroize")]
 use zeroize::Zeroize;
 
-/// Limbs representing the integer 16p, where p is 2^255 - 19. Used in subtraction routines.
-const SIXTEEN_P: [u64; 5] = [
-    36028797018963664u64,
-    36028797018963952u64,
-    36028797018963952u64,
-    36028797018963952u64,
-    36028797018963952u64,
+/// Limbs of p = 2^255 - 19 in radix 2^51. Since 2^255 - 1 is five limbs of 2^51 - 1, p is that
+/// minus 18 in the lowest limb.
+const P_LIMBS: [u64; 5] = [
+    (1 << 51) - 19,
+    (1 << 51) - 1,
+    (1 << 51) - 1,
+    (1 << 51) - 1,
+    (1 << 51) - 1,
 ];
+
+/// Limbs representing the integer k·p, i.e., each limb of p scaled by k
+pub(crate) const fn p_times(k: u64) -> [u64; 5] {
+    [
+        k * P_LIMBS[0],
+        k * P_LIMBS[1],
+        k * P_LIMBS[2],
+        k * P_LIMBS[3],
+        k * P_LIMBS[4],
+    ]
+}
+
+/// Limbs representing the integer 16p. Used in subtraction routines.
+const SIXTEEN_P: [u64; 5] = p_times(16);
 
 /// A `FieldElement51` represents an element of the field
 /// \\( \mathbb Z / (2\^{255} - 19)\\).

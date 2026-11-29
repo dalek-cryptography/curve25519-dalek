@@ -852,7 +852,7 @@ mod test {
     /// input[limb]` underflows, which is bad.
     #[test]
     fn mul_output_fits_negate_lazy_bias() {
-        const NEGATE_LAZY_REGRESSION_LHS: F51x4Reduced = F51x4Reduced([
+        let negate_lazy_regression_lhs: F51x4Reduced = F51x4Reduced([
             u64x4::new_const(2198813877130692, 1127228593326625, 1000, 2251799813685229),
             u64x4::new_const(1246143921425160, 1694995446093793, 60, 2251799813685247),
             u64x4::new_const(36283401104098, 1052918310625369, 100, 2251799813685249),
@@ -865,7 +865,7 @@ mod test {
             ),
         ]);
 
-        const NEGATE_LAZY_REGRESSION_RHS: F51x4Reduced = F51x4Reduced([
+        let negate_lazy_regression_rhs: F51x4Reduced = F51x4Reduced([
             u64x4::new_const(2183601471027061, 2117429264890837, 243332, 2251799813685511),
             u64x4::new_const(1553424665116387, 2014169065263690, 0, 2251799813685247),
             u64x4::new_const(1539707378537326, 1283550760533409, 0, 2251799813685247),
@@ -875,7 +875,7 @@ mod test {
 
         // negate_lazy(0) == bias
         let bias = F51x4Unreduced::ZERO.negate_lazy().split();
-        let product = (&NEGATE_LAZY_REGRESSION_LHS * &NEGATE_LAZY_REGRESSION_RHS).split();
+        let product = (&negate_lazy_regression_lhs * &negate_lazy_regression_rhs).split();
 
         for (lane, p) in product.iter().enumerate() {
             for limb in 0..5 {

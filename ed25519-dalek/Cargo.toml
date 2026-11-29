@@ -1,6 +1,6 @@
 [package]
 name = "ed25519-dalek"
-version = "3.0.0"
+version = "3.1.0"
 edition = "2024"
 authors = [
     "isis lovecruft <isis@patternsinthevoid.net>",
@@ -28,7 +28,7 @@ rustdoc-args = [
 all-features = true
 
 [dependencies]
-curve25519-dalek = { version = "5.0.0", default-features = false, features = [
+curve25519-dalek = { version = "5.1.0", default-features = false, features = [
     "digest",
 ] }
 ed25519 = { version = "3", default-features = false }

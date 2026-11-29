@@ -559,7 +559,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::reduce::LOW_51_BIT_MASK]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 351:8-351:54 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 366:8-366:54 -/
 @[global_simps, irreducible]
 def backend.serial.u64.field.FieldElement51.reduce.LOW_51_BIT_MASK
   : Result Std.U64 := do
@@ -567,7 +567,7 @@ def backend.serial.u64.field.FieldElement51.reduce.LOW_51_BIT_MASK
   i - 1#u64
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::reduce]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 350:4-383:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 365:4-398:5 -/
 def backend.serial.u64.field.FieldElement51.reduce
   (limbs : Array Std.U64 5#usize) :
   Result backend.serial.u64.field.FieldElement51
@@ -616,7 +616,7 @@ def backend.serial.u64.field.FieldElement51.reduce
   ok limbs10
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::to_bytes]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 430:4-512:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 445:4-527:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.to_bytes
   (self : backend.serial.u64.field.FieldElement51) :
@@ -1470,7 +1470,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl zeroize::Zeroize for curve25519_dalek::backend::serial::u64::field::FieldElement51}::zeroize]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 62:4-64:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 77:4-79:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.Insts.ZeroizeZeroize.zeroize
   (self : backend.serial.u64.field.FieldElement51) :
@@ -1876,7 +1876,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::from_limbs]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 317:4-319:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 332:4-334:5 -/
 def backend.serial.u64.field.FieldElement51.from_limbs
   (limbs : Array Std.U64 5#usize) :
   Result backend.serial.u64.field.FieldElement51
@@ -1884,7 +1884,7 @@ def backend.serial.u64.field.FieldElement51.from_limbs
   ok limbs
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::ONE]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 324:4-324:80
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 339:4-339:80
     Visibility: public -/
 @[global_simps, irreducible]
 def backend.serial.u64.field.FieldElement51.ONE
@@ -1893,7 +1893,7 @@ def backend.serial.u64.field.FieldElement51.ONE
     (Array.make 5#usize [ 1#u64, 0#u64, 0#u64, 0#u64, 0#u64 ])
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::ZERO]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 322:4-322:81
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 337:4-337:81
     Visibility: public -/
 @[global_simps, irreducible]
 def backend.serial.u64.field.FieldElement51.ZERO
@@ -2358,7 +2358,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::square_limbs::LOW_51_BIT_MASK]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 631:4-631:50 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 646:4-646:50 -/
 @[global_simps, irreducible]
 def backend.serial.u64.field.square_limbs.LOW_51_BIT_MASK
   : Result Std.U64 := do
@@ -2366,7 +2366,7 @@ def backend.serial.u64.field.square_limbs.LOW_51_BIT_MASK
   i - 1#u64
 
 /-- [curve25519_dalek::backend::serial::u64::field::square_limbs::m]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 583:4-585:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 598:4-600:5 -/
 def backend.serial.u64.field.square_limbs.m
   (x : Std.U64) (y : Std.U64) : Result Std.U128 := do
   let i ← lift (UScalar.cast .U128 x)
@@ -2374,7 +2374,7 @@ def backend.serial.u64.field.square_limbs.m
   i * i1
 
 /-- [curve25519_dalek::backend::serial::u64::field::square_limbs]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 580:0-673:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 595:0-688:1 -/
 def backend.serial.u64.field.square_limbs
   (a : Array Std.U64 5#usize) : Result (Array Std.U64 5#usize) := do
   let i ← Array.index_usize a 3#usize
@@ -2468,7 +2468,7 @@ def backend.serial.u64.field.square_limbs
   Array.update a7 0#usize i63
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::square]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 548:4-550:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 563:4-565:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.square
   (self : backend.serial.u64.field.FieldElement51) :
@@ -2478,7 +2478,7 @@ def backend.serial.u64.field.FieldElement51.square
   ok a
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Mul<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::mul::LOW_51_BIT_MASK]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 223:8-223:54 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 238:8-238:54 -/
 @[global_simps, irreducible]
 def
   backend.serial.u64.field.MulShared0FieldElement51SharedAFieldElement51FieldElement51.mul.LOW_51_BIT_MASK
@@ -2487,7 +2487,7 @@ def
   i - 1#u64
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Mul<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::mul::m]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 170:8-170:66 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 185:8-185:66 -/
 def
   backend.serial.u64.field.MulShared0FieldElement51SharedAFieldElement51FieldElement51.mul.m
   (x : Std.U64) (y : Std.U64) : Result Std.U128 := do
@@ -2496,7 +2496,7 @@ def
   i * i1
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Mul<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::mul]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 166:4-264:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 181:4-279:5
     Visibility: public -/
 def
   Shared0FieldElement51.Insts.CoreOpsArithMulSharedAFieldElement51FieldElement51.mul
@@ -2674,17 +2674,43 @@ def
   let out8 ← Array.update out7 0#usize i83
   ok out8
 
-/-- [curve25519_dalek::backend::serial::u64::field::SIXTEEN_P]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 28:0-34:2 -/
+/-- [curve25519_dalek::backend::serial::u64::field::P_LIMBS]
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 29:0-35:2 -/
 @[global_simps, irreducible]
-def backend.serial.u64.field.SIXTEEN_P : Array Std.U64 5#usize :=
-  Array.make 5#usize [
-    36028797018963664#u64, 36028797018963952#u64, 36028797018963952#u64,
-    36028797018963952#u64, 36028797018963952#u64
-    ]
+def backend.serial.u64.field.P_LIMBS : Result (Array Std.U64 5#usize) := do
+  let i ← 1#u64 <<< 51#i32
+  let i1 ← i - 19#u64
+  let i2 ← i - 1#u64
+  let i3 ← i - 1#u64
+  let i4 ← i - 1#u64
+  let i5 ← i - 1#u64
+  ok (Array.make 5#usize [ i1, i2, i3, i4, i5 ])
+
+/-- [curve25519_dalek::backend::serial::u64::field::p_times]:
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 38:0-46:1 -/
+def backend.serial.u64.field.p_times
+  (k : Std.U64) : Result (Array Std.U64 5#usize) := do
+  let a ← backend.serial.u64.field.P_LIMBS
+  let i ← Array.index_usize a 0#usize
+  let i1 ← k * i
+  let i2 ← Array.index_usize a 1#usize
+  let i3 ← k * i2
+  let i4 ← Array.index_usize a 2#usize
+  let i5 ← k * i4
+  let i6 ← Array.index_usize a 3#usize
+  let i7 ← k * i6
+  let i8 ← Array.index_usize a 4#usize
+  let i9 ← k * i8
+  ok (Array.make 5#usize [ i1, i3, i5, i7, i9 ])
+
+/-- [curve25519_dalek::backend::serial::u64::field::SIXTEEN_P]
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 49:0-49:40 -/
+@[global_simps, irreducible]
+def backend.serial.u64.field.SIXTEEN_P : Result (Array Std.U64 5#usize) :=
+  backend.serial.u64.field.p_times 16#u64
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{impl core::ops::function::FnMut<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{closure}<'a, '_1, '_2, '_3, '_4, '_5>}::call_mut]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 135:52-137:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 150:52-152:9 -/
 def
   backend.serial.u64.field.SubShared0FieldElement51SharedAFieldElement51FieldElement51.sub.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU64.call_mut
   (c :
@@ -2695,14 +2721,15 @@ def
   := do
   let (fe, fe1) := c
   let i ← Array.index_usize fe tupled_args
-  let i1 ← Array.index_usize backend.serial.u64.field.SIXTEEN_P tupled_args
+  let a ← backend.serial.u64.field.SIXTEEN_P
+  let i1 ← Array.index_usize a tupled_args
   let i2 ← i + i1
   let i3 ← Array.index_usize fe1 tupled_args
   let i4 ← i2 - i3
   ok (i4, (fe, fe1))
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{impl core::ops::function::FnOnce<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{closure}<'a, '_1, '_2, '_3, '_4, '_5>}::call_once]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 135:52-137:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 150:52-152:9 -/
 def
   backend.serial.u64.field.SubShared0FieldElement51SharedAFieldElement51FieldElement51.sub.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU64.call_once
   (c :
@@ -2716,7 +2743,7 @@ def
   ok i1
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{impl core::ops::function::FnOnce<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{closure}<'a, '_1, '_2, '_3, '_4, '_5>}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 135:52-137:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 150:52-152:9 -/
 @[reducible]
 def
   backend.serial.u64.field.SubShared0FieldElement51SharedAFieldElement51FieldElement51.sub.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU64
@@ -2728,7 +2755,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{impl core::ops::function::FnMut<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub::{closure}<'a, '_1, '_2, '_3, '_4, '_5>}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 135:52-137:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 150:52-152:9 -/
 @[reducible]
 def
   backend.serial.u64.field.SubShared0FieldElement51SharedAFieldElement51FieldElement51.sub.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU64
@@ -2742,7 +2769,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 122:4-138:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 137:4-153:5
     Visibility: public -/
 def
   Shared0FieldElement51.Insts.CoreOpsArithSubSharedAFieldElement51FieldElement51.sub
@@ -2757,7 +2784,7 @@ def
   backend.serial.u64.field.FieldElement51.reduce a
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}::add_assign]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 76:8-78:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 91:8-93:9
     Visibility: public -/
 @[rust_loop_body]
 def
@@ -2782,7 +2809,7 @@ def
     ok (cont (iter1, a, _rhs))
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}::add_assign]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 76:8-78:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 91:8-93:9
     Visibility: public -/
 @[rust_loop]
 def
@@ -2799,7 +2826,7 @@ def
     (iter, self, _rhs)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}::add_assign]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 75:4-79:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 90:4-94:5
     Visibility: public -/
 @[reducible]
 def
@@ -2812,7 +2839,7 @@ def
     { start := 0#usize, «end» := 5#usize } self _rhs
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Add<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}::add]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 89:4-93:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 104:4-108:5
     Visibility: public -/
 def
   Shared0FieldElement51.Insts.CoreOpsArithAddSharedAFieldElement51FieldElement51.add
@@ -3788,7 +3815,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl subtle::ConditionallySelectable for curve25519_dalek::backend::serial::u64::field::FieldElement51}::conditional_assign]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 307:4-313:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 322:4-328:5
     Visibility: public -/
 def
   backend.serial.u64.field.FieldElement51.Insts.SubtleConditionallySelectable.conditional_assign
@@ -3848,7 +3875,7 @@ def
   ok { Y_plus_X := fe, Y_minus_X := fe1, Z := fe2, T2d := fe3 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl subtle::ConditionallySelectable for curve25519_dalek::backend::serial::u64::field::FieldElement51}::conditional_select]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 285:4-297:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 300:4-312:5
     Visibility: public -/
 def
   backend.serial.u64.field.FieldElement51.Insts.SubtleConditionallySelectable.conditional_select
@@ -4696,7 +4723,7 @@ def backend.serial.curve_models.«CompletedPoint32bit-notables».as_extended
   ok { X := fe, Y := fe1, Z := fe2, T := fe3 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::square2]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 561:8-563:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 576:8-578:9
     Visibility: public -/
 @[rust_loop_body]
 def backend.serial.u64.field.FieldElement51.square2_loop.body
@@ -4717,7 +4744,7 @@ def backend.serial.u64.field.FieldElement51.square2_loop.body
                                back im1))
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::square2]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 561:8-563:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 576:8-578:9
     Visibility: public -/
 @[rust_loop]
 def backend.serial.u64.field.FieldElement51.square2_loop
@@ -4732,7 +4759,7 @@ def backend.serial.u64.field.FieldElement51.square2_loop
     (iter, back)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::square2]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 559:4-568:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 574:4-583:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.square2
   (self : backend.serial.u64.field.FieldElement51) :
@@ -5788,20 +5815,21 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{impl core::ops::function::FnMut<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{closure}<'_0>}::call_mut]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 343:62-343:90 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 358:62-358:90 -/
 def
   backend.serial.u64.field.FieldElement51.negate.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU64.call_mut
   (c : backend.serial.u64.field.FieldElement51.negate.closure)
   (tupled_args : Std.Usize) :
   Result (Std.U64 × backend.serial.u64.field.FieldElement51.negate.closure)
   := do
-  let i ← Array.index_usize backend.serial.u64.field.SIXTEEN_P tupled_args
+  let a ← backend.serial.u64.field.SIXTEEN_P
+  let i ← Array.index_usize a tupled_args
   let i1 ← Array.index_usize c tupled_args
   let i2 ← i - i1
   ok (i2, c)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{impl core::ops::function::FnOnce<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{closure}<'_0>}::call_once]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 343:62-343:90 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 358:62-358:90 -/
 def
   backend.serial.u64.field.FieldElement51.negate.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU64.call_once
   (c : backend.serial.u64.field.FieldElement51.negate.closure) (i : Std.Usize)
@@ -5814,7 +5842,7 @@ def
   ok i1
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{impl core::ops::function::FnOnce<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{closure}<'_0>}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 343:62-343:90 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 358:62-358:90 -/
 @[reducible]
 def
   backend.serial.u64.field.FieldElement51.negate.closure.Insts.CoreOpsFunctionFnOnceTupleUsizeU64
@@ -5825,7 +5853,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{impl core::ops::function::FnMut<(usize,), u64> for curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate::{closure}<'_0>}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 343:62-343:90 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 358:62-358:90 -/
 @[reducible]
 def
   backend.serial.u64.field.FieldElement51.negate.closure.Insts.CoreOpsFunctionFnMutTupleUsizeU64
@@ -5838,7 +5866,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::negate]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 341:4-345:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 356:4-360:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.negate
   (self : backend.serial.u64.field.FieldElement51) :
@@ -5852,7 +5880,7 @@ def backend.serial.u64.field.FieldElement51.negate
   ok neg
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Neg<curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_0 curve25519_dalek::backend::serial::u64::field::FieldElement51}::neg]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 277:4-281:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 292:4-296:5
     Visibility: public -/
 def Shared0FieldElement51.Insts.CoreOpsArithNegFieldElement51.neg
   (self : backend.serial.u64.field.FieldElement51) :
@@ -9619,7 +9647,7 @@ def
   ok (alloc.vec.Vec.len self.static_lookup_tables)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::pow2k]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 526:8-536:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 541:8-551:9
     Visibility: public -/
 @[rust_loop_body]
 def backend.serial.u64.field.FieldElement51.pow2k_loop.body
@@ -9634,7 +9662,7 @@ def backend.serial.u64.field.FieldElement51.pow2k_loop.body
   else ok (cont (k1, a1))
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::pow2k]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 526:8-536:9
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 541:8-551:9
     Visibility: public -/
 @[rust_loop]
 def backend.serial.u64.field.FieldElement51.pow2k_loop
@@ -9647,7 +9675,7 @@ def backend.serial.u64.field.FieldElement51.pow2k_loop
     (k, a)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::pow2k]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 521:4-539:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 536:4-554:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.pow2k
   (self : backend.serial.u64.field.FieldElement51) (k : Std.U32) :
@@ -33656,7 +33684,7 @@ def backend.serial.u64.constants.ED25519_BASEPOINT_TABLE
   backend.serial.u64.constants.ED25519_BASEPOINT_TABLE_INNER_DOC_HIDDEN
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::clone::Clone for curve25519_dalek::backend::serial::u64::field::FieldElement51}::clone]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 51:15-51:20
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 66:15-66:20
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.Insts.CoreCloneClone.clone
   (self : backend.serial.u64.field.FieldElement51) :
@@ -33665,7 +33693,7 @@ def backend.serial.u64.field.FieldElement51.Insts.CoreCloneClone.clone
   ok self
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::clone::Clone for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 51:15-51:20 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 66:15-66:20 -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51.Insts.CoreCloneClone :
   core.clone.Clone backend.serial.u64.field.FieldElement51 := {
@@ -33673,7 +33701,7 @@ def backend.serial.u64.field.FieldElement51.Insts.CoreCloneClone :
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::marker::Copy for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 51:9-51:13 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 66:9-66:13 -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51.Insts.CoreMarkerCopy :
   core.marker.Copy backend.serial.u64.field.FieldElement51 := {
@@ -33681,7 +33709,7 @@ def backend.serial.u64.field.FieldElement51.Insts.CoreMarkerCopy :
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl zeroize::Zeroize for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 61:0-65:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 76:0-80:1 -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51.Insts.ZeroizeZeroize :
   zeroize.Zeroize backend.serial.u64.field.FieldElement51 := {
@@ -33690,7 +33718,7 @@ def backend.serial.u64.field.FieldElement51.Insts.ZeroizeZeroize :
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 67:0-80:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 82:0-95:1 -/
 @[reducible]
 def
   backend.serial.u64.field.FieldElement51.Insts.CoreOpsArithAddAssignSharedAFieldElement51
@@ -33701,7 +33729,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Add<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 82:0-94:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 97:0-109:1 -/
 @[reducible]
 def
   Shared0FieldElement51.Insts.CoreOpsArithAddSharedAFieldElement51FieldElement51
@@ -33713,7 +33741,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::SubAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}::sub_assign]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 105:4-108:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 120:4-123:5
     Visibility: public -/
 def
   backend.serial.u64.field.FieldElement51.Insts.CoreOpsArithSubAssignSharedAFieldElement51.sub_assign
@@ -33727,7 +33755,7 @@ def
   ok result
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::SubAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 96:0-109:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 111:0-124:1 -/
 @[reducible]
 def
   backend.serial.u64.field.FieldElement51.Insts.CoreOpsArithSubAssignSharedAFieldElement51
@@ -33738,7 +33766,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Sub<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 111:0-139:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 126:0-154:1 -/
 @[reducible]
 def
   Shared0FieldElement51.Insts.CoreOpsArithSubSharedAFieldElement51FieldElement51
@@ -33750,7 +33778,7 @@ def
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}::mul_assign]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 149:4-152:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 164:4-167:5
     Visibility: public -/
 def
   backend.serial.u64.field.FieldElement51.Insts.CoreOpsArithMulAssignSharedAFieldElement51.mul_assign
@@ -33764,7 +33792,7 @@ def
   ok result
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51> for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 141:0-153:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 156:0-168:1 -/
 @[reducible]
 def
   backend.serial.u64.field.FieldElement51.Insts.CoreOpsArithMulAssignSharedAFieldElement51
@@ -33775,7 +33803,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Mul<&'a curve25519_dalek::backend::serial::u64::field::FieldElement51, curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_1 curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 155:0-265:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 170:0-280:1 -/
 @[reducible]
 def
   Shared0FieldElement51.Insts.CoreOpsArithMulSharedAFieldElement51FieldElement51
@@ -33787,7 +33815,7 @@ def
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl core::ops::arith::Neg<curve25519_dalek::backend::serial::u64::field::FieldElement51> for &'_0 curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 267:0-282:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 282:0-297:1 -/
 @[reducible]
 def Shared0FieldElement51.Insts.CoreOpsArithNegFieldElement51 :
   core.ops.arith.Neg backend.serial.u64.field.FieldElement51
@@ -33796,7 +33824,7 @@ def Shared0FieldElement51.Insts.CoreOpsArithNegFieldElement51 :
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{impl subtle::ConditionallySelectable for curve25519_dalek::backend::serial::u64::field::FieldElement51}::conditional_swap]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 299:4-305:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 314:4-320:5
     Visibility: public -/
 def
   backend.serial.u64.field.FieldElement51.Insts.SubtleConditionallySelectable.conditional_swap
@@ -33838,7 +33866,7 @@ def
   ok (a9, a10)
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::field::{impl subtle::ConditionallySelectable for curve25519_dalek::backend::serial::u64::field::FieldElement51}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 284:0-314:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 299:0-329:1 -/
 @[reducible]
 def backend.serial.u64.field.FieldElement51.Insts.SubtleConditionallySelectable
   : subtle.ConditionallySelectable backend.serial.u64.field.FieldElement51 := {
@@ -33853,7 +33881,7 @@ def backend.serial.u64.field.FieldElement51.Insts.SubtleConditionallySelectable
 }
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::MINUS_ONE]
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 326:4-332:7
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 341:4-347:7
     Visibility: public -/
 @[global_simps, irreducible]
 def backend.serial.u64.field.FieldElement51.MINUS_ONE
@@ -33865,7 +33893,7 @@ def backend.serial.u64.field.FieldElement51.MINUS_ONE
       ])
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::from_bytes::load8_at]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 401:8-410:9 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 416:8-425:9 -/
 def backend.serial.u64.field.FieldElement51.from_bytes.load8_at
   (input : Slice Std.U8) (i : Std.Usize) : Result Std.U64 := do
   let i1 ← Slice.index_usize input i
@@ -33907,7 +33935,7 @@ def backend.serial.u64.field.FieldElement51.from_bytes.load8_at
   ok (i32 ||| i36)
 
 /-- [curve25519_dalek::backend::serial::u64::field::{curve25519_dalek::backend::serial::u64::field::FieldElement51}::from_bytes]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 400:4-425:5
+    Source: 'curve25519-dalek/src/backend/serial/u64/field.rs', lines 415:4-440:5
     Visibility: public -/
 def backend.serial.u64.field.FieldElement51.from_bytes
   (bytes : Array Std.U8 32#usize) :

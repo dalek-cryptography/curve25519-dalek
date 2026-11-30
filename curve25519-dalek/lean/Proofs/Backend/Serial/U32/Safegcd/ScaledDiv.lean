@@ -1,0 +1,112 @@
+module
+public import Curve25519Dalek.Funs
+public import Proofs.Helpers.Safegcd32
+import Proofs.Backend.Serial.U32.Safegcd.ApplyRow
+import Proofs.Backend.Serial.U32.Safegcd.CofRow
+import Proofs.Backend.Serial.U32.Safegcd.Freeze
+import Proofs.Backend.Serial.U32.Safegcd.Inner
+import Proofs.Backend.Serial.U32.Safegcd.P
+import Proofs.Backend.Serial.U32.Safegcd.Round
+import Proofs.Backend.Serial.U32.Safegcd.Rounds
+import Proofs.Backend.Serial.U32.Field.Zero
+public section
+
+open Aeneas Aeneas.Std Result
+open Safegcd
+
+namespace Curve25519Dalek.backend.serial.u32.safegcd
+
+/-- The state before the rounds: the counter `-1`, the modulus with the cofactor `0`, and the
+canonical form of `z` with the cofactor `u`. -/
+private noncomputable def start (u : field.FieldElement2625) (z : Array U32 10#usize) :
+    Word 32 × Limbs 32 8 × ZMod curve25519.p × Limbs 32 8 × ZMod curve25519.p :=
+  (BitVec.allOnes 32, Limbs.Curve25519.U32.P, 0, Limbs.Curve25519.U32.freeze (L10 z), u.toField)
+
+/-- The loop of `scaled_div`: the rounds that remain, as iterations of `roundR`. Along the
+run, the rows of the matrix of each round are small enough for the cofactors
+(`Limbs.Curve25519.U32.matBound_innerW`). -/
+@[local step]
+private theorem scaled_div_loop_spec (u : field.FieldElement2625) (z : Array U32 10#usize)
+    (hz : Limbs.Curve25519.U32.Tight (L10 z)) (s : State) (i : U32) (hi1 : 1 ≤ i.val)
+    (hi : i.val ≤ 20) (hs : s.toR = (roundR 15 15 15)^[i.val - 1] (start u z))
+    (hd : s.d.LimbsLt 26) (he : s.e.LimbsLt 26) :
+    scaled_div_loop s i ⦃ r =>
+      r.toR = (roundR 15 15 15)^[19] (start u z) ∧ r.d.LimbsLt 26 ∧ r.e.LimbsLt 26 ⦄ := by
+  have hR := ROUNDS_val
+  unfold scaled_div_loop
+  apply loop.spec_decr_nat (measure := fun x => 20 - x.2.val)
+    (inv := fun x => 1 ≤ x.2.val ∧ x.2.val ≤ 20 ∧ x.1.d.LimbsLt 26 ∧ x.1.e.LimbsLt 26 ∧
+      x.1.toR = (roundR 15 15 15)^[x.2.val - 1] (start u z))
+  · rintro ⟨s', i'⟩ ⟨hi1', hi', hd', he', hinv⟩
+    simp only at hi1' hi' hd' he' hinv ⊢
+    unfold scaled_div_loop.body
+    by_cases h : i' < ROUNDS
+    · simp only [h, ↓reduceIte]
+      have hM : (nextW 15 15 15 s'.toR).RowsLe 30 := by
+        rw [hinv]
+        exact Limbs.Curve25519.U32.matBound_innerW hz u.toField (by scalar_tac)
+      step as ⟨s1, hs1, hs1d, hs1e⟩
+      step as ⟨i1, hi1v⟩
+      have hk : i1.val - 1 = (i'.val - 1) + 1 := by scalar_tac
+      refine ⟨by scalar_tac, by scalar_tac, hs1d, hs1e, ?_, by scalar_tac⟩
+      rw [hs1, hinv, hk, Function.iterate_succ_apply']
+    · simp only [h, ↓reduceIte, WP.spec_ok]
+      have hk : i'.val - 1 = 19 := by scalar_tac
+      refine ⟨?_, hd', he'⟩
+      rw [hinv, hk]
+  · exact ⟨hi1, hi, hd, he, hs⟩
+
+/-- **The translated run is `scaledDivR`**, with the cofactors in the field: 20 rounds of 30
+division steps on the modulus and the canonical form of `z`, from the cofactor `u`, of which
+the last one only computes `f` and its cofactor. -/
+@[step]
+theorem scaled_div_spec (u : field.FieldElement2625) (z : Array U32 10#usize)
+    (hu : u.LimbsLt 26) (hz : Limbs.Curve25519.U32.Tight (L10 z)) :
+    scaled_div u z ⦃ (r : field.FieldElement2625) =>
+      r.toField = scaledDivR 15 15 15 19 Limbs.Curve25519.U32.P u.toField
+        (Limbs.Curve25519.U32.freeze (L10 z)) ∧ r.LimbsLt 26 ⦄ := by
+  unfold scaled_div
+  step as ⟨a, ha⟩
+  step as ⟨fe, hfe, hfeb⟩
+  have hfeb' : fe.LimbsLt 26 := hfeb
+  have hfe0 : fe.toField = 0 := by
+    rw [field.FieldElement2625.toField_def, hfe]
+    exact Nat.cast_zero
+  have hinit : ({ zeta := core.num.U32.MAX, f := P, d := fe, g := a, e := u } : State).toR =
+      start u z := by
+    simp only [State.toR, start, ha, L8_P, hfe0]
+    rfl
+  step with scaled_div_loop_spec u z hz _ 1#u32 (by scalar_tac) (by scalar_tac)
+    (by rw [hinit]; rfl) hfeb' hu as ⟨s, hs, hsd, hse⟩
+  step as ⟨i, hi⟩
+  step as ⟨i1, hi1⟩
+  step as ⟨t, ht⟩
+  step as ⟨f, hf⟩
+  step as ⟨i2, hi2⟩
+  step as ⟨i3, hi3⟩
+  have hi' : i.bv = (L8 s.f)[0] := by
+    rw [hi]
+    rfl
+  have hi1' : i1.bv = (L8 s.g)[0] := by
+    rw [hi1]
+    rfl
+  have htW : t.toW = nextW 15 15 15 s.toR := by
+    rw [ht, hi', hi1']
+    rfl
+  have htu : t.u.bv = (nextW 15 15 15 s.toR).u := congrArg MatW.u htW
+  have htv : t.v.bv = (nextW 15 15 15 s.toR).v := congrArg MatW.v htW
+  obtain ⟨hb1, -⟩ : (nextW 15 15 15 s.toR).RowsLe 30 := by
+    rw [hs]
+    exact Limbs.Curve25519.U32.matBound_innerW hz u.toField le_rfl
+  step with cof_row_spec s.d s.e t.u t.v _ hsd hse (by rw [htu, htv]; exact hb1)
+    as ⟨r, hr, hrb⟩
+  refine ⟨?_, hrb⟩
+  have hmsb : decide (i3 = 1#u32) = (L8 f).back.msb := by
+    rw [msb_of_shr31 i2 i3 hi3, hi2]
+    rfl
+  have hs' : s.toR = (roundR 15 15 15)^[19] (BitVec.allOnes 32, Limbs.Curve25519.U32.P,
+      (0 : ZMod curve25519.p), Limbs.Curve25519.U32.freeze (L10 z), u.toField) := hs
+  rw [hr, hmsb, hf, htu, htv, scaledDivR, ← hs']
+  rfl
+
+end Curve25519Dalek.backend.serial.u32.safegcd

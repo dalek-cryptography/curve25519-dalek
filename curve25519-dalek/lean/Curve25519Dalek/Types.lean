@@ -441,6 +441,36 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
   Type _) (Clause4_IntoIter : Type _) :=
 Unit
 
+/-- [curve25519_dalek::backend::serial::u64::safegcd::State]
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 308:0-314:1
+    Visibility: public -/
+structure backend.serial.u64.safegcd.State where
+  zeta : Std.U64
+  f : Array Std.U64 4#usize
+  d : backend.serial.u64.field.FieldElement51
+  g : Array Std.U64 4#usize
+  e : backend.serial.u64.field.FieldElement51
+
+/-- [curve25519_dalek::backend::serial::u64::safegcd::Inner]
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 99:0-105:1
+    Visibility: public -/
+structure backend.serial.u64.safegcd.Inner where
+  zeta : Std.U64
+  hf : Std.U64
+  g : Std.U64
+  uv : Std.U64
+  qr : Std.U64
+
+/-- [curve25519_dalek::backend::serial::u64::safegcd::Matrix]
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 109:0-115:1
+    Visibility: public -/
+structure backend.serial.u64.safegcd.Matrix where
+  zeta : Std.U64
+  u : Std.U64
+  v : Std.U64
+  q : Std.U64
+  r : Std.U64
+
 /-- [curve25519_dalek::backend::serial::scalar_mul::precomputed_straus::{impl curve25519_dalek::traits::VartimePrecomputedMultiscalarMul<curve25519_dalek::edwards::EdwardsPoint::64bit-notables> for curve25519_dalek::backend::serial::scalar_mul::precomputed_straus::VartimePrecomputedStraus::64bit-notables}::optional_mixed_multiscalar_mul::{closure}]
     Source: 'curve25519-dalek/src/backend/serial/scalar_mul/precomputed_straus.rs', lines 82:28-82:81 -/
 @[reducible]
@@ -458,6 +488,36 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
   (Clause0_IntoIter : Type _) (Clause2_Item : Type _) (Clause2_IntoIter :
   Type _) (Clause4_IntoIter : Type _) :=
 Unit
+
+/-- [curve25519_dalek::backend::serial::u32::safegcd::State]
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 293:0-299:1
+    Visibility: public -/
+structure backend.serial.u32.safegcd.State where
+  zeta : Std.U32
+  f : Array Std.U32 8#usize
+  d : backend.serial.u32.field.FieldElement2625
+  g : Array Std.U32 8#usize
+  e : backend.serial.u32.field.FieldElement2625
+
+/-- [curve25519_dalek::backend::serial::u32::safegcd::Inner]
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 82:0-88:1
+    Visibility: public -/
+structure backend.serial.u32.safegcd.Inner where
+  zeta : Std.U32
+  hf : Std.U32
+  g : Std.U32
+  uv : Std.U32
+  qr : Std.U32
+
+/-- [curve25519_dalek::backend::serial::u32::safegcd::Matrix]
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 92:0-98:1
+    Visibility: public -/
+structure backend.serial.u32.safegcd.Matrix where
+  zeta : Std.U32
+  u : Std.U32
+  v : Std.U32
+  q : Std.U32
+  r : Std.U32
 
 /-- [curve25519_dalek::backend::serial::scalar_mul::precomputed_straus::{impl curve25519_dalek::traits::VartimePrecomputedMultiscalarMul<curve25519_dalek::edwards::EdwardsPoint::32bit-notables> for curve25519_dalek::backend::serial::scalar_mul::precomputed_straus::VartimePrecomputedStraus::32bit-notables}::optional_mixed_multiscalar_mul::{closure}]
     Source: 'curve25519-dalek/src/backend/serial/scalar_mul/precomputed_straus.rs', lines 82:28-82:81 -/

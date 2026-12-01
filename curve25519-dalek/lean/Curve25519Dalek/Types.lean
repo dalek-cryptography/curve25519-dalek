@@ -442,8 +442,7 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
 Unit
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::State]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 286:0-292:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 320:0-329:1 -/
 structure backend.serial.u64.safegcd.State where
   zeta : Std.U64
   f : Array Std.U64 4#usize
@@ -452,8 +451,7 @@ structure backend.serial.u64.safegcd.State where
   e : backend.serial.u64.field.FieldElement51
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::Inner]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 95:0-101:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 107:0-118:1 -/
 structure backend.serial.u64.safegcd.Inner where
   zeta : Std.U64
   hf : Std.U64
@@ -462,8 +460,7 @@ structure backend.serial.u64.safegcd.Inner where
   qr : Std.U64
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::Matrix]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 105:0-111:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 122:0-131:1 -/
 structure backend.serial.u64.safegcd.Matrix where
   zeta : Std.U64
   u : Std.U64
@@ -490,8 +487,7 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
 Unit
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::State]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 266:0-272:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 308:0-317:1 -/
 structure backend.serial.u32.safegcd.State where
   zeta : Std.U32
   f : Array Std.U32 8#usize
@@ -500,8 +496,7 @@ structure backend.serial.u32.safegcd.State where
   e : backend.serial.u32.field.FieldElement2625
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::Inner]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 78:0-84:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 88:0-99:1 -/
 structure backend.serial.u32.safegcd.Inner where
   zeta : Std.U32
   hf : Std.U32
@@ -510,8 +505,7 @@ structure backend.serial.u32.safegcd.Inner where
   qr : Std.U32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::Matrix]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 88:0-94:1
-    Visibility: public -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 103:0-112:1 -/
 structure backend.serial.u32.safegcd.Matrix where
   zeta : Std.U32
   u : Std.U32

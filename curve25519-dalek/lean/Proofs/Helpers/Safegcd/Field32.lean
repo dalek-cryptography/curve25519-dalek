@@ -250,8 +250,8 @@ theorem toNat_freeze_lt {z : Limbs 32 10} (hz : Tight z) : (freeze z).toNat < P.
   rw [freeze_spec hz, toNat_P]
   exact Nat.mod_lt _ p_pos
 
-/-- `2 ^ -600` in the field, as a natural number: the value of the constant `SCALE` of
-`backend/serial/u32/safegcd.rs`, which the cofactors of an inversion start from. -/
+/-- `2 ^ -600` in the field, as a natural number: the value of the constant `SAFEGCD_SCALE`
+of `backend/serial/u32/constants.rs`, which the cofactors of an inversion start from. -/
 def scale : ℕ := 0x4469d9422c905dc1855b1b224e016b1490aa31a3cfc744c965683e6788dd407e
 
 /-- `scale` is `2 ^ -600` in the field. -/

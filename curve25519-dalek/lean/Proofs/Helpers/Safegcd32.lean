@@ -92,15 +92,21 @@ noncomputable def State.toR (s : State) :
 
 /-! ### Machine integers -/
 
-theorem U64.eq_zero_iff_val (x : U64) : x = 0#u64 ↔ x.val = 0 :=
-  ⟨fun h => by rw [h]; rfl, fun h => UScalar.eq_of_val_eq h⟩
+/-- A sum computed without overflow is the sum of the words. -/
+theorem bv_add_of_val {x y z : U32} (h : z.val = x.val + y.val) :
+    UScalar.bv z = UScalar.bv x + UScalar.bv y := by
+  apply BitVec.eq_of_toNat_eq
+  have hz : z.val < 2 ^ 32 := by scalar_tac
+  rw [BitVec.toNat_add]
+  change z.val = (x.val + y.val) % 2 ^ 32
+  omega
 
-/-- A boolean cast to a byte, as `Choice::from` takes it. -/
-theorem u8_of_bool (b : Bool) (j : U8) (hj : j.val = b.toNat) :
-    j = bif b then 1#u8 else 0#u8 := by
+/-- A borrow, `0` or `1`, cast to a byte, as `Choice::from` takes it. -/
+theorem u8_of_borrow (c : U32) (hc : c.val ≤ 1) :
+    UScalar.cast .U8 c = bif decide (c.val = 1) then 1#u8 else 0#u8 := by
   apply UScalar.eq_of_val_eq
-  rw [hj]
-  cases b <;> rfl
+  rw [UScalar.cast_val_eq]
+  rcases (by omega : c.val = 0 ∨ c.val = 1) with h | h <;> rw [h] <;> rfl
 
 /-- The sign bit of a word cast to a byte, as `Choice::from` takes it. -/
 theorem u8_of_shr31 (c i : U32) (hi : i.val = c.val >>> 31) :

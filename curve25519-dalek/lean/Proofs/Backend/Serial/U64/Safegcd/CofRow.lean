@@ -21,6 +21,19 @@ private theorem limb_eq (u : field.FieldElement51) (j : ℕ) (hj : j < 5) :
     ((u.val[j]'(by scalar_tac)).val : ℤ) = u[j]!.val := by
   rw [Array.getElem!_Nat_eq, getElem!_pos u.val j (by scalar_tac)]
 
+/-- The first limb of `2^61 * p` is computed without overflow. -/
+@[local step]
+private theorem P61_0_spec : P61_0 ⦃ r => r.val = 5192296858534783817513321269035008 ⦄ := by
+  unfold P61_0 field.p_times field.P_LIMBS
+  step*
+
+/-- Each of the other limbs of `2^61 * p` is computed without overflow. -/
+@[local step]
+private theorem P61_I_spec : P61_I ⦃ r => r.val = 5192296858534825322687487115526144 ⦄ := by
+  unfold P61_I field.p_times field.P_LIMBS
+  step*
+  simp_all [Array.make, U64.size, U64.numBits, U128.size, U128.numBits]
+
 /-- **A row of the transition matrix applied to the cofactors**, without division: the result
 represents `u * f + v * g` in the field, with limbs below `2^52`. -/
 @[step]
@@ -39,29 +52,20 @@ theorem cof_row_spec (u v : field.FieldElement51) (f g : U64)
   have hv2 := limb_lt hv 2 (by norm_num)
   have hv3 := limb_lt hv 3 (by norm_num)
   have hv4 := limb_lt hv 4 (by norm_num)
-  have hP0 : P61_0.val = 5192296858534783817513321269035008 := by
-    unfold P61_0
-    rfl
-  have hPI : P61_I.val = 5192296858534825322687487115526144 := by
-    unfold P61_I
-    rfl
-  have hP0a : 2 ^ 111 ≤ P61_0.val := by rw [hP0]; norm_num
-  have hP0b : P61_0.val < 2 ^ 112 := by rw [hP0]; norm_num
-  have hPIa : 2 ^ 111 ≤ P61_I.val := by rw [hPI]; norm_num
-  have hPIb : P61_I.val < 2 ^ 112 := by rw [hPI]; norm_num
   step*
   refine ⟨?_, r_post1⟩
   -- the limbs sum to `2^61 * p + u * f + v * g`
-  have hsum : ((i2.val + 2 ^ 51 * i5.val + 2 ^ 102 * i8.val + 2 ^ 153 * i11.val +
-      2 ^ 204 * i14.val : ℕ) : ℤ) =
+  have hsum : ((i12.val + 2 ^ 51 * i14.val + 2 ^ 102 * i15.val + 2 ^ 153 * i16.val +
+      2 ^ 204 * i17.val : ℕ) : ℤ) =
       2 ^ 61 * p + u.asNat * f.bv.toInt + v.asNat * g.bv.toInt := by
     push_cast
-    rw [i2_post, i5_post, i8_post, i11_post, i14_post, i_post, i1_post, i3_post, i4_post,
-      i6_post, i7_post, i9_post, i10_post, i12_post, i13_post, limb_eq u 0 (by norm_num),
-      limb_eq u 1 (by norm_num), limb_eq u 2 (by norm_num), limb_eq u 3 (by norm_num),
-      limb_eq u 4 (by norm_num), limb_eq v 0 (by norm_num), limb_eq v 1 (by norm_num),
-      limb_eq v 2 (by norm_num), limb_eq v 3 (by norm_num), limb_eq v 4 (by norm_num),
-      field.FieldElement51.asNat_eq u, field.FieldElement51.asNat_eq v, hP0, hPI, p_eq_numeral]
+    rw [i12_post, i14_post, i15_post, i16_post, i17_post, i11_post, i13_post, i_post, i2_post,
+      i3_post, i4_post, i5_post, i6_post, i7_post, i8_post, i9_post, i10_post,
+      limb_eq u 0 (by norm_num), limb_eq u 1 (by norm_num), limb_eq u 2 (by norm_num),
+      limb_eq u 3 (by norm_num), limb_eq u 4 (by norm_num), limb_eq v 0 (by norm_num),
+      limb_eq v 1 (by norm_num), limb_eq v 2 (by norm_num), limb_eq v 3 (by norm_num),
+      limb_eq v 4 (by norm_num), field.FieldElement51.asNat_eq u,
+      field.FieldElement51.asNat_eq v, p_eq_numeral]
     push_cast
     ring
   have hr : (r.asNat : ZMod p) = u.toField * (f.bv.toInt : ZMod p) +

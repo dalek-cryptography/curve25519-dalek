@@ -319,14 +319,14 @@ impl FieldElement2625 {
     /// is zero. The limbs are first weakly reduced, which is the bound that the verified
     /// `safegcd::invert` asks for.
     pub fn invert_safegcd(&self) -> FieldElement2625 {
-        super::safegcd::invert(&self.weak_reduce().0)
+        super::safegcd::invert(&self.weak_reduce())
     }
 
     /// The quotient of this field element by `rhs`, by one run of division steps (safegcd):
     /// there is no multiplication by an inverse. A quotient by zero is zero. The limbs are
     /// first weakly reduced, which is the bound that the verified `safegcd::divide` asks for.
     pub fn div_safegcd(&self, rhs: &FieldElement2625) -> FieldElement2625 {
-        super::safegcd::divide(&self.weak_reduce(), &rhs.weak_reduce().0)
+        super::safegcd::divide(&self.weak_reduce(), &rhs.weak_reduce())
     }
 
     /// Invert the sign of this field element

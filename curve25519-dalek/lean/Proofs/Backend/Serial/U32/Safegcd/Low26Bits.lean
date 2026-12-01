@@ -9,8 +9,8 @@ open Safegcd
 namespace Curve25519Dalek.backend.serial.u32.safegcd
 
 @[step]
-theorem MASK26_spec : MASK26 ⦃ r => UScalar.bv r = 0x3FFFFFF#32 ⦄ := by
-  unfold MASK26
+theorem LOW_26_BITS_spec : LOW_26_BITS ⦃ r => UScalar.bv r = 0x3FFFFFF#32 ⦄ := by
+  unfold LOW_26_BITS
   step*
 
 end Curve25519Dalek.backend.serial.u32.safegcd

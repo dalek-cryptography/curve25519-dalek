@@ -8,13 +8,19 @@ open Safegcd
 
 namespace Curve25519Dalek.backend.serial.u64.safegcd
 
-/-- The constant `P` is the modulus `2 ^ 255 - 19` on four limbs. -/
-theorem L4_P : L4 P = Limbs.Curve25519.P := by
+/-- The constant `P` is computed without overflow, and is the modulus `2 ^ 255 - 19` on four
+limbs. -/
+@[step]
+theorem P_spec : P ⦃ r => L4 r = Limbs.Curve25519.P ⦄ := by
   have h : Limbs.Curve25519.P =
       #v[18446744073709551597#64, 18446744073709551615#64, 18446744073709551615#64,
         9223372036854775807#64] := by decide
-  rw [h]
   unfold P
-  rfl
+  step*
+  · decide
+  · have hi : i = 18446744073709551597#u64 := UScalar.eq_of_val_eq (by rw [i_post]; rfl)
+    have hi1 : i1 = 9223372036854775807#u64 := UScalar.eq_of_val_eq (by rw [i1_post]; rfl)
+    rw [hi, hi1, h]
+    rfl
 
 end Curve25519Dalek.backend.serial.u64.safegcd

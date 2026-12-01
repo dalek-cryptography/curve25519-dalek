@@ -1,7 +1,7 @@
 module
 public import Curve25519Dalek.Funs
 public import Proofs.Helpers.Safegcd
-import Proofs.Backend.Serial.U64.Safegcd.Mask51
+import Proofs.Backend.Serial.U64.Safegcd.Low51BitMask
 import Proofs.Helpers.Array
 import Proofs.Helpers.Limbs
 public section

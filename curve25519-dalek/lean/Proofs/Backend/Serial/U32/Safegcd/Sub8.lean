@@ -30,15 +30,25 @@ private theorem subb_eight (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 : Wo
 
 @[step]
 theorem sub8_spec (a b : Array U32 8#usize) :
-    sub8 a b ⦃ (r : Array U32 8#usize) (k : Bool) =>
-      L8 r = (Limbs.subb (L8 a) (L8 b) false).1 ∧ k = (Limbs.subb (L8 a) (L8 b) false).2 ⦄ := by
+    sub8 a b ⦃ (r : Array U32 8#usize) (k : U32) =>
+      k.val ≤ 1 ∧ L8 r = (Limbs.subb (L8 a) (L8 b) false).1 ∧
+        decide (k.val = 1) = (Limbs.subb (L8 a) (L8 b) false).2 ⦄ := by
   unfold sub8
   step*
+  subst i_post i1_post i2_post i3_post i4_post i5_post i6_post i7_post i8_post i9_post i10_post
+    i11_post i12_post i13_post i14_post i15_post
+  -- each borrow goes into the next limb
+  rw [show decide ((0 : ℕ) = 1) = false from rfl] at r0_post1 r0_post2
+  rw [r0_post2] at r1_post1 r1_post2
+  rw [r1_post2] at r2_post1 r2_post2
+  rw [r2_post2] at r3_post1 r3_post2
+  rw [r3_post2] at r4_post1 r4_post2
+  rw [r4_post2] at r5_post1 r5_post2
+  rw [r5_post2] at r6_post1 r6_post2
+  rw [r6_post2] at r7_post1 r7_post2
   simp only [L8_make]
-  subst c0_post c1_post c2_post c3_post c4_post c5_post c6_post c7_post i_post i1_post i2_post
-    i3_post i4_post i5_post i6_post i7_post i8_post i9_post i10_post i11_post i12_post i13_post
-    i14_post i15_post
-  rw [r0_post, r1_post, r2_post, r3_post, r4_post, r5_post, r6_post, r7_post, L8, L8, subb_eight]
-  exact ⟨rfl, rfl⟩
+  rw [r0_post1, r1_post1, r2_post1, r3_post1, r4_post1, r5_post1, r6_post1, r7_post1, r7_post2,
+    L8, L8, subb_eight]
+  exact ⟨r7_post, rfl, rfl⟩
 
 end Curve25519Dalek.backend.serial.u32.safegcd

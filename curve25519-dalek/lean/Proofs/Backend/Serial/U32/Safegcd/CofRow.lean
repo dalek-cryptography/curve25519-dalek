@@ -22,6 +22,24 @@ private theorem limb_eq (u : field.FieldElement2625) (j : ℕ) (hj : j < 10) :
     ((u.val[j]'(by scalar_tac)).val : ℤ) = u[j]!.val := by
   rw [Array.getElem!_Nat_eq, getElem!_pos u.val j (by scalar_tac)]
 
+/-- The first limb of `2^32 * p` is computed without overflow. -/
+@[local step]
+private theorem P32_0_spec : P32_0 ⦃ r => r.val = 288230294547333120 ⦄ := by
+  unfold P32_0
+  step*
+
+/-- Each of the limbs of `2^32 * p` at odd positions is computed without overflow. -/
+@[local step]
+private theorem P32_ODD_spec : P32_ODD ⦃ r => r.val = 144115183780888576 ⦄ := by
+  unfold P32_ODD
+  step*
+
+/-- Each of the other limbs of `2^32 * p` at even positions is computed without overflow. -/
+@[local step]
+private theorem P32_EVEN_spec : P32_EVEN ⦃ r => r.val = 288230371856744448 ⦄ := by
+  unfold P32_EVEN
+  step*
+
 /-- **A row of the transition matrix applied to the cofactors**, without division: the result
 represents `u * f + v * g` in the field, with limbs below `2^26`. -/
 @[step]
@@ -50,21 +68,6 @@ theorem cof_row_spec (u v : field.FieldElement2625) (f g : U32)
   have hv7 := limb_lt hv 7 (by norm_num)
   have hv8 := limb_lt hv 8 (by norm_num)
   have hv9 := limb_lt hv 9 (by norm_num)
-  have hP0 : P32_0.val = 288230294547333120 := by
-    unfold P32_0
-    rfl
-  have hPO : P32_ODD.val = 144115183780888576 := by
-    unfold P32_ODD
-    rfl
-  have hPE : P32_EVEN.val = 288230371856744448 := by
-    unfold P32_EVEN
-    rfl
-  have hP0a : 2 ^ 56 ≤ P32_0.val := by rw [hP0]; norm_num
-  have hP0b : P32_0.val < 2 ^ 58 := by rw [hP0]; norm_num
-  have hPOa : 2 ^ 56 ≤ P32_ODD.val := by rw [hPO]; norm_num
-  have hPOb : P32_ODD.val < 2 ^ 58 := by rw [hPO]; norm_num
-  have hPEa : 2 ^ 56 ≤ P32_EVEN.val := by rw [hPE]; norm_num
-  have hPEb : P32_EVEN.val < 2 ^ 58 := by rw [hPE]; norm_num
   step*
   · -- the limbs are within the range of `reduce`
     exact getElem!_make_le _ _ _ _ _ _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega)
@@ -72,23 +75,23 @@ theorem cof_row_spec (u v : field.FieldElement2625) (f g : U32)
   refine ⟨?_, r_post1⟩
   rw [Array.asNat2625_make] at r_post
   -- the limbs sum to `2^32 * p + u * f + v * g`
-  have hsum : ((i2.val + 2 ^ 26 * i5.val + 2 ^ 51 * i8.val + 2 ^ 77 * i11.val +
-      2 ^ 102 * i14.val + 2 ^ 128 * i17.val + 2 ^ 153 * i20.val + 2 ^ 179 * i23.val +
-      2 ^ 204 * i26.val + 2 ^ 230 * i29.val : ℕ) : ℤ) =
+  have hsum : ((i22.val + 2 ^ 26 * i24.val + 2 ^ 51 * i26.val + 2 ^ 77 * i27.val +
+      2 ^ 102 * i28.val + 2 ^ 128 * i29.val + 2 ^ 153 * i30.val + 2 ^ 179 * i31.val +
+      2 ^ 204 * i32.val + 2 ^ 230 * i33.val : ℕ) : ℤ) =
       2 ^ 32 * p + u.asNat * f.bv.toInt + v.asNat * g.bv.toInt := by
     push_cast
-    rw [i2_post, i5_post, i8_post, i11_post, i14_post, i17_post, i20_post, i23_post, i26_post,
-      i29_post, i_post, i3_post, i6_post, i9_post, i12_post, i15_post, i18_post, i21_post,
-      i24_post, i27_post, i1_post, i4_post, i7_post, i10_post, i13_post, i16_post, i19_post,
-      i22_post, i25_post, i28_post, limb_eq u 0 (by norm_num), limb_eq u 1 (by norm_num),
-      limb_eq u 2 (by norm_num), limb_eq u 3 (by norm_num), limb_eq u 4 (by norm_num),
-      limb_eq u 5 (by norm_num), limb_eq u 6 (by norm_num), limb_eq u 7 (by norm_num),
-      limb_eq u 8 (by norm_num), limb_eq u 9 (by norm_num), limb_eq v 0 (by norm_num),
-      limb_eq v 1 (by norm_num), limb_eq v 2 (by norm_num), limb_eq v 3 (by norm_num),
-      limb_eq v 4 (by norm_num), limb_eq v 5 (by norm_num), limb_eq v 6 (by norm_num),
-      limb_eq v 7 (by norm_num), limb_eq v 8 (by norm_num), limb_eq v 9 (by norm_num),
-      field.FieldElement2625.asNat_expand u, field.FieldElement2625.asNat_expand v, hP0, hPO, hPE,
-      p_eq_numeral]
+    rw [i22_post, i24_post, i26_post, i27_post, i28_post, i29_post, i30_post, i31_post, i32_post,
+      i33_post, i21_post, i23_post, i25_post, i_post, i2_post, i3_post, i4_post, i5_post, i6_post,
+      i7_post, i8_post, i9_post, i10_post, i11_post, i12_post, i13_post, i14_post, i15_post,
+      i16_post, i17_post, i18_post, i19_post, i20_post, limb_eq u 0 (by norm_num),
+      limb_eq u 1 (by norm_num), limb_eq u 2 (by norm_num), limb_eq u 3 (by norm_num),
+      limb_eq u 4 (by norm_num), limb_eq u 5 (by norm_num), limb_eq u 6 (by norm_num),
+      limb_eq u 7 (by norm_num), limb_eq u 8 (by norm_num), limb_eq u 9 (by norm_num),
+      limb_eq v 0 (by norm_num), limb_eq v 1 (by norm_num), limb_eq v 2 (by norm_num),
+      limb_eq v 3 (by norm_num), limb_eq v 4 (by norm_num), limb_eq v 5 (by norm_num),
+      limb_eq v 6 (by norm_num), limb_eq v 7 (by norm_num), limb_eq v 8 (by norm_num),
+      limb_eq v 9 (by norm_num), field.FieldElement2625.asNat_expand u,
+      field.FieldElement2625.asNat_expand v, p_eq_numeral]
     push_cast
     ring
   have hr : (r.asNat : ZMod p) = u.toField * (f.bv.toInt : ZMod p) +

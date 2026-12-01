@@ -59,6 +59,7 @@ public import Proofs.Backend.Serial.U32.Constants.MinusOne
 public import Proofs.Backend.Serial.U32.Constants.OneMinusEdwardsDSquared
 public import Proofs.Backend.Serial.U32.Constants.R
 public import Proofs.Backend.Serial.U32.Constants.RR
+public import Proofs.Backend.Serial.U32.Constants.SafegcdScale
 public import Proofs.Backend.Serial.U32.Constants.SqrtAdMinusOne
 public import Proofs.Backend.Serial.U32.Constants.SqrtM1
 public import Proofs.Backend.Serial.U32.Field.Add
@@ -96,13 +97,12 @@ public import Proofs.Backend.Serial.U32.Safegcd.Freeze
 public import Proofs.Backend.Serial.U32.Safegcd.Inner
 public import Proofs.Backend.Serial.U32.Safegcd.InnerStep
 public import Proofs.Backend.Serial.U32.Safegcd.Invert
-public import Proofs.Backend.Serial.U32.Safegcd.Mask25
-public import Proofs.Backend.Serial.U32.Safegcd.Mask26
+public import Proofs.Backend.Serial.U32.Safegcd.Low25Bits
+public import Proofs.Backend.Serial.U32.Safegcd.Low26Bits
 public import Proofs.Backend.Serial.U32.Safegcd.P
 public import Proofs.Backend.Serial.U32.Safegcd.Round
 public import Proofs.Backend.Serial.U32.Safegcd.Rounds
 public import Proofs.Backend.Serial.U32.Safegcd.Run
-public import Proofs.Backend.Serial.U32.Safegcd.Scale
 public import Proofs.Backend.Serial.U32.Safegcd.ScaledDiv
 public import Proofs.Backend.Serial.U32.Safegcd.ShrLow
 public import Proofs.Backend.Serial.U32.Safegcd.SmulAdd2
@@ -147,6 +147,7 @@ public import Proofs.Backend.Serial.U64.Constants.MinusOne
 public import Proofs.Backend.Serial.U64.Constants.OneMinusEdwardsDSquared
 public import Proofs.Backend.Serial.U64.Constants.R
 public import Proofs.Backend.Serial.U64.Constants.RR
+public import Proofs.Backend.Serial.U64.Constants.SafegcdScale
 public import Proofs.Backend.Serial.U64.Constants.SqrtAdMinusOne
 public import Proofs.Backend.Serial.U64.Constants.SqrtM1
 public import Proofs.Backend.Serial.U64.Field.Add
@@ -184,12 +185,11 @@ public import Proofs.Backend.Serial.U64.Safegcd.Freeze
 public import Proofs.Backend.Serial.U64.Safegcd.Inner
 public import Proofs.Backend.Serial.U64.Safegcd.InnerStep
 public import Proofs.Backend.Serial.U64.Safegcd.Invert
-public import Proofs.Backend.Serial.U64.Safegcd.Mask51
+public import Proofs.Backend.Serial.U64.Safegcd.Low51BitMask
 public import Proofs.Backend.Serial.U64.Safegcd.P
 public import Proofs.Backend.Serial.U64.Safegcd.Round
 public import Proofs.Backend.Serial.U64.Safegcd.Rounds
 public import Proofs.Backend.Serial.U64.Safegcd.Run
-public import Proofs.Backend.Serial.U64.Safegcd.Scale
 public import Proofs.Backend.Serial.U64.Safegcd.ScaledDiv
 public import Proofs.Backend.Serial.U64.Safegcd.ShrLow
 public import Proofs.Backend.Serial.U64.Safegcd.SmulAdd2

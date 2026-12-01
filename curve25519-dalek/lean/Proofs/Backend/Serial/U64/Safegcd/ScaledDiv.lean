@@ -19,7 +19,7 @@ namespace Curve25519Dalek.backend.serial.u64.safegcd
 
 /-- The state before the rounds: the counter `-1`, the modulus with the cofactor `0`, and the
 canonical form of `z` with the cofactor `u`. -/
-private noncomputable def start (u : field.FieldElement51) (z : Array U64 5#usize) :
+private noncomputable def start (u z : field.FieldElement51) :
     Word 64 × Limbs 64 4 × ZMod curve25519.p × Limbs 64 4 × ZMod curve25519.p :=
   (BitVec.allOnes 64, Limbs.Curve25519.P, 0, Limbs.Curve25519.freeze (L5 z), u.toField)
 
@@ -27,7 +27,7 @@ private noncomputable def start (u : field.FieldElement51) (z : Array U64 5#usiz
 run, the rows of the matrix of each round are small enough for the cofactors
 (`Limbs.Curve25519.matBound_innerW`). -/
 @[local step]
-private theorem scaled_div_loop_spec (u : field.FieldElement51) (z : Array U64 5#usize)
+private theorem scaled_div_loop_spec (u z : field.FieldElement51)
     (hz : Limbs.Curve25519.Tight (L5 z)) (s : State) (i : U32) (hi1 : 1 ≤ i.val)
     (hi : i.val ≤ 10) (hs : s.toR = (roundR 31 30 29)^[i.val - 1] (start u z))
     (hd : s.d.LimbsLt 52) (he : s.e.LimbsLt 52) :
@@ -62,21 +62,22 @@ division steps on the modulus and the canonical form of `z`, from the cofactor `
 the last one only computes `f` and its cofactor, from the row of the matrix with the sign of
 that `f`. -/
 @[step]
-theorem scaled_div_spec (u : field.FieldElement51) (z : Array U64 5#usize)
-    (hu : u.LimbsLt 52) (hz : Limbs.Curve25519.Tight (L5 z)) :
+theorem scaled_div_spec (u z : field.FieldElement51) (hu : u.LimbsLt 52)
+    (hz : Limbs.Curve25519.Tight (L5 z)) :
     scaled_div u z ⦃ (r : field.FieldElement51) =>
       r.toField = scaledDivR 31 30 29 9 Limbs.Curve25519.P u.toField
         (Limbs.Curve25519.freeze (L5 z)) ∧ r.LimbsLt 52 ⦄ := by
   unfold scaled_div
   step as ⟨a, ha⟩
+  step as ⟨a1, ha1⟩
   step as ⟨fe, hfe, hfeb⟩
   have hfeb' : fe.LimbsLt 52 := fun j hj => lt_trans (hfeb j hj) (by norm_num)
   have hfe0 : fe.toField = 0 := by
     rw [field.FieldElement51.toField_def, hfe]
     exact Nat.cast_zero
-  have hinit : ({ zeta := core.num.U64.MAX, f := P, d := fe, g := a, e := u } : State).toR =
+  have hinit : ({ zeta := core.num.U64.MAX, f := a1, d := fe, g := a, e := u } : State).toR =
       start u z := by
-    simp only [State.toR, start, ha, L4_P, hfe0]
+    simp only [State.toR, start, ha, ha1, hfe0]
     rfl
   step with scaled_div_loop_spec u z hz _ 1#u32 (by scalar_tac) (by scalar_tac)
     (by rw [hinit]; rfl) hfeb' hu as ⟨s, hs, hsd, hse⟩

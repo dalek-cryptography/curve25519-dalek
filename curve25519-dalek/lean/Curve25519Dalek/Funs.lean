@@ -9686,7 +9686,7 @@ def backend.serial.u64.constants.SAFEGCD_SCALE
       ])
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::P]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 351:0-351:71 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 349:0-349:71 -/
 @[global_simps, irreducible]
 def backend.serial.u64.safegcd.P : Result (Array Std.U64 4#usize) := do
   let i ← core.num.U64.MAX - 18#u64
@@ -9694,7 +9694,7 @@ def backend.serial.u64.safegcd.P : Result (Array Std.U64 4#usize) := do
   ok (Array.make 4#usize [ i, core.num.U64.MAX, core.num.U64.MAX, i1 ])
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::LOW_51_BIT_MASK]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 250:0-250:46 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 248:0-248:46 -/
 @[global_simps, irreducible]
 def backend.serial.u64.safegcd.LOW_51_BIT_MASK : Result Std.U64 := do
   let i ← 1#u64 <<< 51#i32
@@ -9715,7 +9715,7 @@ def backend.serial.u64.safegcd.subb
   ok (i4, i6)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::sub4]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 237:0-243:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 235:0-241:1 -/
 def backend.serial.u64.safegcd.sub4
   (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) :
   Result ((Array Std.U64 4#usize) × Std.U64)
@@ -9735,7 +9735,7 @@ def backend.serial.u64.safegcd.sub4
   ok (Array.make 4#usize [ r0, r1, r2, r3 ], c3)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::freeze]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 356:0-384:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 354:0-382:1 -/
 def backend.serial.u64.safegcd.freeze
   (a : backend.serial.u64.field.FieldElement51) :
   Result (Array Std.U64 4#usize)
@@ -9796,7 +9796,7 @@ def backend.serial.u64.safegcd.freeze
     (Array.make 4#usize [ i18, i21, i24, i29 ]) c1
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::carry_wide]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 270:0-284:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 268:0-282:1 -/
 def backend.serial.u64.safegcd.carry_wide
   (c0 : Std.U128) (c1 : Std.U128) (c2 : Std.U128) (c3 : Std.U128)
   (c4 : Std.U128) :
@@ -9843,7 +9843,7 @@ def backend.serial.u64.safegcd.carry_wide
   ok (Array.make 5#usize [ i20, i25, i27, i29, i31 ])
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::cof_limb]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 261:0-264:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 259:0-262:1 -/
 def backend.serial.u64.safegcd.cof_limb
   (c : Std.U128) (a : Std.U64) (b : Std.U64) (f : Std.U64) (g : Std.U64) :
   Result Std.U128
@@ -9862,7 +9862,7 @@ def backend.serial.u64.safegcd.cof_limb
   ok (core.num.U128.wrapping_add i5 i10)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::P61_I]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 257:0-257:50 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 255:0-255:50 -/
 @[global_simps, irreducible]
 def backend.serial.u64.safegcd.P61_I : Result Std.U128 := do
   let a ← backend.serial.u64.field.p_times 1#u64
@@ -9871,7 +9871,7 @@ def backend.serial.u64.safegcd.P61_I : Result Std.U128 := do
   i1 <<< 61#i32
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::P61_0]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 254:0-254:50 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 252:0-252:50 -/
 @[global_simps, irreducible]
 def backend.serial.u64.safegcd.P61_0 : Result Std.U128 := do
   let a ← backend.serial.u64.field.p_times 1#u64
@@ -9880,7 +9880,7 @@ def backend.serial.u64.safegcd.P61_0 : Result Std.U128 := do
   i1 <<< 61#i32
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::cof_row]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 291:0-310:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 289:0-308:1 -/
 def backend.serial.u64.safegcd.cof_row
   (u : backend.serial.u64.field.FieldElement51)
   (v : backend.serial.u64.field.FieldElement51) (f : Std.U64) (g : Std.U64) :
@@ -9917,7 +9917,7 @@ def backend.serial.u64.safegcd.cof_row
   backend.serial.u64.safegcd.carry_wide i12 i14 i15 i16 i17
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::shr_low]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 216:0-223:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 214:0-221:1 -/
 def backend.serial.u64.safegcd.shr_low
   (S : Std.U32) (r : Array Std.U64 4#usize) (c : Std.U64) :
   Result (Array Std.U64 4#usize)
@@ -9998,7 +9998,7 @@ def backend.serial.u64.safegcd.smul_add2
   ok (i11, i13)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::apply_row]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 228:0-234:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 226:0-232:1 -/
 def backend.serial.u64.safegcd.apply_row
   (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) (f : Std.U64)
   (g : Std.U64) :
@@ -10051,40 +10051,43 @@ def backend.serial.u64.safegcd.inner_step
   ok { zeta := i3, hf := i6, g := i10, uv := i14, qr := i18 }
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::run]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 182:4-185:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 181:4-183:5 -/
 @[rust_loop_body]
 def backend.serial.u64.safegcd.run_loop.body
-  (N : Std.U32) (s : backend.serial.u64.safegcd.Inner) (i : Std.U32) :
-  Result (ControlFlow (backend.serial.u64.safegcd.Inner × Std.U32)
-    backend.serial.u64.safegcd.Inner)
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u64.safegcd.Inner)
+  :
+  Result (ControlFlow ((core.ops.range.Range Std.U32) ×
+    backend.serial.u64.safegcd.Inner) backend.serial.u64.safegcd.Inner)
   := do
-  if i < N
-  then
+  let (o, iter1) ←
+    core.iter.range.IteratorRange.next core.iter.range.StepU32 iter
+  match o with
+  | none => ok (done s)
+  | some _ =>
     let s1 ← backend.serial.u64.safegcd.inner_step s
-    let i1 ← i + 1#u32
-    ok (cont (s1, i1))
-  else ok (done s)
+    ok (cont (iter1, s1))
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::run]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 182:4-185:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 181:4-183:5 -/
 @[rust_loop]
 def backend.serial.u64.safegcd.run_loop
-  (N : Std.U32) (s : backend.serial.u64.safegcd.Inner) (i : Std.U32) :
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u64.safegcd.Inner)
+  :
   Result backend.serial.u64.safegcd.Inner
   := do
   loop
-    (fun (s1, i1) => backend.serial.u64.safegcd.run_loop.body N s1 i1)
-    (s, i)
+    (fun (iter1, s1) => backend.serial.u64.safegcd.run_loop.body iter1 s1)
+    (iter, s)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::run]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 173:0-187:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 173:0-185:1 -/
 @[reducible]
 def backend.serial.u64.safegcd.run
   (N : Std.U32) (zeta : Std.U64) (hf : Std.U64) (g : Std.U64) :
   Result backend.serial.u64.safegcd.Inner
   := do
-  backend.serial.u64.safegcd.run_loop N
-    { zeta, hf, g, uv := 1#u64, qr := 4294967296#u64 } 0#u32
+  backend.serial.u64.safegcd.run_loop { start := 0#u32, «end» := N }
+    { zeta, hf, g, uv := 1#u64, qr := 4294967296#u64 }
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::unpack_row]:
     Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 162:0-168:1 -/
@@ -10098,7 +10101,7 @@ def backend.serial.u64.safegcd.unpack_row
   ok (i1, i3)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::inner]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 193:0-207:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 191:0-205:1 -/
 def backend.serial.u64.safegcd.inner
   (zeta : Std.U64) (f : Std.U64) (g : Std.U64) :
   Result backend.serial.u64.safegcd.Matrix
@@ -10125,7 +10128,7 @@ def backend.serial.u64.safegcd.inner
   ok { zeta := s2.zeta, u := i3, v := i6, q := i9, r := i12 }
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::round]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 334:0-343:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 332:0-341:1 -/
 def backend.serial.u64.safegcd.round
   (s : backend.serial.u64.safegcd.State) :
   Result backend.serial.u64.safegcd.State
@@ -10145,33 +10148,37 @@ def backend.serial.u64.safegcd.round
 def backend.serial.u64.safegcd.ROUNDS : Std.U32 := 10#u32
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::scaled_div]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 398:4-401:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 395:4-397:5 -/
 @[rust_loop_body]
 def backend.serial.u64.safegcd.scaled_div_loop.body
-  (s : backend.serial.u64.safegcd.State) (i : Std.U32) :
-  Result (ControlFlow (backend.serial.u64.safegcd.State × Std.U32)
-    backend.serial.u64.safegcd.State)
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u64.safegcd.State)
+  :
+  Result (ControlFlow ((core.ops.range.Range Std.U32) ×
+    backend.serial.u64.safegcd.State) backend.serial.u64.safegcd.State)
   := do
-  if i < backend.serial.u64.safegcd.ROUNDS
-  then
+  let (o, iter1) ←
+    core.iter.range.IteratorRange.next core.iter.range.StepU32 iter
+  match o with
+  | none => ok (done s)
+  | some _ =>
     let s1 ← backend.serial.u64.safegcd.round s
-    let i1 ← i + 1#u32
-    ok (cont (s1, i1))
-  else ok (done s)
+    ok (cont (iter1, s1))
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::scaled_div]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 398:4-401:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 395:4-397:5 -/
 @[rust_loop]
 def backend.serial.u64.safegcd.scaled_div_loop
-  (s : backend.serial.u64.safegcd.State) (i : Std.U32) :
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u64.safegcd.State)
+  :
   Result backend.serial.u64.safegcd.State
   := do
   loop
-    (fun (s1, i1) => backend.serial.u64.safegcd.scaled_div_loop.body s1 i1)
-    (s, i)
+    (fun (iter1, s1) => backend.serial.u64.safegcd.scaled_div_loop.body iter1
+      s1)
+    (iter, s)
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::scaled_div]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 389:0-410:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 387:0-406:1 -/
 def backend.serial.u64.safegcd.scaled_div
   (u : backend.serial.u64.field.FieldElement51)
   (z : backend.serial.u64.field.FieldElement51) :
@@ -10182,7 +10189,8 @@ def backend.serial.u64.safegcd.scaled_div
   let fe ← backend.serial.u64.field.FieldElement51.ZERO
   let s ←
     backend.serial.u64.safegcd.scaled_div_loop
-      { zeta := core.num.U64.MAX, f := a1, d := fe, g := a, e := u } 1#u32
+      { start := 1#u32, «end» := backend.serial.u64.safegcd.ROUNDS }
+      { zeta := core.num.U64.MAX, f := a1, d := fe, g := a, e := u }
   let i ← Array.index_usize s.f 0#usize
   let i1 ← Array.index_usize s.g 0#usize
   let t ← backend.serial.u64.safegcd.inner s.zeta i i1
@@ -10200,7 +10208,7 @@ def backend.serial.u64.safegcd.scaled_div
   backend.serial.u64.safegcd.cof_row s.d s.e u1 v1
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::invert]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 415:0-417:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 411:0-413:1 -/
 def backend.serial.u64.safegcd.invert
   (z : backend.serial.u64.field.FieldElement51) :
   Result backend.serial.u64.field.FieldElement51
@@ -12002,7 +12010,7 @@ def backend.serial.u32.constants.SAFEGCD_SCALE
       ])
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::P]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 339:0-348:2 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 337:0-346:2 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.P : Result (Array Std.U32 8#usize) := do
   let i ← core.num.U32.MAX - 18#u32
@@ -12014,14 +12022,14 @@ def backend.serial.u32.safegcd.P : Result (Array Std.U32 8#usize) := do
       ])
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::LOW_25_BITS]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 354:0-354:39 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 352:0-352:39 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.LOW_25_BITS : Result Std.U32 := do
   let i ← 1#u32 <<< 25#i32
   i - 1#u32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::LOW_26_BITS]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 351:0-351:39 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 349:0-349:39 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.LOW_26_BITS : Result Std.U32 := do
   let i ← 1#u32 <<< 26#i32
@@ -12042,7 +12050,7 @@ def backend.serial.u32.safegcd.subb
   ok (i4, i6)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::sub8]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 226:0-236:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 224:0-234:1 -/
 def backend.serial.u32.safegcd.sub8
   (a : Array Std.U32 8#usize) (b : Array Std.U32 8#usize) :
   Result ((Array Std.U32 8#usize) × Std.U32)
@@ -12074,7 +12082,7 @@ def backend.serial.u32.safegcd.sub8
   ok (Array.make 8#usize [ r0, r1, r2, r3, r4, r5, r6, r7 ], c7)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::freeze]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 360:0-407:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 358:0-405:1 -/
 def backend.serial.u32.safegcd.freeze
   (a : backend.serial.u32.field.FieldElement2625) :
   Result (Array Std.U32 8#usize)
@@ -12173,7 +12181,7 @@ def backend.serial.u32.safegcd.freeze
     (Array.make 8#usize [ i30, i33, i36, i39, i41, i44, i47, i52 ]) c1
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::cof_limb]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 254:0-257:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 252:0-255:1 -/
 def backend.serial.u32.safegcd.cof_limb
   (c : Std.U64) (a : Std.U32) (b : Std.U32) (f : Std.U32) (g : Std.U32) :
   Result Std.U64
@@ -12192,7 +12200,7 @@ def backend.serial.u32.safegcd.cof_limb
   ok (core.num.U64.wrapping_add i5 i10)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::P32_EVEN]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 250:0-250:44 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 248:0-248:44 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.P32_EVEN : Result Std.U64 := do
   let i ← 1#u64 <<< 26#i32
@@ -12200,7 +12208,7 @@ def backend.serial.u32.safegcd.P32_EVEN : Result Std.U64 := do
   i1 <<< 32#i32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::P32_ODD]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 247:0-247:43 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 245:0-245:43 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.P32_ODD : Result Std.U64 := do
   let i ← 1#u64 <<< 25#i32
@@ -12208,7 +12216,7 @@ def backend.serial.u32.safegcd.P32_ODD : Result Std.U64 := do
   i1 <<< 32#i32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::P32_0]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 244:0-244:42 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 242:0-242:42 -/
 @[global_simps, irreducible]
 def backend.serial.u32.safegcd.P32_0 : Result Std.U64 := do
   let i ← 1#u64 <<< 26#i32
@@ -12216,7 +12224,7 @@ def backend.serial.u32.safegcd.P32_0 : Result Std.U64 := do
   i1 <<< 32#i32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::cof_row]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 264:0-298:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 262:0-296:1 -/
 def backend.serial.u32.safegcd.cof_row
   (u : backend.serial.u32.field.FieldElement2625)
   (v : backend.serial.u32.field.FieldElement2625) (f : Std.U32) (g : Std.U32) :
@@ -12280,7 +12288,7 @@ def backend.serial.u32.safegcd.cof_row
     (Array.make 10#usize [ i22, i24, i26, i27, i28, i29, i30, i31, i32, i33 ])
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::shr_low]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 197:0-208:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 195:0-206:1 -/
 def backend.serial.u32.safegcd.shr_low
   (S : Std.U32) (r : Array Std.U32 8#usize) (c : Std.U32) :
   Result (Array Std.U32 8#usize)
@@ -12377,7 +12385,7 @@ def backend.serial.u32.safegcd.smul_add2
   ok (i11, i13)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::apply_row]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 213:0-223:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 211:0-221:1 -/
 def backend.serial.u32.safegcd.apply_row
   (a : Array Std.U32 8#usize) (b : Array Std.U32 8#usize) (f : Std.U32)
   (g : Std.U32) :
@@ -12447,40 +12455,44 @@ def backend.serial.u32.safegcd.inner_step
 def backend.serial.u32.safegcd.RUN : Std.U32 := 15#u32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::run]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 163:4-166:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 162:4-164:5 -/
 @[rust_loop_body]
 def backend.serial.u32.safegcd.run_loop.body
-  (s : backend.serial.u32.safegcd.Inner) (i : Std.U32) :
-  Result (ControlFlow (backend.serial.u32.safegcd.Inner × Std.U32)
-    backend.serial.u32.safegcd.Inner)
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u32.safegcd.Inner)
+  :
+  Result (ControlFlow ((core.ops.range.Range Std.U32) ×
+    backend.serial.u32.safegcd.Inner) backend.serial.u32.safegcd.Inner)
   := do
-  if i < backend.serial.u32.safegcd.RUN
-  then
+  let (o, iter1) ←
+    core.iter.range.IteratorRange.next core.iter.range.StepU32 iter
+  match o with
+  | none => ok (done s)
+  | some _ =>
     let s1 ← backend.serial.u32.safegcd.inner_step s
-    let i1 ← i + 1#u32
-    ok (cont (s1, i1))
-  else ok (done s)
+    ok (cont (iter1, s1))
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::run]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 163:4-166:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 162:4-164:5 -/
 @[rust_loop]
 def backend.serial.u32.safegcd.run_loop
-  (s : backend.serial.u32.safegcd.Inner) (i : Std.U32) :
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u32.safegcd.Inner)
+  :
   Result backend.serial.u32.safegcd.Inner
   := do
   loop
-    (fun (s1, i1) => backend.serial.u32.safegcd.run_loop.body s1 i1)
-    (s, i)
+    (fun (iter1, s1) => backend.serial.u32.safegcd.run_loop.body iter1 s1)
+    (iter, s)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::run]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 154:0-168:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 154:0-166:1 -/
 @[reducible]
 def backend.serial.u32.safegcd.run
   (zeta : Std.U32) (hf : Std.U32) (g : Std.U32) :
   Result backend.serial.u32.safegcd.Inner
   := do
   backend.serial.u32.safegcd.run_loop
-    { zeta, hf, g, uv := 1#u32, qr := 65536#u32 } 0#u32
+    { start := 0#u32, «end» := backend.serial.u32.safegcd.RUN }
+    { zeta, hf, g, uv := 1#u32, qr := 65536#u32 }
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::unpack_row]:
     Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 143:0-149:1 -/
@@ -12494,7 +12506,7 @@ def backend.serial.u32.safegcd.unpack_row
   ok (i1, i3)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::inner]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 174:0-188:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 172:0-186:1 -/
 def backend.serial.u32.safegcd.inner
   (zeta : Std.U32) (f : Std.U32) (g : Std.U32) :
   Result backend.serial.u32.safegcd.Matrix
@@ -12521,7 +12533,7 @@ def backend.serial.u32.safegcd.inner
   ok { zeta := s2.zeta, u := i3, v := i6, q := i9, r := i12 }
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::round]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 322:0-331:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 320:0-329:1 -/
 def backend.serial.u32.safegcd.round
   (s : backend.serial.u32.safegcd.State) :
   Result backend.serial.u32.safegcd.State
@@ -12541,33 +12553,37 @@ def backend.serial.u32.safegcd.round
 def backend.serial.u32.safegcd.ROUNDS : Std.U32 := 20#u32
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::scaled_div]: loop body 0:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 422:4-425:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 419:4-421:5 -/
 @[rust_loop_body]
 def backend.serial.u32.safegcd.scaled_div_loop.body
-  (s : backend.serial.u32.safegcd.State) (i : Std.U32) :
-  Result (ControlFlow (backend.serial.u32.safegcd.State × Std.U32)
-    backend.serial.u32.safegcd.State)
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u32.safegcd.State)
+  :
+  Result (ControlFlow ((core.ops.range.Range Std.U32) ×
+    backend.serial.u32.safegcd.State) backend.serial.u32.safegcd.State)
   := do
-  if i < backend.serial.u32.safegcd.ROUNDS
-  then
+  let (o, iter1) ←
+    core.iter.range.IteratorRange.next core.iter.range.StepU32 iter
+  match o with
+  | none => ok (done s)
+  | some _ =>
     let s1 ← backend.serial.u32.safegcd.round s
-    let i1 ← i + 1#u32
-    ok (cont (s1, i1))
-  else ok (done s)
+    ok (cont (iter1, s1))
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::scaled_div]: loop 0:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 422:4-425:5 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 419:4-421:5 -/
 @[rust_loop]
 def backend.serial.u32.safegcd.scaled_div_loop
-  (s : backend.serial.u32.safegcd.State) (i : Std.U32) :
+  (iter : core.ops.range.Range Std.U32) (s : backend.serial.u32.safegcd.State)
+  :
   Result backend.serial.u32.safegcd.State
   := do
   loop
-    (fun (s1, i1) => backend.serial.u32.safegcd.scaled_div_loop.body s1 i1)
-    (s, i)
+    (fun (iter1, s1) => backend.serial.u32.safegcd.scaled_div_loop.body iter1
+      s1)
+    (iter, s)
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::scaled_div]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 413:0-434:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 411:0-430:1 -/
 def backend.serial.u32.safegcd.scaled_div
   (u : backend.serial.u32.field.FieldElement2625)
   (z : backend.serial.u32.field.FieldElement2625) :
@@ -12578,7 +12594,8 @@ def backend.serial.u32.safegcd.scaled_div
   let fe ← backend.serial.u32.field.FieldElement2625.ZERO
   let s ←
     backend.serial.u32.safegcd.scaled_div_loop
-      { zeta := core.num.U32.MAX, f := a1, d := fe, g := a, e := u } 1#u32
+      { start := 1#u32, «end» := backend.serial.u32.safegcd.ROUNDS }
+      { zeta := core.num.U32.MAX, f := a1, d := fe, g := a, e := u }
   let i ← Array.index_usize s.f 0#usize
   let i1 ← Array.index_usize s.g 0#usize
   let t ← backend.serial.u32.safegcd.inner s.zeta i i1
@@ -12596,7 +12613,7 @@ def backend.serial.u32.safegcd.scaled_div
   backend.serial.u32.safegcd.cof_row s.d s.e u1 v1
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::invert]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 440:0-442:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 436:0-438:1 -/
 def backend.serial.u32.safegcd.invert
   (z : backend.serial.u32.field.FieldElement2625) :
   Result backend.serial.u32.field.FieldElement2625
@@ -27640,7 +27657,7 @@ def backend.serial.u32.field.FieldElement2625.MINUS_ONE
       ])
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::divide]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 449:0-451:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 445:0-447:1 -/
 def backend.serial.u32.safegcd.divide
   (x : backend.serial.u32.field.FieldElement2625)
   (z : backend.serial.u32.field.FieldElement2625) :
@@ -27873,7 +27890,7 @@ def backend.serial.u32.safegcd.Matrix.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::{impl core::clone::Clone for curve25519_dalek::backend::serial::u32::safegcd::State}::clone]:
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 307:15-307:20
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 305:15-305:20
     Visibility: public -/
 def backend.serial.u32.safegcd.State.Insts.CoreCloneClone.clone
   (self : backend.serial.u32.safegcd.State) :
@@ -27882,7 +27899,7 @@ def backend.serial.u32.safegcd.State.Insts.CoreCloneClone.clone
   ok self
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u32::safegcd::{impl core::clone::Clone for curve25519_dalek::backend::serial::u32::safegcd::State}]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 307:15-307:20 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 305:15-305:20 -/
 @[reducible]
 def backend.serial.u32.safegcd.State.Insts.CoreCloneClone : core.clone.Clone
   backend.serial.u32.safegcd.State := {
@@ -27890,7 +27907,7 @@ def backend.serial.u32.safegcd.State.Insts.CoreCloneClone : core.clone.Clone
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u32::safegcd::{impl core::marker::Copy for curve25519_dalek::backend::serial::u32::safegcd::State}]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 307:9-307:13 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 305:9-305:13 -/
 @[reducible]
 def backend.serial.u32.safegcd.State.Insts.CoreMarkerCopy : core.marker.Copy
   backend.serial.u32.safegcd.State := {
@@ -35063,7 +35080,7 @@ def backend.serial.u64.field.FieldElement51.MINUS_ONE
       ])
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::divide]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 423:0-425:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 419:0-421:1 -/
 def backend.serial.u64.safegcd.divide
   (x : backend.serial.u64.field.FieldElement51)
   (z : backend.serial.u64.field.FieldElement51) :
@@ -35270,7 +35287,7 @@ def backend.serial.u64.safegcd.Matrix.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::{impl core::clone::Clone for curve25519_dalek::backend::serial::u64::safegcd::State}::clone]:
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 319:15-319:20
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 317:15-317:20
     Visibility: public -/
 def backend.serial.u64.safegcd.State.Insts.CoreCloneClone.clone
   (self : backend.serial.u64.safegcd.State) :
@@ -35279,7 +35296,7 @@ def backend.serial.u64.safegcd.State.Insts.CoreCloneClone.clone
   ok self
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::safegcd::{impl core::clone::Clone for curve25519_dalek::backend::serial::u64::safegcd::State}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 319:15-319:20 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 317:15-317:20 -/
 @[reducible]
 def backend.serial.u64.safegcd.State.Insts.CoreCloneClone : core.clone.Clone
   backend.serial.u64.safegcd.State := {
@@ -35287,7 +35304,7 @@ def backend.serial.u64.safegcd.State.Insts.CoreCloneClone : core.clone.Clone
 }
 
 /-- Trait implementation: [curve25519_dalek::backend::serial::u64::safegcd::{impl core::marker::Copy for curve25519_dalek::backend::serial::u64::safegcd::State}]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 319:9-319:13 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 317:9-317:13 -/
 @[reducible]
 def backend.serial.u64.safegcd.State.Insts.CoreMarkerCopy : core.marker.Copy
   backend.serial.u64.safegcd.State := {

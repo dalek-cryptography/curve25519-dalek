@@ -28,34 +28,39 @@ run, the rows of the matrix of each round are small enough for the cofactors
 (`Limbs.Curve25519.U32.matBound_innerW`). -/
 @[local step]
 private theorem scaled_div_loop_spec (u z : field.FieldElement2625)
-    (hz : Limbs.Curve25519.U32.Tight (L10 z)) (s : State) (i : U32) (hi1 : 1 ≤ i.val)
-    (hi : i.val ≤ 20) (hs : s.toR = (roundR 15 15 15)^[i.val - 1] (start u z))
+    (hz : Limbs.Curve25519.U32.Tight (L10 z)) (iter : core.ops.range.Range U32) (s : State)
+    (hi1 : 1 ≤ iter.start.val) (hi : iter.start.val ≤ iter.end.val)
+    (hend : iter.end.val = 20)
+    (hs : s.toR = (roundR 15 15 15)^[iter.start.val - 1] (start u z))
     (hd : s.d.LimbsLt 26) (he : s.e.LimbsLt 26) :
-    scaled_div_loop s i ⦃ r =>
-      r.toR = (roundR 15 15 15)^[19] (start u z) ∧ r.d.LimbsLt 26 ∧ r.e.LimbsLt 26 ⦄ := by
-  have hR := ROUNDS_val
+    scaled_div_loop iter s ⦃ r =>
+      r.toR = (roundR 15 15 15)^[19] (start u z) ∧ r.d.LimbsLt 26 ∧
+        r.e.LimbsLt 26 ⦄ := by
   unfold scaled_div_loop
-  apply loop.spec_decr_nat (measure := fun x => 20 - x.2.val)
-    (inv := fun x => 1 ≤ x.2.val ∧ x.2.val ≤ 20 ∧ x.1.d.LimbsLt 26 ∧ x.1.e.LimbsLt 26 ∧
-      x.1.toR = (roundR 15 15 15)^[x.2.val - 1] (start u z))
-  · rintro ⟨s', i'⟩ ⟨hi1', hi', hd', he', hinv⟩
-    simp only at hi1' hi' hd' he' hinv ⊢
+  apply loop.spec_decr_nat (measure := fun (it, _) => 20 - it.start.val)
+    (inv := fun (it, s') => it.end.val = 20 ∧ 1 ≤ it.start.val ∧ it.start.val ≤ 20 ∧
+      s'.d.LimbsLt 26 ∧ s'.e.LimbsLt 26 ∧
+      s'.toR = (roundR 15 15 15)^[it.start.val - 1] (start u z))
+  · rintro ⟨it, s'⟩ ⟨hend', hi1', hi', hd', he', hinv⟩
     unfold scaled_div_loop.body
-    by_cases h : i' < ROUNDS
-    · simp only [h, ↓reduceIte]
+    by_cases hlt : it.start.val < it.end.val
+    · step with core.iter.range.IteratorRange.next_U32_some_spec
+        as ⟨o, it1, ho, hstart1, hend1⟩
+      subst ho
       have hM : (nextW 15 15 15 s'.toR).RowsLe 30 := by
         rw [hinv]
-        exact Limbs.Curve25519.U32.matBound_innerW hz u.toField (by scalar_tac)
+        exact Limbs.Curve25519.U32.matBound_innerW hz u.toField (by omega)
       step as ⟨s1, hs1, hs1d, hs1e⟩
-      step as ⟨i1, hi1v⟩
-      have hk : i1.val - 1 = (i'.val - 1) + 1 := by scalar_tac
-      refine ⟨by scalar_tac, by scalar_tac, hs1d, hs1e, ?_, by scalar_tac⟩
+      have hk : it1.start.val - 1 = (it.start.val - 1) + 1 := by omega
+      refine ⟨by rw [hend1]; exact hend', by omega, by omega, hs1d, hs1e, ?_, by omega⟩
       rw [hs1, hinv, hk, Function.iterate_succ_apply']
-    · simp only [h, ↓reduceIte, WP.spec_ok]
-      have hk : i'.val - 1 = 19 := by scalar_tac
+    · step with core.iter.range.IteratorRange.next_U32_none_spec as ⟨o, it1, ho, hit1⟩
+      subst ho
+      simp only [WP.spec_ok]
+      have hk : it.start.val - 1 = 19 := by omega
       refine ⟨?_, hd', he'⟩
       rw [hinv, hk]
-  · exact ⟨hi1, hi, hd, he, hs⟩
+  · exact ⟨hend, hi1, by omega, hd, he, hs⟩
 
 /-- **The translated run is `scaledDivR`**, with the cofactors in the field: 20 rounds of 30
 division steps on the modulus and the canonical form of `z`, from the cofactor `u`, of which
@@ -79,8 +84,8 @@ theorem scaled_div_spec (u z : field.FieldElement2625) (hu : u.LimbsLt 26)
       start u z := by
     simp only [State.toR, start, ha, ha1, hfe0]
     rfl
-  step with scaled_div_loop_spec u z hz _ 1#u32 (by scalar_tac) (by scalar_tac)
-    (by rw [hinit]; rfl) hfeb' hu as ⟨s, hs, hsd, hse⟩
+  step with scaled_div_loop_spec u z hz { start := 1#u32, «end» := ROUNDS } _ (by scalar_tac)
+    (by simp [ROUNDS_val]) ROUNDS_val (by rw [hinit]; rfl) hfeb' hu as ⟨s, hs, hsd, hse⟩
   step as ⟨i, hi⟩
   step as ⟨i1, hi1⟩
   step as ⟨t, ht⟩

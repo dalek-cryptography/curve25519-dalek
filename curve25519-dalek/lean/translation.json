@@ -5814,8 +5814,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 237,
-        "end_line": 243
+        "begin_line": 235,
+        "end_line": 241
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5831,8 +5831,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 356,
-        "end_line": 384
+        "begin_line": 354,
+        "end_line": 382
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5848,8 +5848,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 270,
-        "end_line": 284
+        "begin_line": 268,
+        "end_line": 282
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5865,8 +5865,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 261,
-        "end_line": 264
+        "begin_line": 259,
+        "end_line": 262
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5882,8 +5882,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 291,
-        "end_line": 310
+        "begin_line": 289,
+        "end_line": 308
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5899,8 +5899,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 216,
-        "end_line": 223
+        "begin_line": 214,
+        "end_line": 221
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5950,8 +5950,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 228,
-        "end_line": 234
+        "begin_line": 226,
+        "end_line": 232
       },
       "is_opaque": false,
       "can_fail": true,
@@ -5984,8 +5984,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 182,
-        "end_line": 185
+        "begin_line": 181,
+        "end_line": 183
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6003,8 +6003,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 182,
-        "end_line": 185
+        "begin_line": 181,
+        "end_line": 183
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6023,7 +6023,7 @@
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
         "begin_line": 173,
-        "end_line": 187
+        "end_line": 185
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6056,8 +6056,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 193,
-        "end_line": 207
+        "begin_line": 191,
+        "end_line": 205
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6073,8 +6073,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 334,
-        "end_line": 343
+        "begin_line": 332,
+        "end_line": 341
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6090,8 +6090,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 398,
-        "end_line": 401
+        "begin_line": 395,
+        "end_line": 397
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6109,8 +6109,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 398,
-        "end_line": 401
+        "begin_line": 395,
+        "end_line": 397
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6128,8 +6128,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 389,
-        "end_line": 410
+        "begin_line": 387,
+        "end_line": 406
       },
       "is_opaque": false,
       "can_fail": true,
@@ -6145,8 +6145,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 415,
-        "end_line": 417
+        "begin_line": 411,
+        "end_line": 413
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7220,8 +7220,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 226,
-        "end_line": 236
+        "begin_line": 224,
+        "end_line": 234
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7237,8 +7237,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 360,
-        "end_line": 407
+        "begin_line": 358,
+        "end_line": 405
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7254,8 +7254,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 254,
-        "end_line": 257
+        "begin_line": 252,
+        "end_line": 255
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7271,8 +7271,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 264,
-        "end_line": 298
+        "begin_line": 262,
+        "end_line": 296
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7288,8 +7288,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 197,
-        "end_line": 208
+        "begin_line": 195,
+        "end_line": 206
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7339,8 +7339,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 213,
-        "end_line": 223
+        "begin_line": 211,
+        "end_line": 221
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7373,8 +7373,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 163,
-        "end_line": 166
+        "begin_line": 162,
+        "end_line": 164
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7392,8 +7392,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 163,
-        "end_line": 166
+        "begin_line": 162,
+        "end_line": 164
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7412,7 +7412,7 @@
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
         "begin_line": 154,
-        "end_line": 168
+        "end_line": 166
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7445,8 +7445,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 174,
-        "end_line": 188
+        "begin_line": 172,
+        "end_line": 186
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7462,8 +7462,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 322,
-        "end_line": 331
+        "begin_line": 320,
+        "end_line": 329
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7479,8 +7479,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 422,
-        "end_line": 425
+        "begin_line": 419,
+        "end_line": 421
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7498,8 +7498,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 422,
-        "end_line": 425
+        "begin_line": 419,
+        "end_line": 421
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7517,8 +7517,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 413,
-        "end_line": 434
+        "begin_line": 411,
+        "end_line": 430
       },
       "is_opaque": false,
       "can_fail": true,
@@ -7534,8 +7534,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 440,
-        "end_line": 442
+        "begin_line": 436,
+        "end_line": 438
       },
       "is_opaque": false,
       "can_fail": true,
@@ -11023,8 +11023,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 449,
-        "end_line": 451
+        "begin_line": 445,
+        "end_line": 447
       },
       "is_opaque": false,
       "can_fail": true,
@@ -11197,8 +11197,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 307,
-        "end_line": 307
+        "begin_line": 305,
+        "end_line": 305
       },
       "is_opaque": false,
       "can_fail": true,
@@ -12015,8 +12015,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 423,
-        "end_line": 425
+        "begin_line": 419,
+        "end_line": 421
       },
       "is_opaque": false,
       "can_fail": true,
@@ -12172,8 +12172,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 319,
-        "end_line": 319
+        "begin_line": 317,
+        "end_line": 317
       },
       "is_opaque": false,
       "can_fail": true,
@@ -34389,8 +34389,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 320,
-        "end_line": 329
+        "begin_line": 318,
+        "end_line": 327
       }
     },
     {
@@ -34449,8 +34449,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 308,
-        "end_line": 317
+        "begin_line": 306,
+        "end_line": 315
       }
     },
     {
@@ -35657,8 +35657,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 351,
-        "end_line": 351
+        "begin_line": 349,
+        "end_line": 349
       },
       "can_fail": true
     },
@@ -35670,8 +35670,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 250,
-        "end_line": 250
+        "begin_line": 248,
+        "end_line": 248
       },
       "can_fail": true
     },
@@ -35683,8 +35683,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 257,
-        "end_line": 257
+        "begin_line": 255,
+        "end_line": 255
       },
       "can_fail": true
     },
@@ -35696,8 +35696,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 254,
-        "end_line": 254
+        "begin_line": 252,
+        "end_line": 252
       },
       "can_fail": true
     },
@@ -35735,8 +35735,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 339,
-        "end_line": 348
+        "begin_line": 337,
+        "end_line": 346
       },
       "can_fail": true
     },
@@ -35748,8 +35748,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 354,
-        "end_line": 354
+        "begin_line": 352,
+        "end_line": 352
       },
       "can_fail": true
     },
@@ -35761,8 +35761,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 351,
-        "end_line": 351
+        "begin_line": 349,
+        "end_line": 349
       },
       "can_fail": true
     },
@@ -35774,8 +35774,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 250,
-        "end_line": 250
+        "begin_line": 248,
+        "end_line": 248
       },
       "can_fail": true
     },
@@ -35787,8 +35787,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 247,
-        "end_line": 247
+        "begin_line": 245,
+        "end_line": 245
       },
       "can_fail": true
     },
@@ -35800,8 +35800,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 244,
-        "end_line": 244
+        "begin_line": 242,
+        "end_line": 242
       },
       "can_fail": true
     },
@@ -39574,8 +39574,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 307,
-        "end_line": 307
+        "begin_line": 305,
+        "end_line": 305
       },
       "impl_trait_def_id": 0,
       "impl_trait_rust_name": "core::clone::Clone",
@@ -39589,8 +39589,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u32/safegcd.rs",
-        "begin_line": 307,
-        "end_line": 307
+        "begin_line": 305,
+        "end_line": 305
       },
       "impl_trait_def_id": 12,
       "impl_trait_rust_name": "core::marker::Copy",
@@ -39904,8 +39904,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 319,
-        "end_line": 319
+        "begin_line": 317,
+        "end_line": 317
       },
       "impl_trait_def_id": 0,
       "impl_trait_rust_name": "core::clone::Clone",
@@ -39919,8 +39919,8 @@
       "is_local": true,
       "source": {
         "file": "curve25519-dalek/src/backend/serial/u64/safegcd.rs",
-        "begin_line": 319,
-        "end_line": 319
+        "begin_line": 317,
+        "end_line": 317
       },
       "impl_trait_def_id": 12,
       "impl_trait_rust_name": "core::marker::Copy",

@@ -442,7 +442,7 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
 Unit
 
 /-- [curve25519_dalek::backend::serial::u64::safegcd::State]
-    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 320:0-329:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u64/safegcd.rs', lines 318:0-327:1 -/
 structure backend.serial.u64.safegcd.State where
   zeta : Std.U64
   f : Array Std.U64 4#usize
@@ -487,7 +487,7 @@ def backend.serial.scalar_mul.precomputed_straus.«VartimePrecomputedMultiscalar
 Unit
 
 /-- [curve25519_dalek::backend::serial::u32::safegcd::State]
-    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 308:0-317:1 -/
+    Source: 'curve25519-dalek/src/backend/serial/u32/safegcd.rs', lines 306:0-315:1 -/
 structure backend.serial.u32.safegcd.State where
   zeta : Std.U32
   f : Array Std.U32 8#usize

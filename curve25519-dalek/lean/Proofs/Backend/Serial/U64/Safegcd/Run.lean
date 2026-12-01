@@ -11,26 +11,33 @@ namespace Curve25519Dalek.backend.serial.u64.safegcd
 
 /-- The loop of `run`: the steps that remain, on the state on words. -/
 @[local step]
-private theorem run_loop_spec (N : U32) (s : Inner) (i : U32) (hi : i.val ≤ N.val) :
-    run_loop N s i ⦃ r => r.toW = InnerW.step^[N.val - i.val] s.toW ⦄ := by
+private theorem run_loop_spec (iter : core.ops.range.Range U32) (s : Inner)
+    (hiter : iter.start.val ≤ iter.end.val) :
+    run_loop iter s ⦃ r => r.toW = InnerW.step^[iter.end.val - iter.start.val] s.toW ⦄ := by
   unfold run_loop
-  apply loop.spec_decr_nat (measure := fun x => N.val - x.2.val)
-    (inv := fun x => x.2.val ≤ N.val ∧
-      InnerW.step^[N.val - x.2.val] x.1.toW = InnerW.step^[N.val - i.val] s.toW)
-  · rintro ⟨s', i'⟩ ⟨hi', hinv⟩
-    simp only at hi' hinv ⊢
+  apply loop.spec_decr_nat (measure := fun (it, _) => it.end.val - it.start.val)
+    (inv := fun (it, s') => it.end = iter.end ∧ it.start.val ≤ it.end.val ∧
+      InnerW.step^[it.end.val - it.start.val] s'.toW =
+        InnerW.step^[iter.end.val - iter.start.val] s.toW)
+  · rintro ⟨it, s'⟩ ⟨hend, hle, hinv⟩
     unfold run_loop.body
-    by_cases h : i' < N
-    · simp only [h, ↓reduceIte]
-      step*
-      have hk : N.val - i'.val = (N.val - i1.val) + 1 := by scalar_tac
-      refine ⟨by scalar_tac, ?_, by scalar_tac⟩
-      rw [← hinv, hk, Function.iterate_succ_apply, s1_post]
-    · simp only [h, ↓reduceIte, WP.spec_ok]
-      have hk : N.val - i'.val = 0 := by scalar_tac
-      rw [← hinv, hk]
+    by_cases hlt : it.start.val < it.end.val
+    · step with core.iter.range.IteratorRange.next_U32_some_spec
+        as ⟨o, it1, ho, hstart1, hend1⟩
+      subst ho
+      step as ⟨s1, hs1⟩
+      have hk : it.end.val - it.start.val = (it1.end.val - it1.start.val) + 1 := by
+        rw [hend1]
+        scalar_tac
+      refine ⟨hend1.trans hend, by rw [hend1]; scalar_tac, ?_, by rw [hend1]; scalar_tac⟩
+      rw [← hinv, hk, Function.iterate_succ_apply, hs1]
+    · have hs'' : it.start.val = it.end.val := Nat.le_antisymm hle (Nat.le_of_not_lt hlt)
+      step with core.iter.range.IteratorRange.next_U32_none_spec as ⟨o, it1, ho, hit1⟩
+      subst ho
+      simp only [WP.spec_ok]
+      rw [← hinv, hs'', Nat.sub_self]
       rfl
-  · exact ⟨hi, rfl⟩
+  · exact ⟨rfl, hiter, rfl⟩
 
 /-- **A run of division steps is `runW`**: `N` steps of `InnerW.step` from the identity
 matrix, whose rows are packed, each in one word as `u + 2 ^ 32 * v`. -/
@@ -45,7 +52,7 @@ theorem run_spec (N : U32) (zeta hf g : U64) :
     have h2 : pack 31 (0 : Word 64) 1 = 4294967296#64 := by decide
     rw [h1, h2]
     rfl
-  rw [r_post, Nat.sub_zero, hinit]
+  rw [r_post, hinit]
   rfl
 
 end Curve25519Dalek.backend.serial.u64.safegcd

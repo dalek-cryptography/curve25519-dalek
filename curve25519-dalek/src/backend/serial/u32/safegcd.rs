@@ -159,10 +159,8 @@ fn run(zeta: u32, hf: u32, g: u32) -> Inner {
         uv: 1,
         qr: 0x1_0000,
     };
-    let mut i = 0u32;
-    while i < RUN {
+    for _ in 0..RUN {
         s = inner_step(s);
-        i += 1;
     }
     s
 }
@@ -418,10 +416,8 @@ fn scaled_div(u: &FieldElement2625, z: &FieldElement2625) -> FieldElement2625 {
         g: freeze(z),
         e: *u,
     };
-    let mut i = 1u32;
-    while i < ROUNDS {
+    for _ in 1..ROUNDS {
         s = round(&s);
-        i += 1;
     }
     // in the last round only `f` and its cofactor are needed: `f` ends on `1` or `-1` when
     // `z` is not zero, and its sign goes to the cofactor, through the row of the matrix

@@ -9,6 +9,7 @@ import Proofs.Backend.Serial.U64.Safegcd.P
 import Proofs.Backend.Serial.U64.Safegcd.Round
 import Proofs.Backend.Serial.U64.Safegcd.Rounds
 import Proofs.Backend.Serial.U64.Field.Zero
+import Proofs.External.Subtle.Contract
 public section
 
 open Aeneas Aeneas.Std Result
@@ -58,7 +59,8 @@ private theorem scaled_div_loop_spec (u : field.FieldElement51) (z : Array U64 5
 
 /-- **The translated run is `scaledDivR`**, with the cofactors in the field: 10 rounds of 59
 division steps on the modulus and the canonical form of `z`, from the cofactor `u`, of which
-the last one only computes `f` and its cofactor. -/
+the last one only computes `f` and its cofactor, from the row of the matrix with the sign of
+that `f`. -/
 @[step]
 theorem scaled_div_spec (u : field.FieldElement51) (z : Array U64 5#usize)
     (hu : u.LimbsLt 52) (hz : Limbs.Curve25519.Tight (L5 z)) :
@@ -84,6 +86,7 @@ theorem scaled_div_spec (u : field.FieldElement51) (z : Array U64 5#usize)
   step as ⟨f, hf⟩
   step as ⟨i2, hi2⟩
   step as ⟨i3, hi3⟩
+  step as ⟨i4, hi4⟩
   have hi' : i.bv = (L4 s.f)[0] := by
     rw [hi]
     rfl
@@ -98,15 +101,34 @@ theorem scaled_div_spec (u : field.FieldElement51) (z : Array U64 5#usize)
   obtain ⟨hb1, -⟩ : (nextW 31 30 29 s.toR).RowsLe 59 := by
     rw [hs]
     exact Limbs.Curve25519.matBound_innerW hz u.toField le_rfl
-  step with cof_row_spec s.d s.e t.u t.v _ hsd hse (by rw [htu, htv]; exact hb1)
-    as ⟨r, hr, hrb⟩
-  refine ⟨?_, hrb⟩
-  have hmsb : decide (i3 = 1#u64) = (L4 f).back.msb := by
-    rw [msb_of_shr63 i2 i3 hi3, hi2]
+  rw [← htu, ← htv] at hb1
+  -- the `Choice` is the sign of `f`
+  have hi4' : i4 = bif (L4 f).back.msb then 1#u8 else 0#u8 := by
+    rw [hi4, u8_of_shr63 i2 i3 hi3, hi2]
     rfl
+  step with subtle.Choice.Insts.CoreConvertFromU8.from_spec i4
+    (by rw [hi4']; exact isValid_cond _) as ⟨neg, hneg, hneg'⟩
+  rw [hi4'] at hneg'
+  step as ⟨i5, hi5⟩
+  step with U64.Insts.SubtleConditionallySelectable.conditional_select_spec t.u i5 neg hneg
+    as ⟨u1, hu1a, hu1b⟩
+  step as ⟨i6, hi6⟩
+  step with U64.Insts.SubtleConditionallySelectable.conditional_select_spec t.v i6 neg hneg
+    as ⟨v1, hv1a, hv1b⟩
+  -- the row of the matrix, negated when `f` is negative
+  have h0 : UScalar.bv 0#u64 = 0#64 := rfl
+  have hu1 : u1.bv = bif (L4 f).back.msb then -t.u.bv else t.u.bv := by
+    rw [eq_cond_of_choice hneg' ⟨hu1a, hu1b⟩, Bool.apply_cond U64.bv, hi5]
+    simp only [core.num.U64.wrapping_sub_bv_eq, h0, U64.bv, BitVec.zero_sub]
+  have hv1 : v1.bv = bif (L4 f).back.msb then -t.v.bv else t.v.bv := by
+    rw [eq_cond_of_choice hneg' ⟨hv1a, hv1b⟩, Bool.apply_cond U64.bv, hi6]
+    simp only [core.num.U64.wrapping_sub_bv_eq, h0, U64.bv, BitVec.zero_sub]
+  step with cof_row_spec s.d s.e u1 v1 hsd hse
+    (by rw [hu1, hv1]; exact abs_cond_neg_add_le (by norm_num) hb1 _) as ⟨r, hr, hrb⟩
+  refine ⟨?_, hrb⟩
   have hs' : s.toR = (roundR 31 30 29)^[9] (BitVec.allOnes 64, Limbs.Curve25519.P,
       (0 : ZMod curve25519.p), Limbs.Curve25519.freeze (L5 z), u.toField) := hs
-  rw [hr, hmsb, hf, htu, htv, scaledDivR, ← hs']
+  rw [hr, hu1, hv1, hf, htu, htv, scaledDivR, ← hs']
   rfl
 
 end Curve25519Dalek.backend.serial.u64.safegcd

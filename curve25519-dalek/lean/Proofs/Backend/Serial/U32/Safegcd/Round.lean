@@ -37,10 +37,10 @@ theorem round_spec (s : State) (hd : s.d.LimbsLt 26) (he : s.e.LimbsLt 26)
   have hr : t.r.bv = (nextW 15 15 15 s.toR).r := congrArg MatW.r htW
   have hzeta : t.zeta.bv = (nextW 15 15 15 s.toR).zeta := congrArg MatW.zeta htW
   obtain ⟨hb1, hb2⟩ := hM
-  step with cof_row_spec s.d s.e t.u t.v false hd he (by rw [hu, hv]; exact hb1)
+  step with cof_row_spec s.d s.e t.u t.v hd he (by rw [hu, hv]; exact hb1)
     as ⟨d1, hd1, hd1b⟩
   step as ⟨a1, ha1⟩
-  step with cof_row_spec s.d s.e t.q t.r false hd he (by rw [hq, hr]; exact hb2)
+  step with cof_row_spec s.d s.e t.q t.r hd he (by rw [hq, hr]; exact hb2)
     as ⟨e1, he1, he1b⟩
   refine ⟨?_, hd1b, he1b⟩
   simp only [State.toR, roundR, ha, ha1, hd1, he1]

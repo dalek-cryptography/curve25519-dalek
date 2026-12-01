@@ -67,24 +67,21 @@ theorem toNat_add_mul_signExtend {w v : ℕ} (hwv : w ≤ v) (c : Word v) (a b f
   rw [e, BitVec.toNat_ofInt, Int.emod_eq_of_lt h0 (by exact_mod_cast h1)]
   exact Int.toNat_of_nonneg h0
 
-/-- The word that `±f` is selected into has the signed value `±f`, for `f` away from the most
-negative word. -/
-theorem toInt_select_neg {w K : ℕ} (hw : K + 2 ≤ w) {f : Word w} (hf : |f.toInt| ≤ 2 ^ K)
-    (neg : Bool) : (Word.select neg (-f) f).toInt = bif neg then -f.toInt else f.toInt := by
+/-- The word `±f` has the signed value `±f`, for `f` away from the most negative word. -/
+theorem toInt_cond_neg {w K : ℕ} (hw : K + 2 ≤ w) {f : Word w} (hf : |f.toInt| ≤ 2 ^ K)
+    (neg : Bool) : (bif neg then -f else f).toInt = bif neg then -f.toInt else f.toInt := by
   cases neg
-  · simp
-  · simp only [Word.select_true, Bool.cond_true]
-    exact Word.toInt_neg_of_inSRange (Word.inSRange_of_abs_le hw (by rwa [abs_neg]))
+  · rfl
+  · exact Word.toInt_neg_of_inSRange (Word.inSRange_of_abs_le hw (by rwa [abs_neg]))
 
 section Ring
 
 variable {R : Type*} [CommRing R]
 
-/-- `d * f + e * g` for a row `(f, g)` of the transition matrix, read as signed integers, and
-negated when `neg` is set. There is no division by a power of two. -/
-def cofR {w : ℕ} (d e : R) (f g : Word w) (neg : Bool) : R :=
-  bif neg then -(d * (f.toInt : R) + e * (g.toInt : R))
-  else d * (f.toInt : R) + e * (g.toInt : R)
+/-- `d * f + e * g` for a row `(f, g)` of the transition matrix, read as signed integers.
+There is no division by a power of two. -/
+def cofR {w : ℕ} (d e : R) (f g : Word w) : R :=
+  d * (f.toInt : R) + e * (g.toInt : R)
 
 /-- One round with the cofactors in a ring, on the state `(zeta, f, d, g, e)`: the division
 steps on the lowest limbs of `f` and `g`, then the rows of their matrix applied to the
@@ -93,19 +90,20 @@ def roundR {w n : ℕ} (K N₁ N₂ : ℕ) (s : Word w × Limbs w (n + 1) × R �
     Word w × Limbs w (n + 1) × R × Limbs w (n + 1) × R :=
   let t := innerW K N₁ N₂ s.1 s.2.1[0] s.2.2.2.1[0]
   (t.zeta, Limbs.applyRow s.2.1 s.2.2.2.1 t.u t.v (N₁ + N₂),
-    cofR s.2.2.1 s.2.2.2.2 t.u t.v false,
+    cofR s.2.2.1 s.2.2.2.2 t.u t.v,
     Limbs.applyRow s.2.1 s.2.2.2.1 t.q t.r (N₁ + N₂),
-    cofR s.2.2.1 s.2.2.2.2 t.q t.r false)
+    cofR s.2.2.1 s.2.2.2.2 t.q t.r)
 
 /-- The run with the cofactors in a ring: `r` rounds from `f = m`, `g = y` and the cofactors
-`0` and `u`, then a last round of which only `f` and its cofactor are computed. The sign of
-the last `f` goes to its cofactor. -/
+`0` and `u`, then a last round of which only `f` and its cofactor are computed. The row of
+the matrix is negated when that `f` is negative, so that its sign goes to the cofactor. -/
 def scaledDivR {w n : ℕ} (K N₁ N₂ r : ℕ) (m : Limbs w (n + 1)) (u : R) (y : Limbs w (n + 1)) :
     R :=
   let s := (roundR K N₁ N₂)^[r] (BitVec.allOnes w, m, 0, y, u)
   let t := innerW K N₁ N₂ s.1 s.2.1[0] s.2.2.2.1[0]
   let f := Limbs.applyRow s.2.1 s.2.2.2.1 t.u t.v (N₁ + N₂)
-  cofR s.2.2.1 s.2.2.2.2 t.u t.v f.back.msb
+  cofR s.2.2.1 s.2.2.2.2 (bif f.back.msb then -t.u else t.u)
+    (bif f.back.msb then -t.v else t.v)
 
 /-- The matrix of the next round of a state: the division steps on the lowest limbs of its
 operands. -/
@@ -144,11 +142,11 @@ theorem round_facts {w n K N₁ N₂ N : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁
     M.zeta.toInt = -(hdivstep^[N₁ + N₂] t).1 - 1 ∧
       (Limbs.applyRow s.2.1 s.2.2.2.1 M.u M.v (N₁ + N₂)).toInt = (hdivstep^[N₁ + N₂] t).2.1 ∧
       (Limbs.applyRow s.2.1 s.2.2.2.1 M.q M.r (N₁ + N₂)).toInt = (hdivstep^[N₁ + N₂] t).2.2 ∧
-      cofR s.2.2.1 s.2.2.2.2 M.u M.v false * (x : ZMod m) =
+      cofR s.2.2.1 s.2.2.2.2 M.u M.v * (x : ZMod m) =
         2 ^ (N + (N₁ + N₂)) * ((hdivstep^[N₁ + N₂] t).2.1 : ZMod m) * u₀ ∧
-      cofR s.2.2.1 s.2.2.2.2 M.q M.r false * (x : ZMod m) =
+      cofR s.2.2.1 s.2.2.2.2 M.q M.r * (x : ZMod m) =
         2 ^ (N + (N₁ + N₂)) * ((hdivstep^[N₁ + N₂] t).2.2 : ZMod m) * u₀ ∧
-      (x = 0 → cofR s.2.2.1 s.2.2.2.2 M.u M.v false = 0) := by
+      (x = 0 → cofR s.2.2.1 s.2.2.2.2 M.u M.v = 0) := by
   obtain ⟨i, F, G⟩ := t
   obtain ⟨hz, hF, hG, hd, he, hd0⟩ := h
   dsimp only at hz hF hG hd he hd0 hodd hf hg hi
@@ -173,13 +171,13 @@ theorem round_facts {w n K N₁ N₂ N : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁
   · exact Limbs.applyRow_spec hN _ _ hb2 hA2 (by rw [hF]; exact hf) (by rw [hG]; exact hg) hB
   · have e := congrArg (Int.cast : ℤ → ZMod m) hI1
     push_cast at e
-    simp only [cofR, Bool.cond_false]
+    simp only [cofR]
     rw [pow_add]
     linear_combination (M.u.toInt : ZMod m) * hd + (M.v.toInt : ZMod m) * he -
       2 ^ N * u₀ * e
   · have e := congrArg (Int.cast : ℤ → ZMod m) hI2
     push_cast at e
-    simp only [cofR, Bool.cond_false]
+    simp only [cofR]
     rw [pow_add]
     linear_combination (M.q.toInt : ZMod m) * hd + (M.r.toInt : ZMod m) * he -
       2 ^ N * u₀ * e
@@ -187,7 +185,7 @@ theorem round_facts {w n K N₁ N₂ N : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁
     obtain ⟨hG0, hd0'⟩ := hd0 hx
     have hv := xstep_iterate_of_snd_eq_zero (t := (i, F, G)) hG0 (N₁ + N₂) (c := (1, 0, 0, 1))
       rfl
-    simp only [cofR, Bool.cond_false]
+    simp only [cofR]
     rw [hd0', hMv, hv]
     simp
 
@@ -227,9 +225,75 @@ theorem relS_iterate {w n K N₁ N₂ : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁ 
       Function.iterate_add_apply, add_comm (N₁ + N₂) ((N₁ + N₂) * r)]
     exact hs
 
-theorem cofR_eq {R : Type*} [CommRing R] {w : ℕ} (d e : R) (f g : Word w) (neg : Bool) :
-    cofR d e f g neg = bif neg then -cofR d e f g false else cofR d e f g false := by
-  cases neg <;> rfl
+/-- Negating a row, away from the most negative word, keeps the sum of the absolute values of
+its entries. -/
+theorem abs_cond_neg_add_le {w K : ℕ} (hw : K + 2 ≤ w) {f g : Word w}
+    (hfg : |f.toInt| + |g.toInt| ≤ 2 ^ K) (neg : Bool) :
+    |(bif neg then -f else f).toInt| + |(bif neg then -g else g).toInt| ≤ 2 ^ K := by
+  have hf : |f.toInt| ≤ 2 ^ K := by linarith [abs_nonneg g.toInt]
+  have hg : |g.toInt| ≤ 2 ^ K := by linarith [abs_nonneg f.toInt]
+  rw [toInt_cond_neg hw hf, toInt_cond_neg hw hg]
+  cases neg
+  · exact hfg
+  · simpa only [Bool.cond_true, abs_neg] using hfg
+
+/-- A row with both entries negated, away from the most negative word, gives the opposite. -/
+theorem cofR_cond_neg {R : Type*} [CommRing R] {w K : ℕ} (hw : K + 2 ≤ w) (d e : R)
+    {f g : Word w} (hfg : |f.toInt| + |g.toInt| ≤ 2 ^ K) (neg : Bool) :
+    cofR d e (bif neg then -f else f) (bif neg then -g else g) =
+      bif neg then -cofR d e f g else cofR d e f g := by
+  have hf : |f.toInt| ≤ 2 ^ K := by linarith [abs_nonneg g.toInt]
+  have hg : |g.toInt| ≤ 2 ^ K := by linarith [abs_nonneg f.toInt]
+  simp only [cofR, toInt_cond_neg hw hf, toInt_cond_neg hw hg]
+  cases neg
+  · rfl
+  · simp only [Bool.cond_true]
+    push_cast
+    ring
+
+/-- Along a run, the rows of the matrix of the next round have absolute sum at most
+`2 ^ (N₁ + N₂)`. This is the bound that applying a row to the cofactors needs. -/
+theorem matBound_innerW_iterate {w n K N₁ N₂ r : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁ ≤ K)
+    (hN₂ : N₂ ≤ K) (hN : N₁ + N₂ + 2 ≤ w) {p : ℕ} (hodd : p % 2 = 1) (m : Limbs w (n + 1))
+    (hm : m.toNat = p) (hmB : 2 * p < 2 ^ (w * (n + 1))) (y : Limbs w (n + 1))
+    (hy : y.toNat < p) (hi : 2 * ((N₁ + N₂) * (r + 1) + 1) ≤ 2 ^ w) (u : ZMod p) {k : ℕ}
+    (hk : k ≤ r) :
+    (nextW K N₁ N₂ ((roundR K N₁ N₂)^[k] (BitVec.allOnes w, m, (0 : ZMod p), y, u))).RowsLe
+      (N₁ + N₂) := by
+  have hw0 : 0 < w := by omega
+  have hmI : m.toInt = p := by rw [Limbs.toInt_of_lt (by rw [hm]; exact hmB), hm]
+  have hyI : y.toInt = y.toNat := Limbs.toInt_of_lt (by omega)
+  have hpodd : (p : ℤ) % 2 = 1 := by omega
+  have hB : (2 : ℤ) * p < 2 ^ (w * (n + 1)) := by exact_mod_cast hmB
+  have hiZ : (2 : ℤ) * (((N₁ + N₂) * (r + 1) : ℕ) + 1) ≤ 2 ^ w := by exact_mod_cast hi
+  have hkr : (((N₁ + N₂) * k : ℕ) : ℤ) + (N₁ + N₂ : ℕ) ≤ ((N₁ + N₂) * (r + 1) : ℕ) := by
+    have : (N₁ + N₂) * k + (N₁ + N₂) ≤ (N₁ + N₂) * (r + 1) := by
+      rw [← Nat.mul_succ]
+      exact Nat.mul_le_mul_left _ (by omega)
+    exact_mod_cast this
+  have h0 : RelS p (y.toNat : ℤ) u 0 (BitVec.allOnes w, m, (0 : ZMod p), y, u)
+      (0, (p : ℤ), (y.toNat : ℤ)) := by
+    refine ⟨?_, hmI, hyI, ?_, ?_, fun hx => ⟨hx, rfl⟩⟩
+    · simp only [BitVec.toInt_allOnes, hw0, ↓reduceIte]
+      norm_num
+    · simp
+    · simp [mul_comm]
+  have hfB : |((0 : ℤ), (p : ℤ), (y.toNat : ℤ)).2.1| ≤ (p : ℤ) := by simp
+  have hgB : |((0 : ℤ), (p : ℤ), (y.toNat : ℤ)).2.2| ≤ (p : ℤ) := by
+    simp only [Nat.abs_cast]
+    exact_mod_cast hy.le
+  obtain ⟨hz, hF, hG, -⟩ := relS_iterate hw hN₁ hN₂ hN h0 hpodd hfB hgB hB k
+    (by simp only [abs_zero]; linarith [Int.natCast_nonneg (N₁ + N₂)])
+  have hc := abs_iterate_hdivstep_fst_le ((0 : ℤ), (p : ℤ), (y.toNat : ℤ)) ((N₁ + N₂) * k)
+  rw [abs_zero, zero_add] at hc
+  obtain ⟨-, hMu, hMv, hMq, hMr⟩ := innerW_spec hw hN₁ hN₂ hN hz
+    (by rw [← hF]; exact Limbs.head_modEq _) (by rw [← hG]; exact Limbs.head_modEq _)
+    (iterate_hdivstep_odd hpodd _) (by linarith)
+  obtain ⟨hb1, hb2, -⟩ := matBound_iterate
+    (hdivstep^[(N₁ + N₂) * k] ((0 : ℤ), (p : ℤ), (y.toNat : ℤ))) (N₁ + N₂)
+  unfold MatW.RowsLe nextW
+  rw [hMu, hMv, hMq, hMr]
+  exact ⟨hb1, hb2⟩
 
 /-- **The run with the cofactors in a field.** For an odd prime `p` below half the range of
 the limbs, of at most `b` bits, and `y < p`, `r + 1` rounds that amount to
@@ -285,8 +349,10 @@ theorem scaledDivR_spec {w n K N₁ N₂ r : ℕ} (hw : w = 2 * K + 2) (hN₁ : 
   have hmsb : ∀ a : Limbs w (n + 1), a.back.msb = decide (a.toInt < 0) := fun a =>
     Bool.eq_iff_iff.mpr ⟨fun h => decide_eq_true ((Limbs.toInt_neg_iff hw0 a).mpr h),
       fun h => (Limbs.toInt_neg_iff hw0 a).mp (of_decide_eq_true h)⟩
+  obtain ⟨hrow, -⟩ := matBound_innerW_iterate hw hN₁ hN₂ hN hodd m hm hmB y hy hi u (le_refl r)
+  simp only [nextW] at hrow
   simp only [scaledDivR]
-  rw [cofR_eq, hmsb, hf']
+  rw [cofR_cond_neg hN _ _ hrow, hmsb, hf']
   rw [Int.cast_natCast] at hd'
   rcases Nat.eq_zero_or_pos y.toNat with hy0 | hy0
   · -- `y = 0`: the cofactor of `f` stays `0`
@@ -313,49 +379,5 @@ theorem scaledDivR_spec {w n K N₁ N₂ r : ℕ} (hw : w = 2 * K + 2) (hN₁ : 
       simp only [Nat.cast_one, show ((-1 : ℤ) < 0) by norm_num, decide_true, Bool.cond_true]
       rw [neg_mul, hd']
       ring
-
-/-- Along a run, the rows of the matrix of the next round have absolute sum at most
-`2 ^ (N₁ + N₂)`. This is the bound that applying a row to the cofactors needs. -/
-theorem matBound_innerW_iterate {w n K N₁ N₂ r : ℕ} (hw : w = 2 * K + 2) (hN₁ : N₁ ≤ K)
-    (hN₂ : N₂ ≤ K) (hN : N₁ + N₂ + 2 ≤ w) {p : ℕ} (hodd : p % 2 = 1) (m : Limbs w (n + 1))
-    (hm : m.toNat = p) (hmB : 2 * p < 2 ^ (w * (n + 1))) (y : Limbs w (n + 1))
-    (hy : y.toNat < p) (hi : 2 * ((N₁ + N₂) * (r + 1) + 1) ≤ 2 ^ w) (u : ZMod p) {k : ℕ}
-    (hk : k ≤ r) :
-    (nextW K N₁ N₂ ((roundR K N₁ N₂)^[k] (BitVec.allOnes w, m, (0 : ZMod p), y, u))).RowsLe
-      (N₁ + N₂) := by
-  have hw0 : 0 < w := by omega
-  have hmI : m.toInt = p := by rw [Limbs.toInt_of_lt (by rw [hm]; exact hmB), hm]
-  have hyI : y.toInt = y.toNat := Limbs.toInt_of_lt (by omega)
-  have hpodd : (p : ℤ) % 2 = 1 := by omega
-  have hB : (2 : ℤ) * p < 2 ^ (w * (n + 1)) := by exact_mod_cast hmB
-  have hiZ : (2 : ℤ) * (((N₁ + N₂) * (r + 1) : ℕ) + 1) ≤ 2 ^ w := by exact_mod_cast hi
-  have hkr : (((N₁ + N₂) * k : ℕ) : ℤ) + (N₁ + N₂ : ℕ) ≤ ((N₁ + N₂) * (r + 1) : ℕ) := by
-    have : (N₁ + N₂) * k + (N₁ + N₂) ≤ (N₁ + N₂) * (r + 1) := by
-      rw [← Nat.mul_succ]
-      exact Nat.mul_le_mul_left _ (by omega)
-    exact_mod_cast this
-  have h0 : RelS p (y.toNat : ℤ) u 0 (BitVec.allOnes w, m, (0 : ZMod p), y, u)
-      (0, (p : ℤ), (y.toNat : ℤ)) := by
-    refine ⟨?_, hmI, hyI, ?_, ?_, fun hx => ⟨hx, rfl⟩⟩
-    · simp only [BitVec.toInt_allOnes, hw0, ↓reduceIte]
-      norm_num
-    · simp
-    · simp [mul_comm]
-  have hfB : |((0 : ℤ), (p : ℤ), (y.toNat : ℤ)).2.1| ≤ (p : ℤ) := by simp
-  have hgB : |((0 : ℤ), (p : ℤ), (y.toNat : ℤ)).2.2| ≤ (p : ℤ) := by
-    simp only [Nat.abs_cast]
-    exact_mod_cast hy.le
-  obtain ⟨hz, hF, hG, -⟩ := relS_iterate hw hN₁ hN₂ hN h0 hpodd hfB hgB hB k
-    (by simp only [abs_zero]; linarith [Int.natCast_nonneg (N₁ + N₂)])
-  have hc := abs_iterate_hdivstep_fst_le ((0 : ℤ), (p : ℤ), (y.toNat : ℤ)) ((N₁ + N₂) * k)
-  rw [abs_zero, zero_add] at hc
-  obtain ⟨-, hMu, hMv, hMq, hMr⟩ := innerW_spec hw hN₁ hN₂ hN hz
-    (by rw [← hF]; exact Limbs.head_modEq _) (by rw [← hG]; exact Limbs.head_modEq _)
-    (iterate_hdivstep_odd hpodd _) (by linarith)
-  obtain ⟨hb1, hb2, -⟩ := matBound_iterate
-    (hdivstep^[(N₁ + N₂) * k] ((0 : ℤ), (p : ℤ), (y.toNat : ℤ))) (N₁ + N₂)
-  unfold MatW.RowsLe nextW
-  rw [hMu, hMv, hMq, hMr]
-  exact ⟨hb1, hb2⟩
 
 end Safegcd

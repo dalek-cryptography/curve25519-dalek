@@ -104,8 +104,6 @@ public import Proofs.Backend.Serial.U32.Safegcd.Rounds
 public import Proofs.Backend.Serial.U32.Safegcd.Run
 public import Proofs.Backend.Serial.U32.Safegcd.Scale
 public import Proofs.Backend.Serial.U32.Safegcd.ScaledDiv
-public import Proofs.Backend.Serial.U32.Safegcd.Select
-public import Proofs.Backend.Serial.U32.Safegcd.Select8
 public import Proofs.Backend.Serial.U32.Safegcd.ShrLow
 public import Proofs.Backend.Serial.U32.Safegcd.SmulAdd2
 public import Proofs.Backend.Serial.U32.Safegcd.SsmulAdd2
@@ -193,8 +191,6 @@ public import Proofs.Backend.Serial.U64.Safegcd.Rounds
 public import Proofs.Backend.Serial.U64.Safegcd.Run
 public import Proofs.Backend.Serial.U64.Safegcd.Scale
 public import Proofs.Backend.Serial.U64.Safegcd.ScaledDiv
-public import Proofs.Backend.Serial.U64.Safegcd.Select
-public import Proofs.Backend.Serial.U64.Safegcd.Select4
 public import Proofs.Backend.Serial.U64.Safegcd.ShrLow
 public import Proofs.Backend.Serial.U64.Safegcd.SmulAdd2
 public import Proofs.Backend.Serial.U64.Safegcd.SsmulAdd2

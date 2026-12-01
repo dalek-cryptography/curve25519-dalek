@@ -25,10 +25,12 @@
 //! `lean/Proofs/Helpers/Safegcd/`, function by function, at 64-bit words: its extraction by
 //! Aeneas is proved equal to it.
 //!
-//! There is no branch on the operands: decisions are turned into masks, and the loops have
-//! fixed lengths.
+//! There is no branch on the operands: the decisions of the division steps are turned into
+//! masks, the two selections outside the steps, in `freeze` and for the sign of the result, go
+//! through `subtle`, and the loops have fixed lengths.
 
 use super::field::FieldElement51;
+use subtle::{Choice, ConditionallySelectable};
 
 /// The number of division steps in the two runs of a round, and in a round.
 pub const K1: u32 = 30;
@@ -42,12 +44,6 @@ pub const ROUNDS: u32 = 10;
 // ---------------------------------------------------------------------------
 // Words
 // ---------------------------------------------------------------------------
-
-/// `a` if `c`, `b` otherwise, without branching.
-#[inline(always)]
-pub fn select(c: bool, a: u64, b: u64) -> u64 {
-    b ^ (0u64.wrapping_sub(c as u64) & (a ^ b))
-}
 
 /// `a - b - c`, as a word and a borrow.
 #[inline(always)]
@@ -226,16 +222,6 @@ pub fn sub4(a: &[u64; 4], b: &[u64; 4]) -> ([u64; 4], bool) {
     ([r0, r1, r2, r3], c3)
 }
 
-/// `a` if `c`, `b` otherwise, limb by limb.
-pub fn select4(c: bool, a: &[u64; 4], b: &[u64; 4]) -> [u64; 4] {
-    [
-        select(c, a[0], b[0]),
-        select(c, a[1], b[1]),
-        select(c, a[2], b[2]),
-        select(c, a[3], b[3]),
-    ]
-}
-
 // ---------------------------------------------------------------------------
 // Cofactors
 // ---------------------------------------------------------------------------
@@ -274,20 +260,12 @@ pub fn carry_wide(c0: u128, c1: u128, c2: u128, c3: u128, c4: u128) -> FieldElem
     ])
 }
 
-/// `u * f + v * g` in the field, negated when `neg` is set, for signed words `f` and `g`
-/// whose absolute values add up to at most `2^59`, and limbs of `u` and `v` below `2^52`.
-/// There is no division by a power of two, and no decision on the cofactors: each limb is
-/// `u[i] * f + v[i] * g` plus a limb of `2^61 * p`, which keeps it nonnegative.
+/// `u * f + v * g` in the field, for signed words `f` and `g` whose absolute values add up to
+/// at most `2^59`, and limbs of `u` and `v` below `2^52`. There is no division by a power of
+/// two, and no decision on the cofactors: each limb is `u[i] * f + v[i] * g` plus a limb of
+/// `2^61 * p`, which keeps it nonnegative.
 #[inline(always)]
-pub fn cof_row(
-    u: &FieldElement51,
-    v: &FieldElement51,
-    f: u64,
-    g: u64,
-    neg: bool,
-) -> FieldElement51 {
-    let f = select(neg, 0u64.wrapping_sub(f), f);
-    let g = select(neg, 0u64.wrapping_sub(g), g);
+pub fn cof_row(u: &FieldElement51, v: &FieldElement51, f: u64, g: u64) -> FieldElement51 {
     carry_wide(
         cof_limb(P61_0, u.0[0], v.0[0], f, g),
         cof_limb(P61_I, u.0[1], v.0[1], f, g),
@@ -321,9 +299,9 @@ pub fn round(s: &State) -> State {
     State {
         zeta: t.zeta,
         f: apply_row(&s.f, &s.g, t.u, t.v),
-        d: cof_row(&s.d, &s.e, t.u, t.v, false),
+        d: cof_row(&s.d, &s.e, t.u, t.v),
         g: apply_row(&s.f, &s.g, t.q, t.r),
-        e: cof_row(&s.d, &s.e, t.q, t.r, false),
+        e: cof_row(&s.d, &s.e, t.q, t.r),
     }
 }
 
@@ -359,8 +337,9 @@ pub fn freeze(a: &[u64; 5]) -> [u64; 4] {
         (r2 >> 26).wrapping_add(r3 << 25),
         (r3 >> 39).wrapping_add(r4 << 12).wrapping_add(c << 63),
     ];
+    // `packed` when the subtraction borrows, the difference otherwise
     let (r, borrow) = sub4(&packed, &P);
-    select4(borrow, &packed, &r)
+    <[u64; 4]>::conditional_select(&r, &packed, Choice::from(borrow as u8))
 }
 
 /// `2^-590` in the field: the cofactors pick up a factor `2^K` in every round,
@@ -390,10 +369,13 @@ pub fn scaled_div(u: &FieldElement51, z: &[u64; 5]) -> FieldElement51 {
         i += 1;
     }
     // in the last round only `f` and its cofactor are needed: `f` ends on `1` or `-1` when
-    // `z` is not zero, and its sign goes to the cofactor
+    // `z` is not zero, and its sign goes to the cofactor, through the row of the matrix
     let t = inner(s.zeta, s.f[0], s.g[0]);
     let f = apply_row(&s.f, &s.g, t.u, t.v);
-    cof_row(&s.d, &s.e, t.u, t.v, (f[3] >> 63) == 1)
+    let neg = Choice::from((f[3] >> 63) as u8);
+    let u1 = u64::conditional_select(&t.u, &0u64.wrapping_sub(t.u), neg);
+    let v1 = u64::conditional_select(&t.v, &0u64.wrapping_sub(t.v), neg);
+    cof_row(&s.d, &s.e, u1, v1)
 }
 
 /// The inverse of a field element modulo `2^255 - 19`; the inverse of zero is zero. The limbs

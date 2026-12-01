@@ -95,14 +95,41 @@ noncomputable def State.toR (s : State) :
 theorem U64.eq_zero_iff_val (x : U64) : x = 0#u64 ↔ x.val = 0 :=
   ⟨fun h => by rw [h]; rfl, fun h => UScalar.eq_of_val_eq h⟩
 
-/-- The sign bit of a word, as the Rust code reads it. -/
-theorem msb_of_shr31 (c i : U32) (hi : i.val = c.val >>> 31) :
-    decide (i = 1#u32) = c.bv.msb := by
+/-- A boolean cast to a byte, as `Choice::from` takes it. -/
+theorem u8_of_bool (b : Bool) (j : U8) (hj : j.val = b.toNat) :
+    j = bif b then 1#u8 else 0#u8 := by
+  apply UScalar.eq_of_val_eq
+  rw [hj]
+  cases b <;> rfl
+
+/-- The sign bit of a word cast to a byte, as `Choice::from` takes it. -/
+theorem u8_of_shr31 (c i : U32) (hi : i.val = c.val >>> 31) :
+    UScalar.cast .U8 i = bif c.bv.msb then 1#u8 else 0#u8 := by
   have hi' : i.val = c.val / 2 ^ 31 := by rw [hi, Nat.shiftRight_eq_div_pow]
-  have hiff : i = 1#u32 ↔ i.val = 1 :=
-    ⟨fun h => by rw [h]; rfl, fun h => UScalar.eq_of_val_eq h⟩
   have hc : c.val < 2 ^ 32 := by scalar_tac
-  rw [BitVec.msb_eq_decide, decide_eq_decide, hiff, hi', U32.bv_toNat]
-  omega
+  have hm : c.bv.msb = decide (2 ^ 31 ≤ c.val) := by rw [BitVec.msb_eq_decide, U32.bv_toNat]
+  apply UScalar.eq_of_val_eq
+  rw [UScalar.cast_val_eq, hi', hm]
+  by_cases h : 2 ^ 31 ≤ c.val
+  · rw [decide_eq_true h, show c.val / 2 ^ 31 = 1 by omega]
+    rfl
+  · rw [decide_eq_false h, show c.val / 2 ^ 31 = 0 by omega]
+    rfl
+
+/-- A byte made from a boolean is a valid `Choice`. -/
+theorem isValid_cond (b : Bool) :
+    (bif b then 1#u8 else 0#u8 : U8) = 0#u8 ∨ (bif b then 1#u8 else 0#u8 : U8) = 1#u8 := by
+  cases b
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- What a selection of `subtle` returns for a `Choice` made from a boolean. -/
+theorem eq_cond_of_choice {α : Type} {a b r : α} {c : U8} {m : Bool}
+    (hc : c = bif m then 1#u8 else 0#u8) (h : (c = 0#u8 → r = a) ∧ (c = 1#u8 → r = b)) :
+    r = bif m then b else a := by
+  subst hc
+  cases m
+  · exact h.1 rfl
+  · exact h.2 rfl
 
 end Curve25519Dalek.backend.serial.u32.safegcd

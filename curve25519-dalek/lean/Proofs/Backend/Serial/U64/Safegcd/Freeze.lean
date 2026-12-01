@@ -3,8 +3,8 @@ public import Curve25519Dalek.Funs
 public import Proofs.Helpers.Safegcd
 import Proofs.Backend.Serial.U64.Safegcd.Mask51
 import Proofs.Backend.Serial.U64.Safegcd.P
-import Proofs.Backend.Serial.U64.Safegcd.Select4
 import Proofs.Backend.Serial.U64.Safegcd.Sub4
+import Proofs.External.Subtle.Contract
 public section
 
 open Aeneas Aeneas.Std Result
@@ -54,14 +54,23 @@ theorem freeze_spec (a : Array U64 5#usize) :
     freeze a ⦃ r => L4 r = Limbs.Curve25519.freeze (L5 a) ⦄ := by
   unfold freeze
   step*
-  subst s0_post i_post i2_post i4_post i6_post
-  subst s1_post s2_post s3_post s4_post i10_post i13_post i16_post i19_post i21_post
-  have hsub := ‹L4 _ = (Limbs.subb _ _ false).1›
-  rw [r_post, borrow_post, hsub]
-  simp only [L4_make, L4_P, L5, freeze_five, Limbs.condSub, Bool.not_false, Bool.and_true,
-    core.num.U64.wrapping_add_bv_eq,
-    i1_post1, i3_post1, i5_post1, i7_post1, i8_post, r0_post1, r1_post1, r2_post1, r3_post1,
-    r4_post1, c_post1, i9_post1, i11_post1, i12_post1, i14_post1, i15_post1, i17_post1,
-    i18_post1, i20_post1, U64.bv]
+  · -- the borrow of the subtraction, as a byte, is a valid `Choice`
+    rw [u8_of_bool borrow i22 i22_post]
+    exact isValid_cond borrow
+  · intro x y
+    exact U64.Insts.SubtleConditionallySelectable.conditional_assign_spec x y c1 c1_post
+  · have hc : c1 = bif borrow then 1#u8 else 0#u8 := by
+      rw [c1_post1]
+      exact u8_of_bool borrow i22 i22_post
+    have hsub := ‹L4 _ = (Limbs.subb _ _ false).1›
+    rw [eq_cond_of_choice hc ⟨r_post, r_post1⟩, Bool.apply_cond L4, ← Limbs.select_eq_cond,
+      hsub, borrow_post]
+    subst s0_post i_post i2_post i4_post i6_post
+    subst s1_post s2_post s3_post s4_post i10_post i13_post i16_post i19_post i21_post
+    simp only [L4_make, L4_P, L5, freeze_five, Limbs.condSub, Bool.not_false, Bool.and_true,
+      core.num.U64.wrapping_add_bv_eq,
+      i1_post1, i3_post1, i5_post1, i7_post1, i8_post, r0_post1, r1_post1, r2_post1, r3_post1,
+      r4_post1, c_post1, i9_post1, i11_post1, i12_post1, i14_post1, i15_post1, i17_post1,
+      i18_post1, i20_post1, U64.bv]
 
 end Curve25519Dalek.backend.serial.u64.safegcd

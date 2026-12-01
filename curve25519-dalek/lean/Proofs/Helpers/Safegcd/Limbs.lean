@@ -213,6 +213,9 @@ def select (c : Bool) (a b : Limbs w n) : Limbs w n := Vector.zipWith (Word.sele
   ext i hi : 1
   simp [select]
 
+theorem select_eq_cond (c : Bool) (a b : Limbs w n) : select c a b = bif c then a else b := by
+  cases c <;> simp
+
 end Safegcd.Limbs
 
 /-! ## Division by a single word

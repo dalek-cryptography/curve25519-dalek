@@ -2,7 +2,7 @@ name: ed25519 Rust
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'main' ]
     paths: 'ed25519-dalek/**'
   pull_request:
     branches: [ '**' ]

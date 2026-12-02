@@ -2,7 +2,7 @@ name: x25519 Rust
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'main' ]
     paths: 'x25519-dalek/**'
   pull_request:
     branches: [ '**' ]

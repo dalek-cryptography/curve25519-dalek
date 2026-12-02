@@ -5,7 +5,7 @@ name: Translation patches
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'main' ]
     paths: &paths
       - 'Cargo.toml'
       - 'Cargo.lock'

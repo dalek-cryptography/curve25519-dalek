@@ -2,7 +2,7 @@ name: curve25519 Rust
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'main' ]
     paths:
       - 'curve25519-dalek/**'
       - '.github/workflows/curve25519-dalek.yml'

@@ -4,7 +4,7 @@ name: Lean build
 
 on:
   push:
-    branches: [ '**' ]
+    branches: [ 'main' ]
     paths: &paths
       - 'curve25519-dalek/lean/**'
       - '.github/workflows/lean-build.yml'

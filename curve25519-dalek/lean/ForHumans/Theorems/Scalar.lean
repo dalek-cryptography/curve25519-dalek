@@ -210,6 +210,18 @@ theorem div_by_2 (s : Scalar) (hs : s.IsCanonical) :
     Scalar.div_by_2 s ⦃ (r : Scalar) => 2 * r.asNat % L = s.asNat ∧ r.IsCanonical ⦄ :=
   Scalar.div_by_2_spec s hs
 
+/-- `HEEADecomposition::heea_decompose`, for a reduced `h`: two half-width scalars `rho` and `tau`
+such that `rho ≡ tau * h (mod L)` when `flip` is false, and `rho ≡ -tau * h (mod L)` when `flip`
+is true. Both are about half the size of `h`, and `tau` is never `0` (so, being below `L`, it is
+invertible modulo `L`). An unreduced `h` fails a `debug_assert!`. -/
+theorem heea_decompose (h : Scalar) (hh : h.IsCanonical) :
+    Scalar.Insts.Curve25519_dalekTraitsHEEADecomposition.heea_decompose h
+      ⦃ (rho : HalfWidthScalar) (tau : HalfWidthScalar) (flip : Bool) =>
+        rho.asNat < 2 ^ 127 ∧ 0 < tau.asNat ∧ tau.asNat < 2 ^ 126 ∧
+        (flip = false → rho.asNat % L = tau.asNat * h.asNat % L) ∧
+        (flip = true → (rho.asNat + tau.asNat * h.asNat) % L = 0) ⦄ :=
+  Scalar.Insts.Curve25519_dalekTraitsHEEADecomposition.heea_decompose_spec h hh
+
 end Theorems.scalar.Scalar
 
 namespace Theorems.scalar

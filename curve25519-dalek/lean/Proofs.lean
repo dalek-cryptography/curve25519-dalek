@@ -372,6 +372,13 @@ public import Proofs.Scalar.HalfWidthToBytes
 public import Proofs.Scalar.HalfWidthTryFrom
 public import Proofs.Scalar.HalfWidthZero
 public import Proofs.Scalar.HalfWidthZeroize
+public import Proofs.Scalar.Heea.I256.Arith
+public import Proofs.Scalar.Heea.I256.Basic
+public import Proofs.Scalar.Heea.I256.Bytes
+public import Proofs.Scalar.Heea.I256.Shift
+public import Proofs.Scalar.Heea.Math
+public import Proofs.Scalar.Heea.Vartime
+public import Proofs.Scalar.HeeaDecompose
 public import Proofs.Scalar.Index
 public import Proofs.Scalar.Invert
 public import Proofs.Scalar.InvertBatch

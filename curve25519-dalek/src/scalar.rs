@@ -208,7 +208,7 @@ pub struct Scalar {
     ///
     /// # Invariant #2 (weak)
     ///
-    /// The integer representing this scalar is less than \\(2\^{255} - 19 \\), i.e., it represents
+    /// The integer representing this scalar is less than \\(\ell\\), i.e., it represents
     /// a canonical representative of an element of \\( \mathbb Z / \ell\mathbb Z \\). This is
     /// stronger than invariant #1. It also sometimes has to be broken.
     ///

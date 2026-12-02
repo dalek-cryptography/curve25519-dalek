@@ -359,6 +359,23 @@ impl FieldElement51 {
         self.0 = neg.0;
     }
 
+    /// The inverse of this field element, by division steps (safegcd); the inverse of zero
+    /// is zero. The limbs are first weakly reduced, which is the bound that the verified
+    /// `safegcd::invert` asks for.
+    pub fn invert_safegcd(&self) -> FieldElement51 {
+        super::safegcd::invert(&FieldElement51::reduce(self.0))
+    }
+
+    /// The quotient of this field element by `rhs`, by one run of division steps (safegcd):
+    /// there is no multiplication by an inverse. A quotient by zero is zero. The limbs are
+    /// first weakly reduced, which is the bound that the verified `safegcd::divide` asks for.
+    pub fn div_safegcd(&self, rhs: &FieldElement51) -> FieldElement51 {
+        super::safegcd::divide(
+            &FieldElement51::reduce(self.0),
+            &FieldElement51::reduce(rhs.0),
+        )
+    }
+
     /// Given 64-bit input limbs, reduce to enforce the bound 2^(51 + epsilon) for all
     /// limbs, where epsilon = 1e-10.
     #[inline(always)]

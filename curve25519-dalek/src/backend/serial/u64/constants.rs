@@ -125,6 +125,16 @@ pub(crate) const MONTGOMERY_A_NEG: FieldElement51 = FieldElement51::from_limbs([
     2251799813685247,
 ]);
 
+/// `SAFEGCD_SCALE` is 2^-590. (This is used internally within the inversion by division steps:
+/// its cofactors pick up a factor 2^59 in each of the 10 rounds.)
+pub(crate) const SAFEGCD_SCALE: FieldElement51 = FieldElement51::from_limbs([
+    455350100828313,
+    2220611450614815,
+    1883777129454140,
+    856202640923650,
+    693038257280880,
+]);
+
 /// `L` is the order of base point, i.e. 2^252 + 27742317777372353535851937790883648493
 pub(crate) const L: Scalar52 = Scalar52([
     0x0002631a5cf5d3ed,

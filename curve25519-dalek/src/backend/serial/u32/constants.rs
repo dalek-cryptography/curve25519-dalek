@@ -93,6 +93,12 @@ pub(crate) const MONTGOMERY_A_NEG: FieldElement2625 = FieldElement2625::from_lim
     33554431,
 ]);
 
+/// `SAFEGCD_SCALE` is 2^-600. (This is used internally within the inversion by division steps:
+/// its cofactors pick up a factor 2^30 in each of the 20 rounds.)
+pub(crate) const SAFEGCD_SCALE: FieldElement2625 = FieldElement2625::from_limbs([
+    14499966, 1022434, 10038445, 18775610, 37923014, 92948, 26054951, 28848299, 2279685, 17934181,
+]);
+
 /// `L` is the order of base point, i.e. 2^252 +
 /// 27742317777372353535851937790883648493
 pub(crate) const L: Scalar29 = Scalar29([

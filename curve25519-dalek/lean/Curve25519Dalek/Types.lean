@@ -80,6 +80,15 @@ structure core.ops.arith.SubAssign (Self : Type _) (Rhs : Type _) where
 structure core.ops.arith.MulAssign (Self : Type _) (Rhs : Type _) where
   mul_assign : Self → Rhs → Result Self
 
+/-- Trait declaration: [core::ops::bit::Shl]
+    Source: '/rustc/library/core/src/ops/bit.rs', lines 461:0-461:31
+    Name pattern: [core::ops::bit::Shl]
+    Visibility: public -/
+@[rust_trait "core::ops::bit::Shl"]
+structure core.ops.bit.Shl (Self : Type _) (Rhs : Type _) (Self_Output :
+  Type _) where
+  shl : Self → Rhs → Result Self_Output
+
 /-- Trait declaration: [subtle::ConstantTimeEq]
     Source: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subtle-2.6.1/src/lib.rs', lines 262:0-262:24
     Name pattern: [subtle::ConstantTimeEq]
@@ -285,7 +294,7 @@ structure traits.Identity (Self : Type _) where
   identity : Result Self
 
 /-- Trait declaration: [curve25519_dalek::traits::ValidityCheck]
-    Source: 'curve25519-dalek/src/traits.rs', lines 426:0-429:1 -/
+    Source: 'curve25519-dalek/src/traits.rs', lines 444:0-447:1 -/
 structure traits.ValidityCheck (Self : Type _) where
   is_valid : Self → Result Bool
 
@@ -345,13 +354,13 @@ def backend.serial.u64.field.FieldElement51.negate.closure :=
 def backend.serial.scalar_mul.pippenger.Pippenger := Unit
 
 /-- [curve25519_dalek::scalar::Scalar]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 195:0-232:1
+    Source: 'curve25519-dalek/src/scalar.rs', lines 198:0-235:1
     Visibility: public -/
 structure scalar.Scalar where
   bytes : Array Std.U8 32#usize
 
 /-- Trait declaration: [curve25519_dalek::traits::VartimeMultiscalarMul]
-    Source: 'curve25519-dalek/src/traits.rs', lines 137:0-263:1
+    Source: 'curve25519-dalek/src/traits.rs', lines 137:0-264:1
     Visibility: public -/
 structure traits.VartimeMultiscalarMul (Self : Type _) (Self_Point : Type _)
   where
@@ -402,7 +411,7 @@ structure backend.serial.scalar_mul.precomputed_straus.VartimePrecomputedStraus.
     backend.serial.curve_models.AffineNielsPoint.«32bit-notables»)
 
 /-- Trait declaration: [curve25519_dalek::traits::VartimePrecomputedMultiscalarMul]
-    Source: 'curve25519-dalek/src/traits.rs', lines 291:0-414:1
+    Source: 'curve25519-dalek/src/traits.rs', lines 292:0-415:1
     Visibility: public -/
 structure traits.VartimePrecomputedMultiscalarMul (Self : Type _) (Self_Point :
   Type _) where
@@ -527,7 +536,7 @@ def backend.serial.scalar_mul.straus.«VartimeMultiscalarMulStrausEdwardsPoint32
 Unit
 
 /-- [curve25519_dalek::scalar::HalfWidthScalar]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1428:0-1428:35
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1470:0-1470:35
     Visibility: public -/
 @[reducible]
 def scalar.HalfWidthScalar := scalar.Scalar
@@ -1059,6 +1068,19 @@ def ristretto.«VartimePrecomputedMultiscalarMulVartimeRistrettoPrecomputation32
   (Clause0_IntoIter : Type _) (Clause2_Item : Type _) (Clause2_IntoIter :
   Type _) (Clause4_IntoIter : Type _) :=
 Unit
+
+/-- [curve25519_dalek::scalar::heea::I256]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 15:0-20:1 -/
+structure scalar.heea.I256 where
+  limbs : Array Std.U64 4#usize
+  negative : Bool
+
+/-- Trait declaration: [curve25519_dalek::traits::HEEADecomposition]
+    Source: 'curve25519-dalek/src/traits.rs', lines 425:0-432:1
+    Visibility: public -/
+structure traits.HEEADecomposition (Self : Type _) where
+  heea_decompose : Self → Result (scalar.HalfWidthScalar ×
+    scalar.HalfWidthScalar × Bool)
 
 /-- Trait declaration: [curve25519_dalek::traits::IsIdentity]
     Source: 'curve25519-dalek/src/traits.rs', lines 33:0-36:1

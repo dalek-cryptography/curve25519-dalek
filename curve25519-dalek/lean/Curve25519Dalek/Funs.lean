@@ -6157,7 +6157,7 @@ def
 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::to_radix_2w_size_hint]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1060:4-1073:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1102:4-1115:5 -/
 def scalar.Scalar.to_radix_2w_size_hint
   (w : Std.Usize) : Result Std.Usize := do
   massert (w >= 4#usize)
@@ -6336,7 +6336,7 @@ def
   ok { X := fe, Y := fe1, Z := fe1, T := fe }
 
 /-- [curve25519_dalek::scalar::read_le_u64_into]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1382:4-1390:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1424:4-1432:5 -/
 @[rust_loop_body]
 def scalar.read_le_u64_into_loop.body
   (src : Slice Std.U8) (iter : core.ops.range.Range Std.Usize)
@@ -6365,7 +6365,7 @@ def scalar.read_le_u64_into_loop.body
     ok (cont (iter1, s))
 
 /-- [curve25519_dalek::scalar::read_le_u64_into]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1382:4-1390:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1424:4-1432:5 -/
 @[rust_loop]
 def scalar.read_le_u64_into_loop
   (iter : core.ops.range.Range Std.Usize) (src : Slice Std.U8)
@@ -6377,7 +6377,7 @@ def scalar.read_le_u64_into_loop
     (iter, dst)
 
 /-- [curve25519_dalek::scalar::read_le_u64_into]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1375:0-1391:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1417:0-1433:1 -/
 def scalar.read_le_u64_into
   (src : Slice Std.U8) (dst : Slice Std.U64) : Result (Slice Std.U64) := do
   let i := Slice.len src
@@ -6403,26 +6403,26 @@ def scalar.read_le_u64_into
     fail panic
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16::top_half]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1035:8-1037:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1077:8-1079:9 -/
 def scalar.Scalar.as_radix_16.top_half (x : Std.U8) : Result Std.U8 := do
   let i ← x >>> 4#i32
   ok (i &&& 15#u8)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16::bot_half]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1031:8-1033:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1073:8-1075:9 -/
 def scalar.Scalar.as_radix_16.bot_half (x : Std.U8) : Result Std.U8 := do
   let i ← x >>> 0#i32
   ok (i &&& 15#u8)
 
 /-- [curve25519_dalek::scalar::{impl core::ops::index::Index<usize, u8> for curve25519_dalek::scalar::Scalar}::index]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 306:4-308:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 309:4-311:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsIndexIndexUsizeU8.index
   (self : scalar.Scalar) (_index : Std.Usize) : Result Std.U8 := do
   Array.index_usize self.bytes _index
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1039:8-1042:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1081:8-1084:9 -/
 @[rust_loop_body]
 def scalar.Scalar.as_radix_16_loop0.body
   (self : scalar.Scalar) (iter : core.ops.range.Range Std.Usize)
@@ -6447,7 +6447,7 @@ def scalar.Scalar.as_radix_16_loop0.body
     ok (cont (iter1, a))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1039:8-1042:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1081:8-1084:9 -/
 @[rust_loop]
 def scalar.Scalar.as_radix_16_loop0
   (iter : core.ops.range.Range Std.Usize) (self : scalar.Scalar)
@@ -6460,7 +6460,7 @@ def scalar.Scalar.as_radix_16_loop0
     (iter, output)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16]: loop body 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1046:8-1050:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1088:8-1092:9 -/
 @[rust_loop_body]
 def scalar.Scalar.as_radix_16_loop1.body
   (iter : core.ops.range.Range Std.Usize) (output : Array Std.I8 64#usize) :
@@ -6485,7 +6485,7 @@ def scalar.Scalar.as_radix_16_loop1.body
     ok (cont (iter1, a))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16]: loop 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1046:8-1050:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1088:8-1092:9 -/
 @[rust_loop]
 def scalar.Scalar.as_radix_16_loop1
   (iter : core.ops.range.Range Std.Usize) (output : Array Std.I8 64#usize) :
@@ -6497,7 +6497,7 @@ def scalar.Scalar.as_radix_16_loop1
     (iter, output)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_16]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1023:4-1055:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1065:4-1097:5 -/
 def scalar.Scalar.as_radix_16
   (self : scalar.Scalar) : Result (Array Std.I8 64#usize) := do
   let i ← scalar.Scalar.Insts.CoreOpsIndexIndexUsizeU8.index self 31#usize
@@ -6510,7 +6510,7 @@ def scalar.Scalar.as_radix_16
     output1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_2w]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1116:8-1138:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1158:8-1180:9 -/
 @[rust_loop_body]
 def scalar.Scalar.as_radix_2w_loop.body
   (w : Std.Usize) (scalar64x4 : Array Std.U64 4#usize) (radix : Std.U64)
@@ -6567,7 +6567,7 @@ def scalar.Scalar.as_radix_2w_loop.body
     ok (cont (iter2, carry1, a))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_2w]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1116:8-1138:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1158:8-1180:9 -/
 @[rust_loop]
 def scalar.Scalar.as_radix_2w_loop
   (iter : core.ops.range.Range Std.Usize) (w : Std.Usize)
@@ -6581,7 +6581,7 @@ def scalar.Scalar.as_radix_2w_loop
     (iter, carry, digits)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_radix_2w]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1097:4-1154:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1139:4-1196:5 -/
 def scalar.Scalar.as_radix_2w
   (self : scalar.Scalar) (w : Std.Usize) : Result (Array Std.I8 64#usize) := do
   massert (w >= 4#usize)
@@ -8906,7 +8906,7 @@ def window.NafLookupTable5.select
   Array.index_usize self i
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::non_adjacent_form]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 975:8-1008:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1017:8-1050:9 -/
 @[rust_loop_body]
 def scalar.Scalar.non_adjacent_form_loop.body
   (w : Std.Usize) (x_u64 : Array Std.U64 5#usize) (width : Std.U64)
@@ -8961,7 +8961,7 @@ def scalar.Scalar.non_adjacent_form_loop.body
   else ok (done naf)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::non_adjacent_form]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 975:8-1008:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1017:8-1050:9 -/
 @[rust_loop]
 def scalar.Scalar.non_adjacent_form_loop
   (w : Std.Usize) (naf : Array Std.I8 256#usize)
@@ -8975,7 +8975,7 @@ def scalar.Scalar.non_adjacent_form_loop
     (naf, pos, carry)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::non_adjacent_form]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 959:4-1011:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1001:4-1053:5 -/
 def scalar.Scalar.non_adjacent_form
   (self : scalar.Scalar) (w : Std.Usize) :
   Result (Array Std.I8 256#usize)
@@ -19393,7 +19393,7 @@ def backend.serial.scalar_mul.vartime_double_base.mul.«32bit-notables»
   backend.serial.curve_models.«ProjectivePoint32bit-notables».as_extended r1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::from_bytes]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1458:8-1461:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1500:8-1503:9
     Visibility: public -/
 @[rust_loop_body]
 def scalar.HalfWidthScalar.from_bytes_loop.body
@@ -19411,7 +19411,7 @@ def scalar.HalfWidthScalar.from_bytes_loop.body
   else ok (done s_bytes)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::from_bytes]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1458:8-1461:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1500:8-1503:9
     Visibility: public -/
 @[rust_loop]
 def scalar.HalfWidthScalar.from_bytes_loop
@@ -19425,7 +19425,7 @@ def scalar.HalfWidthScalar.from_bytes_loop
     (s_bytes, i)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::from_bytes]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1455:4-1465:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1497:4-1507:5
     Visibility: public -/
 def scalar.HalfWidthScalar.from_bytes
   (bytes : Array Std.U8 16#usize) : Result scalar.HalfWidthScalar := do
@@ -19434,7 +19434,7 @@ def scalar.HalfWidthScalar.from_bytes
   ok { bytes := s_bytes1 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::split_at_128]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1491:4-1501:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1564:4-1574:5 -/
 def scalar.Scalar.split_at_128
   (self : scalar.Scalar) :
   Result (scalar.HalfWidthScalar × scalar.HalfWidthScalar)
@@ -19460,16 +19460,17 @@ def scalar.Scalar.split_at_128
   ok (hws, hws1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::non_adjacent_form]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1481:4-1483:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1523:4-1525:5 -/
 def scalar.HalfWidthScalar.non_adjacent_form
   (self : scalar.HalfWidthScalar) (w : Std.Usize) :
   Result (Array Std.I8 256#usize)
   := do
   scalar.Scalar.non_adjacent_form self w
 
-/-- [curve25519_dalek::scalar::HEEA_MAX_INDEX]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 150:0-150:45 -/
-@[global_simps, irreducible] def scalar.HEEA_MAX_INDEX : Std.Usize := 129#usize
+/-- [curve25519_dalek::scalar::heea::HEEA_MAX_INDEX]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 22:0-22:45 -/
+@[global_simps, irreducible]
+def scalar.heea.HEEA_MAX_INDEX : Std.Usize := 129#usize
 
 /-- [curve25519_dalek::backend::serial::u64::constants::AFFINE_ODD_MULTIPLES_OF_BASEPOINT_128]
     Source: 'curve25519-dalek/src/backend/serial/u64/constants.rs', lines 7819:0-8061:7 -/
@@ -19931,7 +19932,8 @@ def
   let a2_naf ← scalar.HalfWidthScalar.non_adjacent_form a2 5#usize
   let b_lo_naf ← scalar.HalfWidthScalar.non_adjacent_form b_lo 5#usize
   let b_hi_naf ← scalar.HalfWidthScalar.non_adjacent_form b_hi 5#usize
-  let ri ← core.ops.range.RangeInclusive.new 0#usize scalar.HEEA_MAX_INDEX
+  let ri ←
+    core.ops.range.RangeInclusive.new 0#usize scalar.heea.HEEA_MAX_INDEX
   let iter ←
     core.iter.traits.iterator.Iterator.rev.trait_default
       (core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator
@@ -19940,7 +19942,7 @@ def
       core.iter.range.StepUsize) ri
   let i ←
     backend.serial.scalar_mul.vartime_triple_base.mul_128_128_256.«64bit-tables_loop0»
-      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.HEEA_MAX_INDEX
+      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.heea.HEEA_MAX_INDEX
   let table_A1 ←
     window.«NafLookupTable5ProjectiveNielsPoint64bit-tables».Insts.«CoreConvertFromSharedAEdwardsPoint64bit-tables».from
       A1
@@ -20238,7 +20240,8 @@ def
   let a2_naf ← scalar.HalfWidthScalar.non_adjacent_form a2 5#usize
   let b_lo_naf ← scalar.HalfWidthScalar.non_adjacent_form b_lo 5#usize
   let b_hi_naf ← scalar.HalfWidthScalar.non_adjacent_form b_hi 5#usize
-  let ri ← core.ops.range.RangeInclusive.new 0#usize scalar.HEEA_MAX_INDEX
+  let ri ←
+    core.ops.range.RangeInclusive.new 0#usize scalar.heea.HEEA_MAX_INDEX
   let iter ←
     core.iter.traits.iterator.Iterator.rev.trait_default
       (core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator
@@ -20247,7 +20250,7 @@ def
       core.iter.range.StepUsize) ri
   let i ←
     backend.serial.scalar_mul.vartime_triple_base.mul_128_128_256.«64bit-notables_loop0»
-      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.HEEA_MAX_INDEX
+      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.heea.HEEA_MAX_INDEX
   let table_A1 ←
     window.«NafLookupTable5ProjectiveNielsPoint64bit-notables».Insts.«CoreConvertFromSharedAEdwardsPoint64bit-notables».from
       A1
@@ -20731,7 +20734,8 @@ def
   let a2_naf ← scalar.HalfWidthScalar.non_adjacent_form a2 5#usize
   let b_lo_naf ← scalar.HalfWidthScalar.non_adjacent_form b_lo 5#usize
   let b_hi_naf ← scalar.HalfWidthScalar.non_adjacent_form b_hi 5#usize
-  let ri ← core.ops.range.RangeInclusive.new 0#usize scalar.HEEA_MAX_INDEX
+  let ri ←
+    core.ops.range.RangeInclusive.new 0#usize scalar.heea.HEEA_MAX_INDEX
   let iter ←
     core.iter.traits.iterator.Iterator.rev.trait_default
       (core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator
@@ -20740,7 +20744,7 @@ def
       core.iter.range.StepUsize) ri
   let i ←
     backend.serial.scalar_mul.vartime_triple_base.mul_128_128_256.«32bit-tables_loop0»
-      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.HEEA_MAX_INDEX
+      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.heea.HEEA_MAX_INDEX
   let table_A1 ←
     window.«NafLookupTable5ProjectiveNielsPoint32bit-tables».Insts.«CoreConvertFromSharedAEdwardsPoint32bit-tables».from
       A1
@@ -21038,7 +21042,8 @@ def
   let a2_naf ← scalar.HalfWidthScalar.non_adjacent_form a2 5#usize
   let b_lo_naf ← scalar.HalfWidthScalar.non_adjacent_form b_lo 5#usize
   let b_hi_naf ← scalar.HalfWidthScalar.non_adjacent_form b_hi 5#usize
-  let ri ← core.ops.range.RangeInclusive.new 0#usize scalar.HEEA_MAX_INDEX
+  let ri ←
+    core.ops.range.RangeInclusive.new 0#usize scalar.heea.HEEA_MAX_INDEX
   let iter ←
     core.iter.traits.iterator.Iterator.rev.trait_default
       (core.ops.range.RangeInclusive.Insts.CoreIterTraitsIteratorIterator
@@ -21047,7 +21052,7 @@ def
       core.iter.range.StepUsize) ri
   let i ←
     backend.serial.scalar_mul.vartime_triple_base.mul_128_128_256.«32bit-notables_loop0»
-      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.HEEA_MAX_INDEX
+      iter a1_naf a2_naf b_lo_naf b_hi_naf scalar.heea.HEEA_MAX_INDEX
   let table_A1 ←
     window.«NafLookupTable5ProjectiveNielsPoint32bit-notables».Insts.«CoreConvertFromSharedAEdwardsPoint32bit-notables».from
       A1
@@ -43300,7 +43305,7 @@ def edwards.«EdwardsPoint32bit-notables».mul_base
     scalar ep
 
 /-- [curve25519_dalek::scalar::clamp_integer]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1413:0-1418:1
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1455:0-1460:1
     Visibility: public -/
 def scalar.clamp_integer
   (bytes : Array Std.U8 32#usize) : Result (Array Std.U8 32#usize) := do
@@ -49806,7 +49811,7 @@ def montgomery.MontgomeryPoint.mul_base
       else montgomery.MontgomeryPoint.mul_base.«32bit-notables» s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::as_bytes]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 708:4-710:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 750:4-752:5
     Visibility: public -/
 def scalar.Scalar.as_bytes
   (self : scalar.Scalar) : Result (Array Std.U8 32#usize) := do
@@ -60550,42 +60555,750 @@ def ristretto.RistrettoPoint.«32bit-notables».Insts.ZeroizeZeroize :
     ristretto.RistrettoPoint.«32bit-notables».Insts.ZeroizeZeroize.zeroize
 }
 
+/-- [curve25519_dalek::scalar::heea::{impl core::clone::Clone for curve25519_dalek::scalar::heea::I256}::clone]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:15-14:20
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreCloneClone.clone
+  (self : scalar.heea.I256) : Result scalar.heea.I256 := do
+  ok self
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::clone::Clone for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:15-14:20 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreCloneClone : core.clone.Clone scalar.heea.I256
+  := {
+  clone := scalar.heea.I256.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::marker::Copy for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:9-14:13 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreMarkerCopy : core.marker.Copy scalar.heea.I256
+  := {
+  cloneInst := scalar.heea.I256.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::marker::StructuralPartialEq for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:29-14:38 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq scalar.heea.I256 := {
+}
+
+/-- [curve25519_dalek::scalar::heea::{impl core::cmp::PartialEq<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}::eq]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:29-14:38
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreCmpPartialEqI256.eq
+  (self : scalar.heea.I256) (other : scalar.heea.I256) : Result Bool := do
+  if self.negative = other.negative
+  then
+    core.array.equality.PartialEqArray.eq core.cmp.PartialEqU64 self.limbs
+      other.limbs
+  else ok false
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::cmp::PartialEq<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:29-14:38 -/
+@[reducible]
+impl_def scalar.heea.I256.Insts.CoreCmpPartialEqI256 : core.cmp.PartialEq
+  scalar.heea.I256 scalar.heea.I256 := {
+  eq := scalar.heea.I256.Insts.CoreCmpPartialEqI256.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    scalar.heea.I256.Insts.CoreCmpPartialEqI256
+}
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::cmp::Eq for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 14:40-14:42 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreCmpEq : core.cmp.Eq scalar.heea.I256 := {
+  partialEqInst := scalar.heea.I256.Insts.CoreCmpPartialEqI256
+}
+
+/-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::to_bytes]:
+    Source: 'curve25519-dalek/src/scalar.rs', lines 735:4-737:5
+    Visibility: public -/
+def scalar.Scalar.to_bytes
+  (self : scalar.Scalar) : Result (Array Std.U8 32#usize) := do
+  ok self.bytes
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::from_le_bytes]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 118:4-139:5 -/
+def scalar.heea.I256.from_le_bytes
+  (bytes : Array Std.U8 32#usize) : Result scalar.heea.I256 := do
+  let i ← Array.index_usize bytes 0#usize
+  let i1 ← Array.index_usize bytes 1#usize
+  let i2 ← Array.index_usize bytes 2#usize
+  let i3 ← Array.index_usize bytes 3#usize
+  let i4 ← Array.index_usize bytes 4#usize
+  let i5 ← Array.index_usize bytes 5#usize
+  let i6 ← Array.index_usize bytes 6#usize
+  let i7 ← Array.index_usize bytes 7#usize
+  let i8 ←
+    lift (core.num.U64.from_le_bytes
+      (Array.make 8#usize [ i, i1, i2, i3, i4, i5, i6, i7 ]))
+  let i9 ← Array.index_usize bytes 8#usize
+  let i10 ← Array.index_usize bytes 9#usize
+  let i11 ← Array.index_usize bytes 10#usize
+  let i12 ← Array.index_usize bytes 11#usize
+  let i13 ← Array.index_usize bytes 12#usize
+  let i14 ← Array.index_usize bytes 13#usize
+  let i15 ← Array.index_usize bytes 14#usize
+  let i16 ← Array.index_usize bytes 15#usize
+  let i17 ←
+    lift (core.num.U64.from_le_bytes
+      (Array.make 8#usize [ i9, i10, i11, i12, i13, i14, i15, i16 ]))
+  let i18 ← Array.index_usize bytes 16#usize
+  let i19 ← Array.index_usize bytes 17#usize
+  let i20 ← Array.index_usize bytes 18#usize
+  let i21 ← Array.index_usize bytes 19#usize
+  let i22 ← Array.index_usize bytes 20#usize
+  let i23 ← Array.index_usize bytes 21#usize
+  let i24 ← Array.index_usize bytes 22#usize
+  let i25 ← Array.index_usize bytes 23#usize
+  let i26 ←
+    lift (core.num.U64.from_le_bytes
+      (Array.make 8#usize [ i18, i19, i20, i21, i22, i23, i24, i25 ]))
+  let i27 ← Array.index_usize bytes 24#usize
+  let i28 ← Array.index_usize bytes 25#usize
+  let i29 ← Array.index_usize bytes 26#usize
+  let i30 ← Array.index_usize bytes 27#usize
+  let i31 ← Array.index_usize bytes 28#usize
+  let i32 ← Array.index_usize bytes 29#usize
+  let i33 ← Array.index_usize bytes 30#usize
+  let i34 ← Array.index_usize bytes 31#usize
+  let i35 ←
+    lift (core.num.U64.from_le_bytes
+      (Array.make 8#usize [ i27, i28, i29, i30, i31, i32, i33, i34 ]))
+  ok { limbs := (Array.make 4#usize [ i8, i17, i26, i35 ]), negative := false }
+
+/-- [curve25519_dalek::scalar::{impl core::convert::From<&'_0 curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::heea::I256}::from]:
+    Source: 'curve25519-dalek/src/scalar.rs', lines 563:4-565:5
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreConvertFromShared0Scalar.from
+  (s : scalar.Scalar) : Result scalar.heea.I256 := do
+  let a ← scalar.Scalar.to_bytes s
+  scalar.heea.I256.from_le_bytes a
+
+/-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<&'_0 curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar.rs', lines 562:0-566:1 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreConvertFromShared0Scalar : core.convert.From
+  scalar.heea.I256 scalar.Scalar := {
+  «from» := scalar.heea.I256.Insts.CoreConvertFromShared0Scalar.from
+}
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::ZERO]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 90:4-93:6 -/
+@[global_simps, irreducible]
+def scalar.heea.I256.ZERO : scalar.heea.I256 :=
+  let a := Array.repeat 4#usize 0#u64
+  { limbs := a, negative := false }
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::wrapping_shl]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 245:4-304:5 -/
+def scalar.heea.I256.wrapping_shl
+  (self : scalar.heea.I256) (shift : Std.U32) : Result scalar.heea.I256 := do
+  if shift = 0#u32
+  then ok self
+  else
+    if shift >= 256#u32
+    then ok scalar.heea.I256.ZERO
+    else
+      let i ← shift / 64#u32
+      let limb_shift ← lift (UScalar.cast .Usize i)
+      let bit_shift ← lift (shift &&& 63#u32)
+      let result := Array.repeat 4#usize 0#u64
+      if bit_shift = 0#u32
+      then
+        match limb_shift.val with
+        | 0 => ok self
+        | 1 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let result1 ← Array.update result 1#usize i1
+          let i2 ← Array.index_usize self.limbs 1#usize
+          let result2 ← Array.update result1 2#usize i2
+          let i3 ← Array.index_usize self.limbs 2#usize
+          let result3 ← Array.update result2 3#usize i3
+          ok { self with limbs := result3 }
+        | 2 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let result1 ← Array.update result 2#usize i1
+          let i2 ← Array.index_usize self.limbs 1#usize
+          let result2 ← Array.update result1 3#usize i2
+          ok { self with limbs := result2 }
+        | 3 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let result1 ← Array.update result 3#usize i1
+          ok { self with limbs := result1 }
+        | _ => ok { self with limbs := result }
+      else
+        let carry ← 64#u32 - bit_shift
+        match limb_shift.val with
+        | 0 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let i2 ← i1 <<< bit_shift
+          let result1 ← Array.update result 0#usize i2
+          let i3 ← Array.index_usize self.limbs 1#usize
+          let i4 ← i3 <<< bit_shift
+          let i5 ← i1 >>> carry
+          let i6 ← lift (i4 ||| i5)
+          let result2 ← Array.update result1 1#usize i6
+          let i7 ← Array.index_usize self.limbs 2#usize
+          let i8 ← i7 <<< bit_shift
+          let i9 ← i3 >>> carry
+          let i10 ← lift (i8 ||| i9)
+          let result3 ← Array.update result2 2#usize i10
+          let i11 ← Array.index_usize self.limbs 3#usize
+          let i12 ← i11 <<< bit_shift
+          let i13 ← i7 >>> carry
+          let i14 ← lift (i12 ||| i13)
+          let result4 ← Array.update result3 3#usize i14
+          ok { self with limbs := result4 }
+        | 1 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let i2 ← i1 <<< bit_shift
+          let result1 ← Array.update result 1#usize i2
+          let i3 ← Array.index_usize self.limbs 1#usize
+          let i4 ← i3 <<< bit_shift
+          let i5 ← i1 >>> carry
+          let i6 ← lift (i4 ||| i5)
+          let result2 ← Array.update result1 2#usize i6
+          let i7 ← Array.index_usize self.limbs 2#usize
+          let i8 ← i7 <<< bit_shift
+          let i9 ← i3 >>> carry
+          let i10 ← lift (i8 ||| i9)
+          let result3 ← Array.update result2 3#usize i10
+          ok { self with limbs := result3 }
+        | 2 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let i2 ← i1 <<< bit_shift
+          let result1 ← Array.update result 2#usize i2
+          let i3 ← Array.index_usize self.limbs 1#usize
+          let i4 ← i3 <<< bit_shift
+          let i5 ← i1 >>> carry
+          let i6 ← lift (i4 ||| i5)
+          let result2 ← Array.update result1 3#usize i6
+          ok { self with limbs := result2 }
+        | 3 =>
+          let i1 ← Array.index_usize self.limbs 0#usize
+          let i2 ← i1 <<< bit_shift
+          let result1 ← Array.update result 3#usize i2
+          ok { self with limbs := result1 }
+        | _ => ok { self with limbs := result }
+
+/-- [curve25519_dalek::scalar::heea::{impl core::ops::bit::Shl<u32, curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}::shl]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 400:4-402:5
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl
+  (self : scalar.heea.I256) (rhs : Std.U32) : Result scalar.heea.I256 := do
+  scalar.heea.I256.wrapping_shl self rhs
+
+/-- [curve25519_dalek::scalar::heea::cmp_magnitude]: loop body 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 370:8-377:1 -/
+@[rust_loop_body]
+def scalar.heea.cmp_magnitude_loop.body
+  (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize)
+  (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize)) :
+  Result (ControlFlow (core.iter.adapters.rev.Rev (core.ops.range.Range
+    Std.Usize)) Ordering)
+  := do
+  let (o, iter1) ←
+    core.iter.adapters.rev.Rev.Insts.CoreIterTraitsIteratorIterator.next
+      (core.ops.range.Range.Insts.DoubleEndedIterator
+      core.iter.range.StepUsize) iter
+  match o with
+  | none => ok (done Ordering.eq)
+  | some i =>
+    let i1 ← Array.index_usize a i
+    let i2 ← Array.index_usize b i
+    let o1 ← lift (core.cmp.impls.OrdU64.cmp i1 i2)
+    match o1 with
+    | Ordering.lt => ok (done Ordering.lt)
+    | Ordering.eq => ok (cont iter1)
+    | Ordering.gt => ok (done Ordering.gt)
+
+/-- [curve25519_dalek::scalar::heea::cmp_magnitude]: loop 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 370:8-377:1 -/
+@[rust_loop]
+def scalar.heea.cmp_magnitude_loop
+  (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
+  (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) :
+  Result Ordering
+  := do
+  loop
+    (fun iter1 => scalar.heea.cmp_magnitude_loop.body a b iter1)
+    iter
+
+/-- [curve25519_dalek::scalar::heea::cmp_magnitude]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 369:0-377:1 -/
+def scalar.heea.cmp_magnitude
+  (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) :
+  Result Ordering
+  := do
+  let iter ←
+    core.iter.traits.iterator.Iterator.rev.trait_default
+      (core.iter.traits.iterator.IteratorRange core.iter.range.StepUsize)
+      (core.ops.range.Range.Insts.DoubleEndedIterator
+      core.iter.range.StepUsize) { start := 0#usize, «end» := 4#usize }
+  scalar.heea.cmp_magnitude_loop iter a b
+
+/-- [curve25519_dalek::scalar::heea::{impl core::cmp::Ord for curve25519_dalek::scalar::heea::I256}::cmp]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 386:4-395:5
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreCmpOrd.cmp
+  (self : scalar.heea.I256) (other : scalar.heea.I256) : Result Ordering := do
+  if self.negative
+  then
+    if other.negative
+    then scalar.heea.cmp_magnitude other.limbs self.limbs
+    else ok Ordering.lt
+  else
+    if other.negative
+    then ok Ordering.gt
+    else scalar.heea.cmp_magnitude self.limbs other.limbs
+
+/-- [curve25519_dalek::scalar::heea::{impl core::cmp::PartialOrd<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}::partial_cmp]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 380:4-382:5
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreCmpPartialOrdI256.partial_cmp
+  (self : scalar.heea.I256) (other : scalar.heea.I256) :
+  Result (Option Ordering)
+  := do
+  let o ← scalar.heea.I256.Insts.CoreCmpOrd.cmp self other
+  ok (some o)
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::cmp::PartialOrd<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 379:0-383:1 -/
+@[reducible]
+impl_def scalar.heea.I256.Insts.CoreCmpPartialOrdI256 : core.cmp.PartialOrd
+  scalar.heea.I256 scalar.heea.I256 := {
+  partialEqInst := scalar.heea.I256.Insts.CoreCmpPartialEqI256
+  partial_cmp := scalar.heea.I256.Insts.CoreCmpPartialOrdI256.partial_cmp
+  lt := core.cmp.PartialOrd.lt.trait_default
+    scalar.heea.I256.Insts.CoreCmpPartialOrdI256
+  ge := core.cmp.PartialOrd.ge.trait_default
+    scalar.heea.I256.Insts.CoreCmpPartialOrdI256
+}
+
+/-- [curve25519_dalek::scalar::heea::sub_limbs]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 343:0-365:1 -/
+def scalar.heea.sub_limbs
+  (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) :
+  Result ((Array Std.U64 4#usize) × Bool)
+  := do
+  let result := Array.repeat 4#usize 0#u64
+  let i ← Array.index_usize a 0#usize
+  let i1 ← Array.index_usize b 0#usize
+  let (r0, b0) ← lift (core.num.U64.overflowing_sub i i1)
+  let i2 ← Array.index_usize a 1#usize
+  let i3 ← Array.index_usize b 1#usize
+  let (r1_base, b1a) ← lift (core.num.U64.overflowing_sub i2 i3)
+  let i4 ← lift (UScalar.cast_fromBool .U64 b0)
+  let (r1, b1b) ← lift (core.num.U64.overflowing_sub r1_base i4)
+  let b1 ← if b1a
+             then ok true
+             else ok b1b
+  let i5 ← Array.index_usize a 2#usize
+  let i6 ← Array.index_usize b 2#usize
+  let (r2_base, b2a) ← lift (core.num.U64.overflowing_sub i5 i6)
+  let i7 ← lift (UScalar.cast_fromBool .U64 b1)
+  let (r2, b2b) ← lift (core.num.U64.overflowing_sub r2_base i7)
+  let b2 ← if b2a
+             then ok true
+             else ok b2b
+  let i8 ← Array.index_usize a 3#usize
+  let i9 ← Array.index_usize b 3#usize
+  let (r3_base, b3a) ← lift (core.num.U64.overflowing_sub i8 i9)
+  let i10 ← lift (UScalar.cast_fromBool .U64 b2)
+  let (r3, b3b) ← lift (core.num.U64.overflowing_sub r3_base i10)
+  let b3 ← if b3a
+             then ok true
+             else ok b3b
+  let result1 ← Array.update result 0#usize r0
+  let result2 ← Array.update result1 1#usize r1
+  let result3 ← Array.update result2 2#usize r2
+  let result4 ← Array.update result3 3#usize r3
+  ok (result4, b3)
+
+/-- [curve25519_dalek::scalar::heea::add_limbs]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 316:0-338:1 -/
+def scalar.heea.add_limbs
+  (a : Array Std.U64 4#usize) (b : Array Std.U64 4#usize) :
+  Result ((Array Std.U64 4#usize) × Bool)
+  := do
+  let result := Array.repeat 4#usize 0#u64
+  let i ← Array.index_usize a 0#usize
+  let i1 ← Array.index_usize b 0#usize
+  let (r0, c0) ← lift (core.num.U64.overflowing_add i i1)
+  let i2 ← Array.index_usize a 1#usize
+  let i3 ← Array.index_usize b 1#usize
+  let (r1_base, c1a) ← lift (core.num.U64.overflowing_add i2 i3)
+  let i4 ← lift (UScalar.cast_fromBool .U64 c0)
+  let (r1, c1b) ← lift (core.num.U64.overflowing_add r1_base i4)
+  let c1 ← if c1a
+             then ok true
+             else ok c1b
+  let i5 ← Array.index_usize a 2#usize
+  let i6 ← Array.index_usize b 2#usize
+  let (r2_base, c2a) ← lift (core.num.U64.overflowing_add i5 i6)
+  let i7 ← lift (UScalar.cast_fromBool .U64 c1)
+  let (r2, c2b) ← lift (core.num.U64.overflowing_add r2_base i7)
+  let c2 ← if c2a
+             then ok true
+             else ok c2b
+  let i8 ← Array.index_usize a 3#usize
+  let i9 ← Array.index_usize b 3#usize
+  let (r3_base, c3a) ← lift (core.num.U64.overflowing_add i8 i9)
+  let i10 ← lift (UScalar.cast_fromBool .U64 c2)
+  let (r3, c3b) ← lift (core.num.U64.overflowing_add r3_base i10)
+  let c3 ← if c3a
+             then ok true
+             else ok c3b
+  let result1 ← Array.update result 0#usize r0
+  let result2 ← Array.update result1 1#usize r1
+  let result3 ← Array.update result2 2#usize r2
+  let result4 ← Array.update result3 3#usize r3
+  ok (result4, c3)
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::wrapping_add]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 206:4-235:5 -/
+def scalar.heea.I256.wrapping_add
+  (self : scalar.heea.I256) (rhs : scalar.heea.I256) :
+  Result scalar.heea.I256
+  := do
+  if self.negative = rhs.negative
+  then
+    let (limbs, _) ← scalar.heea.add_limbs self.limbs rhs.limbs
+    ok { self with limbs }
+  else
+    let cmp ← scalar.heea.cmp_magnitude self.limbs rhs.limbs
+    match cmp with
+    | Ordering.lt =>
+      let (limbs, _) ← scalar.heea.sub_limbs rhs.limbs self.limbs
+      ok { rhs with limbs }
+    | Ordering.eq => ok scalar.heea.I256.ZERO
+    | Ordering.gt =>
+      let (limbs, _) ← scalar.heea.sub_limbs self.limbs rhs.limbs
+      ok { self with limbs }
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::is_zero]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 182:4-184:5 -/
+def scalar.heea.I256.is_zero (self : scalar.heea.I256) : Result Bool := do
+  let i ← Array.index_usize self.limbs 0#usize
+  if i = 0#u64
+  then
+    let i1 ← Array.index_usize self.limbs 1#usize
+    if i1 = 0#u64
+    then
+      let i2 ← Array.index_usize self.limbs 2#usize
+      if i2 = 0#u64
+      then let i3 ← Array.index_usize self.limbs 3#usize
+           ok (i3 = 0#u64)
+      else ok false
+    else ok false
+  else ok false
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::wrapping_neg]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 194:4-202:5 -/
+def scalar.heea.I256.wrapping_neg
+  (self : scalar.heea.I256) : Result scalar.heea.I256 := do
+  let b ← scalar.heea.I256.is_zero self
+  if b
+  then ok scalar.heea.I256.ZERO
+  else ok { self with negative := (¬ self.negative) }
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::wrapping_sub]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 239:4-241:5 -/
+def scalar.heea.I256.wrapping_sub
+  (self : scalar.heea.I256) (rhs : scalar.heea.I256) :
+  Result scalar.heea.I256
+  := do
+  let i ← scalar.heea.I256.wrapping_neg rhs
+  scalar.heea.I256.wrapping_add self i
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::is_negative]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 188:4-190:5 -/
+def scalar.heea.I256.is_negative (self : scalar.heea.I256) : Result Bool := do
+  if self.negative
+  then let b ← scalar.heea.I256.is_zero self
+       ok (¬ b)
+  else ok false
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::abs]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 101:4-106:5 -/
+def scalar.heea.I256.abs
+  (self : scalar.heea.I256) : Result scalar.heea.I256 := do
+  ok { self with negative := false }
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::ONE]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 95:4-98:6 -/
+@[global_simps, irreducible]
+def scalar.heea.I256.ONE : scalar.heea.I256 :=
+  {
+    limbs := (Array.make 4#usize [ 1#u64, 0#u64, 0#u64, 0#u64 ]),
+    negative := false
+  }
+
+/-- [curve25519_dalek::scalar::heea::bit_length_i256]: loop body 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 79:4-87:1 -/
+@[rust_loop_body]
+def scalar.heea.bit_length_i256_loop.body
+  (v : scalar.heea.I256)
+  (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize)) :
+  Result (ControlFlow (core.iter.adapters.rev.Rev (core.ops.range.Range
+    Std.Usize)) Std.U32)
+  := do
+  let (o, iter1) ←
+    core.iter.adapters.rev.Rev.Insts.CoreIterTraitsIteratorIterator.next
+      (core.ops.range.Range.Insts.DoubleEndedIterator
+      core.iter.range.StepUsize) iter
+  match o with
+  | none => ok (done 0#u32)
+  | some i =>
+    let limb ← Array.index_usize v.limbs i
+    if limb != 0#u64
+    then
+      let i1 ← lift (UScalar.cast .U32 i)
+      let i2 ← i1 * 64#u32
+      let i3 ← lift (core.num.U64.leading_zeros limb)
+      let i4 ← 64#u32 - i3
+      let i5 ← i2 + i4
+      ok (done i5)
+    else ok (cont iter1)
+
+/-- [curve25519_dalek::scalar::heea::bit_length_i256]: loop 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 79:4-87:1 -/
+@[rust_loop]
+def scalar.heea.bit_length_i256_loop
+  (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
+  (v : scalar.heea.I256) :
+  Result Std.U32
+  := do
+  loop
+    (fun iter1 => scalar.heea.bit_length_i256_loop.body v iter1)
+    iter
+
+/-- [curve25519_dalek::scalar::heea::bit_length_i256]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 78:0-87:1 -/
+def scalar.heea.bit_length_i256 (v : scalar.heea.I256) : Result Std.U32 := do
+  let iter ←
+    core.iter.traits.iterator.Iterator.rev.trait_default
+      (core.iter.traits.iterator.IteratorRange core.iter.range.StepUsize)
+      (core.ops.range.Range.Insts.DoubleEndedIterator
+      core.iter.range.StepUsize) { start := 0#usize, «end» := 4#usize }
+  scalar.heea.bit_length_i256_loop iter v
+
+/-- [curve25519_dalek::scalar::heea::curve25519_heea_vartime]: loop body 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 41:4-71:5 -/
+@[rust_loop_body]
+def scalar.heea.curve25519_heea_vartime_loop.body
+  (r0 : scalar.heea.I256) (r1 : scalar.heea.I256) (t0 : scalar.heea.I256)
+  (t1 : scalar.heea.I256) (bl_r0 : Std.U32) (bl_r1 : Std.U32) :
+  Result (ControlFlow (scalar.heea.I256 × scalar.heea.I256 × scalar.heea.I256
+    × scalar.heea.I256 × Std.U32 × Std.U32) (scalar.heea.I256 ×
+    scalar.heea.I256))
+  := do
+  if bl_r1 > 127#u32
+  then
+    let s ← bl_r0 - bl_r1
+    let sign_r0 ← scalar.heea.I256.is_negative r0
+    let sign_r1 ← scalar.heea.I256.is_negative r1
+    let (r, t) ←
+      if sign_r0 = sign_r1
+      then
+        do
+        let i ← scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl r1 s
+        let i1 ← scalar.heea.I256.wrapping_sub r0 i
+        let i2 ← scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl t1 s
+        let i3 ← scalar.heea.I256.wrapping_sub t0 i2
+        ok (i1, i3)
+      else
+        do
+        let i ← scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl r1 s
+        let i1 ← scalar.heea.I256.wrapping_add r0 i
+        let i2 ← scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl t1 s
+        let i3 ← scalar.heea.I256.wrapping_add t0 i2
+        ok (i1, i3)
+    let bl_r ← scalar.heea.bit_length_i256 r
+    if bl_r > bl_r1
+    then ok (cont (r, r1, t, t1, bl_r, bl_r1))
+    else ok (cont (r1, r, t1, t, bl_r1, bl_r))
+  else ok (done (r1, t1))
+
+/-- [curve25519_dalek::scalar::heea::curve25519_heea_vartime]: loop 0:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 41:4-71:5 -/
+@[rust_loop]
+def scalar.heea.curve25519_heea_vartime_loop
+  (r0 : scalar.heea.I256) (r1 : scalar.heea.I256) (t0 : scalar.heea.I256)
+  (t1 : scalar.heea.I256) (bl_r0 : Std.U32) (bl_r1 : Std.U32) :
+  Result (scalar.heea.I256 × scalar.heea.I256)
+  := do
+  loop
+    (fun (r01, r11, t01, t11, bl_r01, bl_r11) =>
+      scalar.heea.curve25519_heea_vartime_loop.body r01 r11 t01 t11 bl_r01
+      bl_r11)
+    (r0, r1, t0, t1, bl_r0, bl_r1)
+
+/-- [curve25519_dalek::scalar::heea::curve25519_heea_vartime]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 27:0-74:1 -/
+def scalar.heea.curve25519_heea_vartime
+  (v : scalar.heea.I256) : Result (scalar.heea.I256 × scalar.heea.I256) := do
+  let r0 ←
+    core.convert.IntoFrom.into
+      scalar.heea.I256.Insts.CoreConvertFromShared0Scalar
+      constants.BASEPOINT_ORDER
+  let i ← scalar.heea.I256.abs v
+  let b ←
+    core.cmp.PartialOrd.lt.trait_default
+      scalar.heea.I256.Insts.CoreCmpPartialOrdI256 i r0
+  massert b
+  let bl_r1 ← scalar.heea.bit_length_i256 v
+  scalar.heea.curve25519_heea_vartime_loop r0 v scalar.heea.I256.ZERO
+    scalar.heea.I256.ONE 253#u32 bl_r1
+
+/-- [curve25519_dalek::scalar::heea::{curve25519_dalek::scalar::heea::I256}::to_le_bytes]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 142:4-178:5 -/
+def scalar.heea.I256.to_le_bytes
+  (self : scalar.heea.I256) : Result (Array Std.U8 32#usize) := do
+  let i ← Array.index_usize self.limbs 0#usize
+  let i1 ← lift (UScalar.cast .U8 i)
+  let i2 ← i >>> 8#i32
+  let i3 ← lift (UScalar.cast .U8 i2)
+  let i4 ← i >>> 16#i32
+  let i5 ← lift (UScalar.cast .U8 i4)
+  let i6 ← i >>> 24#i32
+  let i7 ← lift (UScalar.cast .U8 i6)
+  let i8 ← i >>> 32#i32
+  let i9 ← lift (UScalar.cast .U8 i8)
+  let i10 ← i >>> 40#i32
+  let i11 ← lift (UScalar.cast .U8 i10)
+  let i12 ← i >>> 48#i32
+  let i13 ← lift (UScalar.cast .U8 i12)
+  let i14 ← i >>> 56#i32
+  let i15 ← lift (UScalar.cast .U8 i14)
+  let i16 ← Array.index_usize self.limbs 1#usize
+  let i17 ← lift (UScalar.cast .U8 i16)
+  let i18 ← i16 >>> 8#i32
+  let i19 ← lift (UScalar.cast .U8 i18)
+  let i20 ← i16 >>> 16#i32
+  let i21 ← lift (UScalar.cast .U8 i20)
+  let i22 ← i16 >>> 24#i32
+  let i23 ← lift (UScalar.cast .U8 i22)
+  let i24 ← i16 >>> 32#i32
+  let i25 ← lift (UScalar.cast .U8 i24)
+  let i26 ← i16 >>> 40#i32
+  let i27 ← lift (UScalar.cast .U8 i26)
+  let i28 ← i16 >>> 48#i32
+  let i29 ← lift (UScalar.cast .U8 i28)
+  let i30 ← i16 >>> 56#i32
+  let i31 ← lift (UScalar.cast .U8 i30)
+  let i32 ← Array.index_usize self.limbs 2#usize
+  let i33 ← lift (UScalar.cast .U8 i32)
+  let i34 ← i32 >>> 8#i32
+  let i35 ← lift (UScalar.cast .U8 i34)
+  let i36 ← i32 >>> 16#i32
+  let i37 ← lift (UScalar.cast .U8 i36)
+  let i38 ← i32 >>> 24#i32
+  let i39 ← lift (UScalar.cast .U8 i38)
+  let i40 ← i32 >>> 32#i32
+  let i41 ← lift (UScalar.cast .U8 i40)
+  let i42 ← i32 >>> 40#i32
+  let i43 ← lift (UScalar.cast .U8 i42)
+  let i44 ← i32 >>> 48#i32
+  let i45 ← lift (UScalar.cast .U8 i44)
+  let i46 ← i32 >>> 56#i32
+  let i47 ← lift (UScalar.cast .U8 i46)
+  let i48 ← Array.index_usize self.limbs 3#usize
+  let i49 ← lift (UScalar.cast .U8 i48)
+  let i50 ← i48 >>> 8#i32
+  let i51 ← lift (UScalar.cast .U8 i50)
+  let i52 ← i48 >>> 16#i32
+  let i53 ← lift (UScalar.cast .U8 i52)
+  let i54 ← i48 >>> 24#i32
+  let i55 ← lift (UScalar.cast .U8 i54)
+  let i56 ← i48 >>> 32#i32
+  let i57 ← lift (UScalar.cast .U8 i56)
+  let i58 ← i48 >>> 40#i32
+  let i59 ← lift (UScalar.cast .U8 i58)
+  let i60 ← i48 >>> 48#i32
+  let i61 ← lift (UScalar.cast .U8 i60)
+  let i62 ← i48 >>> 56#i32
+  let i63 ← lift (UScalar.cast .U8 i62)
+  ok
+    (Array.make 32#usize [
+      i1, i3, i5, i7, i9, i11, i13, i15, i17, i19, i21, i23, i25, i27, i29,
+      i31, i33, i35, i37, i39, i41, i43, i45, i47, i49, i51, i53, i55, i57,
+      i59, i61, i63
+      ])
+
+/-- [curve25519_dalek::scalar::heea::{impl core::ops::arith::Neg<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}::neg]:
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 309:4-311:5
+    Visibility: public -/
+def scalar.heea.I256.Insts.CoreOpsArithNegI256.neg
+  (self : scalar.heea.I256) : Result scalar.heea.I256 := do
+  scalar.heea.I256.wrapping_neg self
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::ops::arith::Neg<curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 307:0-312:1 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreOpsArithNegI256 : core.ops.arith.Neg
+  scalar.heea.I256 scalar.heea.I256 := {
+  neg := scalar.heea.I256.Insts.CoreOpsArithNegI256.neg
+}
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::cmp::Ord for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 385:0-396:1 -/
+@[reducible]
+impl_def scalar.heea.I256.Insts.CoreCmpOrd : core.cmp.Ord scalar.heea.I256 := {
+  eqInst := scalar.heea.I256.Insts.CoreCmpEq
+  partialOrdInst := scalar.heea.I256.Insts.CoreCmpPartialOrdI256
+  cmp := scalar.heea.I256.Insts.CoreCmpOrd.cmp
+  min := core.cmp.Ord.min.trait_default scalar.heea.I256.Insts.CoreCmpOrd
+}
+
+/-- Trait implementation: [curve25519_dalek::scalar::heea::{impl core::ops::bit::Shl<u32, curve25519_dalek::scalar::heea::I256> for curve25519_dalek::scalar::heea::I256}]
+    Source: 'curve25519-dalek/src/scalar/heea.rs', lines 398:0-403:1 -/
+@[reducible]
+def scalar.heea.I256.Insts.CoreOpsBitShlU32I256 : core.ops.bit.Shl
+  scalar.heea.I256 Std.U32 scalar.heea.I256 := {
+  shl := scalar.heea.I256.Insts.CoreOpsBitShlU32I256.shl
+}
+
 /-- [curve25519_dalek::scalar::{impl core::clone::Clone for curve25519_dalek::scalar::Scalar}::clone]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 194:15-194:20
+    Source: 'curve25519-dalek/src/scalar.rs', lines 197:15-197:20
     Visibility: public -/
 def scalar.Scalar.Insts.CoreCloneClone.clone
   (self : scalar.Scalar) : Result scalar.Scalar := do
   ok self
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::clone::Clone for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 194:15-194:20 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 197:15-197:20 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreCloneClone : core.clone.Clone scalar.Scalar := {
   clone := scalar.Scalar.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::marker::Copy for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 194:9-194:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 197:9-197:13 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreMarkerCopy : core.marker.Copy scalar.Scalar := {
   cloneInst := scalar.Scalar.Insts.CoreCloneClone
 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::pack]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1179:4-1183:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1221:4-1225:5 -/
 def scalar.Scalar29.pack
   (self : backend.serial.u32.scalar.Scalar29) : Result scalar.Scalar := do
   let a ← backend.serial.u32.scalar.Scalar29.to_bytes self
   ok { bytes := a }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::unpack::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1157:4-1159:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1199:4-1201:5 -/
 def scalar.Scalar.unpack.«32bit-notables»
   (self : scalar.Scalar) : Result backend.serial.u32.scalar.Scalar29 := do
   backend.serial.u32.scalar.Scalar29.from_bytes self.bytes
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::reduce::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1163:4-1168:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:4-1210:5 -/
 def scalar.Scalar.reduce.«32bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
   let x ← scalar.Scalar.unpack.«32bit-notables» self
@@ -60596,13 +61309,13 @@ def scalar.Scalar.reduce.«32bit-notables»
   scalar.Scalar29.pack x_mod_l
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::unpack::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1157:4-1159:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1199:4-1201:5 -/
 def scalar.Scalar.unpack.«32bit-tables»
   (self : scalar.Scalar) : Result backend.serial.u32.scalar.Scalar29 := do
   backend.serial.u32.scalar.Scalar29.from_bytes self.bytes
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::reduce::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1163:4-1168:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:4-1210:5 -/
 def scalar.Scalar.reduce.«32bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
   let x ← scalar.Scalar.unpack.«32bit-tables» self
@@ -60613,20 +61326,20 @@ def scalar.Scalar.reduce.«32bit-tables»
   scalar.Scalar29.pack x_mod_l
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::pack]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1179:4-1183:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1221:4-1225:5 -/
 def scalar.Scalar52.pack
   (self : backend.serial.u64.scalar.Scalar52) : Result scalar.Scalar := do
   let a ← backend.serial.u64.scalar.Scalar52.to_bytes self
   ok { bytes := a }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::unpack::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1157:4-1159:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1199:4-1201:5 -/
 def scalar.Scalar.unpack.«64bit-notables»
   (self : scalar.Scalar) : Result backend.serial.u64.scalar.Scalar52 := do
   backend.serial.u64.scalar.Scalar52.from_bytes self.bytes
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::reduce::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1163:4-1168:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:4-1210:5 -/
 def scalar.Scalar.reduce.«64bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
   let x ← scalar.Scalar.unpack.«64bit-notables» self
@@ -60637,13 +61350,13 @@ def scalar.Scalar.reduce.«64bit-notables»
   scalar.Scalar52.pack x_mod_l
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::unpack::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1157:4-1159:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1199:4-1201:5 -/
 def scalar.Scalar.unpack.«64bit-tables»
   (self : scalar.Scalar) : Result backend.serial.u64.scalar.Scalar52 := do
   backend.serial.u64.scalar.Scalar52.from_bytes self.bytes
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::reduce::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1163:4-1168:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:4-1210:5 -/
 def scalar.Scalar.reduce.«64bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
   let x ← scalar.Scalar.unpack.«64bit-tables» self
@@ -60654,7 +61367,7 @@ def scalar.Scalar.reduce.«64bit-tables»
   scalar.Scalar52.pack x_mod_l
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::reduce]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1163:4-1168:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:4-1210:5 -/
 def scalar.Scalar.reduce (s : scalar.Scalar) : Result scalar.Scalar := do
   let tgt ← get_target
   if tgt = "64bit-tables"
@@ -60668,7 +61381,7 @@ def scalar.Scalar.reduce (s : scalar.Scalar) : Result scalar.Scalar := do
       else scalar.Scalar.reduce.«32bit-notables» s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 237:4-246:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 240:4-249:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order
   (bytes : Array Std.U8 32#usize) : Result scalar.Scalar := do
@@ -60679,7 +61392,7 @@ def scalar.Scalar.from_bytes_mod_order
   ok s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order_wide::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 250:4-252:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 253:4-255:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order_wide.«64bit-tables»
   (input : Array Std.U8 64#usize) : Result scalar.Scalar := do
@@ -60687,7 +61400,7 @@ def scalar.Scalar.from_bytes_mod_order_wide.«64bit-tables»
   scalar.Scalar52.pack s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order_wide::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 250:4-252:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 253:4-255:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order_wide.«64bit-notables»
   (input : Array Std.U8 64#usize) : Result scalar.Scalar := do
@@ -60695,7 +61408,7 @@ def scalar.Scalar.from_bytes_mod_order_wide.«64bit-notables»
   scalar.Scalar52.pack s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order_wide::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 250:4-252:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 253:4-255:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order_wide.«32bit-tables»
   (input : Array Std.U8 64#usize) : Result scalar.Scalar := do
@@ -60703,7 +61416,7 @@ def scalar.Scalar.from_bytes_mod_order_wide.«32bit-tables»
   scalar.Scalar29.pack s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order_wide::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 250:4-252:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 253:4-255:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order_wide.«32bit-notables»
   (input : Array Std.U8 64#usize) : Result scalar.Scalar := do
@@ -60711,7 +61424,7 @@ def scalar.Scalar.from_bytes_mod_order_wide.«32bit-notables»
   scalar.Scalar29.pack s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_bytes_mod_order_wide]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 250:4-252:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 253:4-255:5
     Visibility: public -/
 def scalar.Scalar.from_bytes_mod_order_wide
   (a : Array Std.U8 64#usize) : Result scalar.Scalar := do
@@ -60727,7 +61440,7 @@ def scalar.Scalar.from_bytes_mod_order_wide
       else scalar.Scalar.from_bytes_mod_order_wide.«32bit-notables» a
 
 /-- [curve25519_dalek::scalar::{impl subtle::ConstantTimeEq for curve25519_dalek::scalar::Scalar}::ct_eq]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 297:4-299:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 300:4-302:5
     Visibility: public -/
 def scalar.Scalar.Insts.SubtleConstantTimeEq.ct_eq
   (self : scalar.Scalar) (other : scalar.Scalar) : Result subtle.Choice := do
@@ -60736,14 +61449,14 @@ def scalar.Scalar.Insts.SubtleConstantTimeEq.ct_eq
   Slice.Insts.SubtleConstantTimeEq.ct_eq U8.Insts.SubtleConstantTimeEq s s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::is_canonical]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1172:4-1174:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1214:4-1216:5 -/
 def scalar.Scalar.is_canonical
   (self : scalar.Scalar) : Result subtle.Choice := do
   let s ← scalar.Scalar.reduce self
   scalar.Scalar.Insts.SubtleConstantTimeEq.ct_eq self s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::from_canonical_bytes]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 261:4-265:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 264:4-268:5
     Visibility: public -/
 def scalar.Scalar.from_canonical_bytes
   (bytes : Array Std.U8 32#usize) :
@@ -60758,7 +61471,7 @@ def scalar.Scalar.from_canonical_bytes
   subtle.CtOption.new ({ bytes } : scalar.Scalar) c1
 
 /-- [curve25519_dalek::scalar::{impl core::cmp::PartialEq<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::eq]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 291:4-293:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 294:4-296:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreCmpPartialEqScalar.eq
   (self : scalar.Scalar) (other : scalar.Scalar) : Result Bool := do
@@ -60766,7 +61479,7 @@ def scalar.Scalar.Insts.CoreCmpPartialEqScalar.eq
   core.convert.IntoFrom.into Bool.Insts.CoreConvertFromChoice c
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::cmp::PartialEq<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 290:0-294:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 293:0-297:1 -/
 @[reducible]
 impl_def scalar.Scalar.Insts.CoreCmpPartialEqScalar : core.cmp.PartialEq
   scalar.Scalar scalar.Scalar := {
@@ -60776,7 +61489,7 @@ impl_def scalar.Scalar.Insts.CoreCmpPartialEqScalar : core.cmp.PartialEq
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl subtle::ConstantTimeEq for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 296:0-300:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 299:0-303:1 -/
 @[reducible]
 def scalar.Scalar.Insts.SubtleConstantTimeEq : subtle.ConstantTimeEq
   scalar.Scalar := {
@@ -60784,7 +61497,7 @@ def scalar.Scalar.Insts.SubtleConstantTimeEq : subtle.ConstantTimeEq
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::index::Index<usize, u8> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 302:0-309:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 305:0-312:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsIndexIndexUsizeU8 : core.ops.index.Index
   scalar.Scalar Std.Usize Std.U8 := {
@@ -60792,7 +61505,7 @@ def scalar.Scalar.Insts.CoreOpsIndexIndexUsizeU8 : core.ops.index.Index
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 312:4-314:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 315:4-317:5
     Visibility: public -/
 def scalar.MulAssignScalarSharedAScalar.mul_assign.«32bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60802,7 +61515,7 @@ def scalar.MulAssignScalarSharedAScalar.mul_assign.«32bit-notables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 312:4-314:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 315:4-317:5
     Visibility: public -/
 def scalar.MulAssignScalarSharedAScalar.mul_assign.«32bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60812,7 +61525,7 @@ def scalar.MulAssignScalarSharedAScalar.mul_assign.«32bit-tables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 312:4-314:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 315:4-317:5
     Visibility: public -/
 def scalar.MulAssignScalarSharedAScalar.mul_assign.«64bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60822,7 +61535,7 @@ def scalar.MulAssignScalarSharedAScalar.mul_assign.«64bit-notables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 312:4-314:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 315:4-317:5
     Visibility: public -/
 def scalar.MulAssignScalarSharedAScalar.mul_assign.«64bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60832,7 +61545,7 @@ def scalar.MulAssignScalarSharedAScalar.mul_assign.«64bit-tables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 312:4-314:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 315:4-317:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithMulAssignSharedAScalar.mul_assign
   (s : scalar.Scalar) (s1 : scalar.Scalar) : Result scalar.Scalar := do
@@ -60849,7 +61562,7 @@ def scalar.Scalar.Insts.CoreOpsArithMulAssignSharedAScalar.mul_assign
         scalar.MulAssignScalarSharedAScalar.mul_assign.«32bit-notables» s s1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 311:0-315:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 314:0-318:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithMulAssignSharedAScalar :
   core.ops.arith.MulAssign scalar.Scalar scalar.Scalar := {
@@ -60858,14 +61571,14 @@ def scalar.Scalar.Insts.CoreOpsArithMulAssignSharedAScalar :
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul_assign]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 118:12-120:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 317:0-317:55
+    Source: 'curve25519-dalek/src/macros.rs', lines 118:12-120:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 320:0-320:55
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithMulAssignScalar.mul_assign
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   scalar.Scalar.Insts.CoreOpsArithMulAssignSharedAScalar.mul_assign self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::MulAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 117:8-121:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 317:0-317:55 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 117:8-121:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 320:0-320:55 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithMulAssignScalar : core.ops.arith.MulAssign
   scalar.Scalar scalar.Scalar := {
@@ -60873,7 +61586,7 @@ def scalar.Scalar.Insts.CoreOpsArithMulAssignScalar : core.ops.arith.MulAssign
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::mul::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 321:4-323:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 324:4-326:5
     Visibility: public -/
 def scalar.MulShared0ScalarSharedAScalarScalar.mul.«32bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60883,7 +61596,7 @@ def scalar.MulShared0ScalarSharedAScalarScalar.mul.«32bit-notables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::mul::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 321:4-323:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 324:4-326:5
     Visibility: public -/
 def scalar.MulShared0ScalarSharedAScalarScalar.mul.«32bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60893,7 +61606,7 @@ def scalar.MulShared0ScalarSharedAScalarScalar.mul.«32bit-tables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::mul::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 321:4-323:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 324:4-326:5
     Visibility: public -/
 def scalar.MulShared0ScalarSharedAScalarScalar.mul.«64bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60903,7 +61616,7 @@ def scalar.MulShared0ScalarSharedAScalarScalar.mul.«64bit-notables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::mul::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 321:4-323:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 324:4-326:5
     Visibility: public -/
 def scalar.MulShared0ScalarSharedAScalarScalar.mul.«64bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60913,7 +61626,7 @@ def scalar.MulShared0ScalarSharedAScalarScalar.mul.«64bit-tables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::mul]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 321:4-323:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 324:4-326:5
     Visibility: public -/
 def Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar.mul
   (s : scalar.Scalar) (s1 : scalar.Scalar) : Result scalar.Scalar := do
@@ -60930,7 +61643,7 @@ def Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar.mul
         scalar.MulShared0ScalarSharedAScalarScalar.mul.«32bit-notables» s s1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 319:0-324:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 322:0-327:1 -/
 @[reducible]
 def Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar : core.ops.arith.Mul
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -60938,14 +61651,14 @@ def Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar : core.ops.arith.Mul
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 93:12-95:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 93:12-95:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithMulSharedBScalarScalar.mul
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar.mul self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Mul<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 91:8-96:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 91:8-96:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithMulSharedBScalarScalar : core.ops.arith.Mul
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -60953,14 +61666,14 @@ def scalar.Scalar.Insts.CoreOpsArithMulSharedBScalarScalar : core.ops.arith.Mul
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}::mul]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 100:12-102:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 100:12-102:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65
     Visibility: public -/
 def SharedAScalar.Insts.CoreOpsArithMulScalarScalar.mul
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar.mul self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Mul<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 98:8-103:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 98:8-103:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65 -/
 @[reducible]
 def SharedAScalar.Insts.CoreOpsArithMulScalarScalar : core.ops.arith.Mul
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -60968,14 +61681,14 @@ def SharedAScalar.Insts.CoreOpsArithMulScalarScalar : core.ops.arith.Mul
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Mul<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::mul]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 107:12-109:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 107:12-109:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithMulScalarScalar.mul
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithMulSharedAScalarScalar.mul self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Mul<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 105:8-110:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 326:0-326:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 105:8-110:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 329:0-329:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithMulScalarScalar : core.ops.arith.Mul
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -60983,7 +61696,7 @@ def scalar.Scalar.Insts.CoreOpsArithMulScalarScalar : core.ops.arith.Mul
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::add::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 339:4-343:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 342:4-346:5
     Visibility: public -/
 def scalar.AddShared0ScalarSharedAScalarScalar.add.«32bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -60993,7 +61706,7 @@ def scalar.AddShared0ScalarSharedAScalarScalar.add.«32bit-notables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::add::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 339:4-343:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 342:4-346:5
     Visibility: public -/
 def scalar.AddShared0ScalarSharedAScalarScalar.add.«32bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61003,7 +61716,7 @@ def scalar.AddShared0ScalarSharedAScalarScalar.add.«32bit-tables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::add::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 339:4-343:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 342:4-346:5
     Visibility: public -/
 def scalar.AddShared0ScalarSharedAScalarScalar.add.«64bit-notables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61013,7 +61726,7 @@ def scalar.AddShared0ScalarSharedAScalarScalar.add.«64bit-notables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::add::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 339:4-343:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 342:4-346:5
     Visibility: public -/
 def scalar.AddShared0ScalarSharedAScalarScalar.add.«64bit-tables»
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61023,7 +61736,7 @@ def scalar.AddShared0ScalarSharedAScalarScalar.add.«64bit-tables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::add]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 339:4-343:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 342:4-346:5
     Visibility: public -/
 def Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar.add
   (s : scalar.Scalar) (s1 : scalar.Scalar) : Result scalar.Scalar := do
@@ -61040,21 +61753,21 @@ def Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar.add
         scalar.AddShared0ScalarSharedAScalarScalar.add.«32bit-notables» s s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::add]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 19:12-21:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 19:12-21:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithAddSharedBScalarScalar.add
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar.add self rhs
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::add_assign]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 329:4-331:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 332:4-334:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithAddAssignSharedAScalar.add_assign
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
   scalar.Scalar.Insts.CoreOpsArithAddSharedBScalarScalar.add self _rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::AddAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 328:0-332:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 331:0-335:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithAddAssignSharedAScalar :
   core.ops.arith.AddAssign scalar.Scalar scalar.Scalar := {
@@ -61063,14 +61776,14 @@ def scalar.Scalar.Insts.CoreOpsArithAddAssignSharedAScalar :
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::AddAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::add_assign]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 334:0-334:55
+    Source: 'curve25519-dalek/src/macros.rs', lines 44:12-46:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 337:0-337:55
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithAddAssignScalar.add_assign
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   scalar.Scalar.Insts.CoreOpsArithAddAssignSharedAScalar.add_assign self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::AddAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 43:8-47:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 334:0-334:55 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 43:8-47:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 337:0-337:55 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithAddAssignScalar : core.ops.arith.AddAssign
   scalar.Scalar scalar.Scalar := {
@@ -61078,7 +61791,7 @@ def scalar.Scalar.Insts.CoreOpsArithAddAssignScalar : core.ops.arith.AddAssign
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 336:0-344:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 339:0-347:1 -/
 @[reducible]
 def Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar : core.ops.arith.Add
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61086,7 +61799,7 @@ def Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar : core.ops.arith.Add
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Add<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 17:8-22:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 17:8-22:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithAddSharedBScalarScalar : core.ops.arith.Add
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61094,14 +61807,14 @@ def scalar.Scalar.Insts.CoreOpsArithAddSharedBScalarScalar : core.ops.arith.Add
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}::add]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 26:12-28:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 26:12-28:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65
     Visibility: public -/
 def SharedAScalar.Insts.CoreOpsArithAddScalarScalar.add
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar.add self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Add<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 24:8-29:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 24:8-29:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65 -/
 @[reducible]
 def SharedAScalar.Insts.CoreOpsArithAddScalarScalar : core.ops.arith.Add
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61109,14 +61822,14 @@ def SharedAScalar.Insts.CoreOpsArithAddScalarScalar : core.ops.arith.Add
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Add<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::add]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 33:12-35:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 33:12-35:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithAddScalarScalar.add
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithAddSharedAScalarScalar.add self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Add<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 31:8-36:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 346:0-346:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 31:8-36:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 349:0-349:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithAddScalarScalar : core.ops.arith.Add
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61124,7 +61837,7 @@ def scalar.Scalar.Insts.CoreOpsArithAddScalarScalar : core.ops.arith.Add
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::sub::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 359:4-363:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 362:4-366:5
     Visibility: public -/
 def scalar.SubShared0ScalarSharedAScalarScalar.sub.«32bit-notables»
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61134,7 +61847,7 @@ def scalar.SubShared0ScalarSharedAScalarScalar.sub.«32bit-notables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::sub::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 359:4-363:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 362:4-366:5
     Visibility: public -/
 def scalar.SubShared0ScalarSharedAScalarScalar.sub.«32bit-tables»
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61144,7 +61857,7 @@ def scalar.SubShared0ScalarSharedAScalarScalar.sub.«32bit-tables»
   scalar.Scalar29.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::sub::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 359:4-363:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 362:4-366:5
     Visibility: public -/
 def scalar.SubShared0ScalarSharedAScalarScalar.sub.«64bit-notables»
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61154,7 +61867,7 @@ def scalar.SubShared0ScalarSharedAScalarScalar.sub.«64bit-notables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::sub::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 359:4-363:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 362:4-366:5
     Visibility: public -/
 def scalar.SubShared0ScalarSharedAScalarScalar.sub.«64bit-tables»
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
@@ -61164,7 +61877,7 @@ def scalar.SubShared0ScalarSharedAScalarScalar.sub.«64bit-tables»
   scalar.Scalar52.pack s2
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}::sub]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 359:4-363:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 362:4-366:5
     Visibility: public -/
 def Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar.sub
   (s : scalar.Scalar) (s1 : scalar.Scalar) : Result scalar.Scalar := do
@@ -61181,21 +61894,21 @@ def Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar.sub
         scalar.SubShared0ScalarSharedAScalarScalar.sub.«32bit-notables» s s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::sub]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 56:12-58:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 56:12-58:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithSubSharedBScalarScalar.sub
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar.sub self rhs
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::SubAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::sub_assign]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 349:4-351:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 352:4-354:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithSubAssignSharedAScalar.sub_assign
   (self : scalar.Scalar) (_rhs : scalar.Scalar) : Result scalar.Scalar := do
   scalar.Scalar.Insts.CoreOpsArithSubSharedBScalarScalar.sub self _rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::SubAssign<&'a curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 348:0-352:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 351:0-355:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithSubAssignSharedAScalar :
   core.ops.arith.SubAssign scalar.Scalar scalar.Scalar := {
@@ -61204,14 +61917,14 @@ def scalar.Scalar.Insts.CoreOpsArithSubAssignSharedAScalar :
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::SubAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::sub_assign]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 354:0-354:55
+    Source: 'curve25519-dalek/src/macros.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 357:0-357:55
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithSubAssignScalar.sub_assign
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   scalar.Scalar.Insts.CoreOpsArithSubAssignSharedAScalar.sub_assign self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::SubAssign<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 80:8-84:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 354:0-354:55 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 80:8-84:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 357:0-357:55 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithSubAssignScalar : core.ops.arith.SubAssign
   scalar.Scalar scalar.Scalar := {
@@ -61219,7 +61932,7 @@ def scalar.Scalar.Insts.CoreOpsArithSubAssignScalar : core.ops.arith.SubAssign
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'a curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'_1 curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 356:0-364:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 359:0-367:1 -/
 @[reducible]
 def Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar : core.ops.arith.Sub
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61227,7 +61940,7 @@ def Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar : core.ops.arith.Sub
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Sub<&'b curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 54:8-59:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 54:8-59:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithSubSharedBScalarScalar : core.ops.arith.Sub
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61235,14 +61948,14 @@ def scalar.Scalar.Insts.CoreOpsArithSubSharedBScalarScalar : core.ops.arith.Sub
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}::sub]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65
     Visibility: public -/
 def SharedAScalar.Insts.CoreOpsArithSubScalarScalar.sub
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar.sub self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Sub<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for &'a curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 61:8-66:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 61:8-66:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65 -/
 @[reducible]
 def SharedAScalar.Insts.CoreOpsArithSubScalarScalar : core.ops.arith.Sub
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61250,14 +61963,14 @@ def SharedAScalar.Insts.CoreOpsArithSubScalarScalar : core.ops.arith.Sub
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Sub<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::sub]:
-    Source: 'curve25519-dalek/src/macros.rs', lines 70:12-72:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65
+    Source: 'curve25519-dalek/src/macros.rs', lines 70:12-72:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithSubScalarScalar.sub
   (self : scalar.Scalar) (rhs : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithSubSharedAScalarScalar.sub self rhs
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Sub<curve25519_dalek::scalar::Scalar, curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/macros.rs', lines 68:8-73:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 366:0-366:65 -/
+    Source: 'curve25519-dalek/src/macros.rs', lines 68:8-73:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 369:0-369:65 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithSubScalarScalar : core.ops.arith.Sub
   scalar.Scalar scalar.Scalar scalar.Scalar := {
@@ -61265,7 +61978,7 @@ def scalar.Scalar.Insts.CoreOpsArithSubScalarScalar : core.ops.arith.Sub
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}::neg::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 371:4-375:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 374:4-378:5
     Visibility: public -/
 def scalar.NegShared0ScalarScalar.neg.«32bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61281,7 +61994,7 @@ def scalar.NegShared0ScalarScalar.neg.«32bit-notables»
   scalar.Scalar29.pack s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}::neg::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 371:4-375:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 374:4-378:5
     Visibility: public -/
 def scalar.NegShared0ScalarScalar.neg.«32bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61297,7 +62010,7 @@ def scalar.NegShared0ScalarScalar.neg.«32bit-tables»
   scalar.Scalar29.pack s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}::neg::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 371:4-375:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 374:4-378:5
     Visibility: public -/
 def scalar.NegShared0ScalarScalar.neg.«64bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61313,7 +62026,7 @@ def scalar.NegShared0ScalarScalar.neg.«64bit-notables»
   scalar.Scalar52.pack s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}::neg::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 371:4-375:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 374:4-378:5
     Visibility: public -/
 def scalar.NegShared0ScalarScalar.neg.«64bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61329,7 +62042,7 @@ def scalar.NegShared0ScalarScalar.neg.«64bit-tables»
   scalar.Scalar52.pack s1
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}::neg]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 371:4-375:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 374:4-378:5
     Visibility: public -/
 def Shared0Scalar.Insts.CoreOpsArithNegScalar.neg
   (s : scalar.Scalar) : Result scalar.Scalar := do
@@ -61345,7 +62058,7 @@ def Shared0Scalar.Insts.CoreOpsArithNegScalar.neg
       else scalar.NegShared0ScalarScalar.neg.«32bit-notables» s
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for &'_0 curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 368:0-376:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 371:0-379:1 -/
 @[reducible]
 def Shared0Scalar.Insts.CoreOpsArithNegScalar : core.ops.arith.Neg
   scalar.Scalar scalar.Scalar := {
@@ -61353,14 +62066,14 @@ def Shared0Scalar.Insts.CoreOpsArithNegScalar : core.ops.arith.Neg
 }
 
 /-- [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}::neg]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 380:4-382:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 383:4-385:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreOpsArithNegScalar.neg
   (self : scalar.Scalar) : Result scalar.Scalar := do
   Shared0Scalar.Insts.CoreOpsArithNegScalar.neg self
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::ops::arith::Neg<curve25519_dalek::scalar::Scalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 378:0-383:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 381:0-386:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreOpsArithNegScalar : core.ops.arith.Neg
   scalar.Scalar scalar.Scalar := {
@@ -61368,7 +62081,7 @@ def scalar.Scalar.Insts.CoreOpsArithNegScalar : core.ops.arith.Neg
 }
 
 /-- [curve25519_dalek::scalar::{impl subtle::ConditionallySelectable for curve25519_dalek::scalar::Scalar}::conditional_select]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 389:8-391:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 392:8-394:9
     Visibility: public -/
 @[rust_loop_body]
 def
@@ -61391,7 +62104,7 @@ def
     ok (cont (iter1, a1))
 
 /-- [curve25519_dalek::scalar::{impl subtle::ConditionallySelectable for curve25519_dalek::scalar::Scalar}::conditional_select]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 389:8-391:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 392:8-394:9
     Visibility: public -/
 @[rust_loop]
 def scalar.Scalar.Insts.SubtleConditionallySelectable.conditional_select_loop
@@ -61407,7 +62120,7 @@ def scalar.Scalar.Insts.SubtleConditionallySelectable.conditional_select_loop
     (iter, bytes)
 
 /-- [curve25519_dalek::scalar::{impl subtle::ConditionallySelectable for curve25519_dalek::scalar::Scalar}::conditional_select]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 386:4-393:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 389:4-396:5
     Visibility: public -/
 def scalar.Scalar.Insts.SubtleConditionallySelectable.conditional_select
   (a : scalar.Scalar) (b : scalar.Scalar) (choice : subtle.Choice) :
@@ -61420,7 +62133,7 @@ def scalar.Scalar.Insts.SubtleConditionallySelectable.conditional_select
   ok { bytes := bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl subtle::ConditionallySelectable for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 385:0-394:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 388:0-397:1 -/
 @[reducible]
 impl_def scalar.Scalar.Insts.SubtleConditionallySelectable :
   subtle.ConditionallySelectable scalar.Scalar := {
@@ -61435,7 +62148,7 @@ impl_def scalar.Scalar.Insts.SubtleConditionallySelectable :
 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::ONE]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 571:4-576:6
+    Source: 'curve25519-dalek/src/scalar.rs', lines 613:4-618:6
     Visibility: public -/
 @[global_simps, irreducible]
 def scalar.Scalar.ONE : scalar.Scalar :=
@@ -61449,7 +62162,7 @@ def scalar.Scalar.ONE : scalar.Scalar :=
   }
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Product<T> for curve25519_dalek::scalar::Scalar}::product]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 465:8-467:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 468:8-470:9
     Visibility: public -/
 @[rust_loop_body]
 def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product_loop.body
@@ -61468,7 +62181,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product_loop.body
     ok (cont (iter1, acc1))
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Product<T> for curve25519_dalek::scalar::Scalar}::product]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 465:8-467:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 468:8-470:9
     Visibility: public -/
 @[rust_loop]
 def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product_loop
@@ -61485,7 +62198,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product_loop
     (iter, acc)
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Product<T> for curve25519_dalek::scalar::Scalar}::product]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 460:4-469:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 463:4-472:5
     Visibility: public -/
 @[reducible]
 def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product
@@ -61499,7 +62212,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumProduct.product
     scalar.Scalar.ONE
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::iter::traits::accum::Product<T> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 456:0-470:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 459:0-473:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreIterTraitsAccumProduct {T : Type _}
   (coreborrowBorrowTScalarInst : core.borrow.Borrow T scalar.Scalar) :
@@ -61511,7 +62224,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumProduct {T : Type _}
 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::ZERO]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 568:4-568:53
+    Source: 'curve25519-dalek/src/scalar.rs', lines 610:4-610:53
     Visibility: public -/
 @[global_simps, irreducible]
 def scalar.Scalar.ZERO : scalar.Scalar :=
@@ -61519,7 +62232,7 @@ def scalar.Scalar.ZERO : scalar.Scalar :=
   { bytes := a }
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Sum<T> for curve25519_dalek::scalar::Scalar}::sum]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 481:8-483:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 484:8-486:9
     Visibility: public -/
 @[rust_loop_body]
 def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum_loop.body
@@ -61538,7 +62251,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum_loop.body
     ok (cont (iter1, acc1))
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Sum<T> for curve25519_dalek::scalar::Scalar}::sum]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 481:8-483:9
+    Source: 'curve25519-dalek/src/scalar.rs', lines 484:8-486:9
     Visibility: public -/
 @[rust_loop]
 def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum_loop
@@ -61555,7 +62268,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum_loop
     (iter, acc)
 
 /-- [curve25519_dalek::scalar::{impl core::iter::traits::accum::Sum<T> for curve25519_dalek::scalar::Scalar}::sum]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 476:4-485:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 479:4-488:5
     Visibility: public -/
 @[reducible]
 def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum
@@ -61569,7 +62282,7 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumSum.sum
     scalar.Scalar.ZERO
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::iter::traits::accum::Sum<T> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 472:0-486:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 475:0-489:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreIterTraitsAccumSum {T : Type _}
   (coreborrowBorrowTScalarInst : core.borrow.Borrow T scalar.Scalar) :
@@ -61581,13 +62294,13 @@ def scalar.Scalar.Insts.CoreIterTraitsAccumSum {T : Type _}
 }
 
 /-- [curve25519_dalek::scalar::{impl core::default::Default for curve25519_dalek::scalar::Scalar}::default]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 489:4-491:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 492:4-494:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreDefaultDefault.default : Result scalar.Scalar := do
   ok scalar.Scalar.ZERO
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::default::Default for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 488:0-492:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 491:0-495:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreDefaultDefault : core.default.Default scalar.Scalar
   := {
@@ -61595,7 +62308,7 @@ def scalar.Scalar.Insts.CoreDefaultDefault : core.default.Default scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u8> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 495:4-499:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 498:4-502:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromU8.from
   (x : Std.U8) : Result scalar.Scalar := do
@@ -61604,7 +62317,7 @@ def scalar.Scalar.Insts.CoreConvertFromU8.from
   ok { bytes := s_bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u8> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 494:0-500:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 497:0-503:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromU8 : core.convert.From scalar.Scalar
   Std.U8 := {
@@ -61612,7 +62325,7 @@ def scalar.Scalar.Insts.CoreConvertFromU8 : core.convert.From scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u16> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 503:4-508:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 506:4-511:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromU16.from
   (x : Std.U16) : Result scalar.Scalar := do
@@ -61630,7 +62343,7 @@ def scalar.Scalar.Insts.CoreConvertFromU16.from
   ok { bytes := s_bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u16> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 502:0-509:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 505:0-512:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromU16 : core.convert.From scalar.Scalar
   Std.U16 := {
@@ -61638,7 +62351,7 @@ def scalar.Scalar.Insts.CoreConvertFromU16 : core.convert.From scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u32> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 512:4-517:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 515:4-520:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromU32.from
   (x : Std.U32) : Result scalar.Scalar := do
@@ -61656,7 +62369,7 @@ def scalar.Scalar.Insts.CoreConvertFromU32.from
   ok { bytes := s_bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u32> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 511:0-518:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 514:0-521:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromU32 : core.convert.From scalar.Scalar
   Std.U32 := {
@@ -61664,7 +62377,7 @@ def scalar.Scalar.Insts.CoreConvertFromU32 : core.convert.From scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u64> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 542:4-547:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 545:4-550:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromU64.from
   (x : Std.U64) : Result scalar.Scalar := do
@@ -61682,7 +62395,7 @@ def scalar.Scalar.Insts.CoreConvertFromU64.from
   ok { bytes := s_bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u64> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 520:0-548:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 523:0-551:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromU64 : core.convert.From scalar.Scalar
   Std.U64 := {
@@ -61690,7 +62403,7 @@ def scalar.Scalar.Insts.CoreConvertFromU64 : core.convert.From scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u128> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 551:4-556:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 554:4-559:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromU128.from
   (x : Std.U128) : Result scalar.Scalar := do
@@ -61708,7 +62421,7 @@ def scalar.Scalar.Insts.CoreConvertFromU128.from
   ok { bytes := s_bytes1 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u128> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 550:0-557:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 553:0-560:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromU128 : core.convert.From scalar.Scalar
   Std.U128 := {
@@ -61716,7 +62429,7 @@ def scalar.Scalar.Insts.CoreConvertFromU128 : core.convert.From scalar.Scalar
 }
 
 /-- [curve25519_dalek::scalar::{impl zeroize::Zeroize for curve25519_dalek::scalar::Scalar}::zeroize]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 561:4-563:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 570:4-572:5
     Visibility: public -/
 def scalar.Scalar.Insts.ZeroizeZeroize.zeroize
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61726,21 +62439,109 @@ def scalar.Scalar.Insts.ZeroizeZeroize.zeroize
   ok { bytes := a }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl zeroize::Zeroize for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 560:0-564:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 569:0-573:1 -/
 @[reducible]
 def scalar.Scalar.Insts.ZeroizeZeroize : zeroize.Zeroize scalar.Scalar := {
   zeroize := scalar.Scalar.Insts.ZeroizeZeroize.zeroize
 }
 
-/-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::to_bytes]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 693:4-695:5
+/-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::from_positive_i256]:
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1529:4-1556:5 -/
+def scalar.HalfWidthScalar.from_positive_i256
+  (val : scalar.heea.I256) : Result scalar.HalfWidthScalar := do
+  let b ←
+    core.cmp.impls.PartialOrdShared.ge
+      scalar.heea.I256.Insts.CoreCmpPartialOrdI256 val scalar.heea.I256.ZERO
+  massert b
+  let bytes ← scalar.heea.I256.to_le_bytes val
+  let i ← Array.index_usize bytes 16#usize
+  let i1 ← Array.index_usize bytes 17#usize
+  let i2 ← lift (i ||| i1)
+  let i3 ← Array.index_usize bytes 18#usize
+  let i4 ← lift (i2 ||| i3)
+  let i5 ← Array.index_usize bytes 19#usize
+  let i6 ← lift (i4 ||| i5)
+  let i7 ← Array.index_usize bytes 20#usize
+  let i8 ← lift (i6 ||| i7)
+  let i9 ← Array.index_usize bytes 21#usize
+  let i10 ← lift (i8 ||| i9)
+  let i11 ← Array.index_usize bytes 22#usize
+  let i12 ← lift (i10 ||| i11)
+  let i13 ← Array.index_usize bytes 23#usize
+  let i14 ← lift (i12 ||| i13)
+  let i15 ← Array.index_usize bytes 24#usize
+  let i16 ← lift (i14 ||| i15)
+  let i17 ← Array.index_usize bytes 25#usize
+  let i18 ← lift (i16 ||| i17)
+  let i19 ← Array.index_usize bytes 26#usize
+  let i20 ← lift (i18 ||| i19)
+  let i21 ← Array.index_usize bytes 27#usize
+  let i22 ← lift (i20 ||| i21)
+  let i23 ← Array.index_usize bytes 28#usize
+  let i24 ← lift (i22 ||| i23)
+  let i25 ← Array.index_usize bytes 29#usize
+  let i26 ← lift (i24 ||| i25)
+  let i27 ← Array.index_usize bytes 30#usize
+  let i28 ← lift (i26 ||| i27)
+  let i29 ← Array.index_usize bytes 31#usize
+  let i30 ← lift (i28 ||| i29)
+  massert (i30 = 0#u8)
+  let lo := Array.repeat 16#usize 0#u8
+  let (s, to_slice_mut_back) ← lift (Array.to_slice_mut lo)
+  let s1 ←
+    core.array.Array.index (core.ops.index.IndexSlice
+      (core.slice.index.SliceIndexRangeToUsizeSlice Std.U8)) bytes
+      { «end» := 16#usize }
+  let s2 ← core.slice.Slice.copy_from_slice core.marker.CopyU8 s s1
+  let lo1 := to_slice_mut_back s2
+  scalar.HalfWidthScalar.from_bytes lo1
+
+/-- [curve25519_dalek::scalar::{impl curve25519_dalek::traits::HEEADecomposition for curve25519_dalek::scalar::Scalar}::heea_decompose]:
+    Source: 'curve25519-dalek/src/scalar.rs', lines 582:4-605:5
     Visibility: public -/
-def scalar.Scalar.to_bytes
-  (self : scalar.Scalar) : Result (Array Std.U8 32#usize) := do
-  ok self.bytes
+def scalar.Scalar.Insts.Curve25519_dalekTraitsHEEADecomposition.heea_decompose
+  (self : scalar.Scalar) :
+  Result (scalar.HalfWidthScalar × scalar.HalfWidthScalar × Bool)
+  := do
+  let v ←
+    core.convert.IntoFrom.into
+      scalar.heea.I256.Insts.CoreConvertFromShared0Scalar self
+  let (rho_i, tau_i) ← scalar.heea.curve25519_heea_vartime v
+  let b ←
+    core.cmp.PartialOrd.lt.trait_default
+      scalar.heea.I256.Insts.CoreCmpPartialOrdI256 rho_i scalar.heea.I256.ZERO
+  let (rho_i1, flip_h) ←
+    if b
+    then
+      do
+      let rho_i2 ← scalar.heea.I256.Insts.CoreOpsArithNegI256.neg rho_i
+      ok (rho_i2, ¬ false)
+    else ok (rho_i, false)
+  let b1 ←
+    core.cmp.PartialOrd.lt.trait_default
+      scalar.heea.I256.Insts.CoreCmpPartialOrdI256 tau_i scalar.heea.I256.ZERO
+  let (tau_i1, flip_h1) ←
+    if b1
+    then
+      do
+      let tau_i2 ← scalar.heea.I256.Insts.CoreOpsArithNegI256.neg tau_i
+      ok (tau_i2, ¬ flip_h)
+    else ok (tau_i, flip_h)
+  let rho ← scalar.HalfWidthScalar.from_positive_i256 rho_i1
+  let tau ← scalar.HalfWidthScalar.from_positive_i256 tau_i1
+  ok (rho, tau, flip_h1)
+
+/-- Trait implementation: [curve25519_dalek::scalar::{impl curve25519_dalek::traits::HEEADecomposition for curve25519_dalek::scalar::Scalar}]
+    Source: 'curve25519-dalek/src/scalar.rs', lines 575:0-606:1 -/
+@[reducible]
+def scalar.Scalar.Insts.Curve25519_dalekTraitsHEEADecomposition :
+  traits.HEEADecomposition scalar.Scalar := {
+  heea_decompose :=
+    scalar.Scalar.Insts.Curve25519_dalekTraitsHEEADecomposition.heea_decompose
+}
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::montgomery_invert::square_multiply]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1206:12-1208:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1248:12-1250:13 -/
 @[rust_loop_body]
 def scalar.Scalar52.montgomery_invert.square_multiply_loop.body
   (iter : core.ops.range.Range Std.Usize)
@@ -61757,7 +62558,7 @@ def scalar.Scalar52.montgomery_invert.square_multiply_loop.body
     ok (cont (iter1, y1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::montgomery_invert::square_multiply]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1206:12-1208:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1248:12-1250:13 -/
 @[rust_loop]
 def scalar.Scalar52.montgomery_invert.square_multiply_loop
   (iter : core.ops.range.Range Std.Usize)
@@ -61770,7 +62571,7 @@ def scalar.Scalar52.montgomery_invert.square_multiply_loop
     (iter, y)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::montgomery_invert::square_multiply]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:8-1210:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1247:8-1252:9 -/
 def scalar.Scalar52.montgomery_invert.square_multiply
   (y : backend.serial.u64.scalar.Scalar52) (squarings : Std.Usize)
   (x : backend.serial.u64.scalar.Scalar52) :
@@ -61782,7 +62583,7 @@ def scalar.Scalar52.montgomery_invert.square_multiply
   backend.serial.u64.scalar.Scalar52.montgomery_mul y1 x
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::montgomery_invert]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1188:4-1241:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1230:4-1283:5
     Visibility: public -/
 def scalar.Scalar52.montgomery_invert
   (self : backend.serial.u64.scalar.Scalar52) :
@@ -61838,7 +62639,7 @@ def scalar.Scalar52.montgomery_invert
   scalar.Scalar52.montgomery_invert.square_multiply y26 i9 _11
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u64::scalar::Scalar52}::invert]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1244:4-1246:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1286:4-1288:5
     Visibility: public -/
 def scalar.Scalar52.invert
   (self : backend.serial.u64.scalar.Scalar52) :
@@ -61849,7 +62650,7 @@ def scalar.Scalar52.invert
   backend.serial.u64.scalar.Scalar52.from_montgomery s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 749:4-751:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 791:4-793:5
     Visibility: public -/
 def scalar.Scalar.invert.«64bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61858,7 +62659,7 @@ def scalar.Scalar.invert.«64bit-tables»
   scalar.Scalar52.pack s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 749:4-751:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 791:4-793:5
     Visibility: public -/
 def scalar.Scalar.invert.«64bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61867,7 +62668,7 @@ def scalar.Scalar.invert.«64bit-notables»
   scalar.Scalar52.pack s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::montgomery_invert::square_multiply]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1206:12-1208:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1248:12-1250:13 -/
 @[rust_loop_body]
 def scalar.Scalar29.montgomery_invert.square_multiply_loop.body
   (iter : core.ops.range.Range Std.Usize)
@@ -61884,7 +62685,7 @@ def scalar.Scalar29.montgomery_invert.square_multiply_loop.body
     ok (cont (iter1, y1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::montgomery_invert::square_multiply]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1206:12-1208:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1248:12-1250:13 -/
 @[rust_loop]
 def scalar.Scalar29.montgomery_invert.square_multiply_loop
   (iter : core.ops.range.Range Std.Usize)
@@ -61897,7 +62698,7 @@ def scalar.Scalar29.montgomery_invert.square_multiply_loop
     (iter, y)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::montgomery_invert::square_multiply]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1205:8-1210:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1247:8-1252:9 -/
 def scalar.Scalar29.montgomery_invert.square_multiply
   (y : backend.serial.u32.scalar.Scalar29) (squarings : Std.Usize)
   (x : backend.serial.u32.scalar.Scalar29) :
@@ -61909,7 +62710,7 @@ def scalar.Scalar29.montgomery_invert.square_multiply
   backend.serial.u32.scalar.Scalar29.montgomery_mul y1 x
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::montgomery_invert]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1188:4-1241:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1230:4-1283:5
     Visibility: public -/
 def scalar.Scalar29.montgomery_invert
   (self : backend.serial.u32.scalar.Scalar29) :
@@ -61965,7 +62766,7 @@ def scalar.Scalar29.montgomery_invert
   scalar.Scalar29.montgomery_invert.square_multiply y26 i9 _11
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::backend::serial::u32::scalar::Scalar29}::invert]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1244:4-1246:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1286:4-1288:5
     Visibility: public -/
 def scalar.Scalar29.invert
   (self : backend.serial.u32.scalar.Scalar29) :
@@ -61976,7 +62777,7 @@ def scalar.Scalar29.invert
   backend.serial.u32.scalar.Scalar29.from_montgomery s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 749:4-751:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 791:4-793:5
     Visibility: public -/
 def scalar.Scalar.invert.«32bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61985,7 +62786,7 @@ def scalar.Scalar.invert.«32bit-tables»
   scalar.Scalar29.pack s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 749:4-751:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 791:4-793:5
     Visibility: public -/
 def scalar.Scalar.invert.«32bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -61994,7 +62795,7 @@ def scalar.Scalar.invert.«32bit-notables»
   scalar.Scalar29.pack s1
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 749:4-751:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 791:4-793:5
     Visibility: public -/
 def scalar.Scalar.invert (s : scalar.Scalar) : Result scalar.Scalar := do
   let tgt ← get_target
@@ -62009,7 +62810,7 @@ def scalar.Scalar.invert (s : scalar.Scalar) : Result scalar.Scalar := do
       else scalar.Scalar.invert.«32bit-notables» s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-tables]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«64bit-tables_loop0».body
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62035,7 +62836,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-tables_loop0».body
     ok (cont (iter1, s2, s, acc1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-tables]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«64bit-tables_loop0»
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62051,7 +62852,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-tables_loop0»
     (iter, inputs, scratch, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-tables]: loop body 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«64bit-tables_loop1».body
   (scratch : Slice backend.serial.u64.scalar.Scalar52)
@@ -62078,7 +62879,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-tables_loop1».body
     ok (cont (iter1, s2, tmp))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-tables]: loop 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«64bit-tables_loop1»
   (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
@@ -62094,7 +62895,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-tables_loop1»
     (iter, inputs, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 821:4-869:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 863:4-911:5 -/
 def scalar.Scalar.invert_batch_internal.«64bit-tables»
   (inputs : Slice scalar.Scalar)
   (scratch : Slice backend.serial.u64.scalar.Scalar52) :
@@ -62133,7 +62934,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-tables»
   ok (ret, inputs2, scratch2)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 789:4-795:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 831:4-837:5
     Visibility: public -/
 def scalar.Scalar.invert_batch.«64bit-tables»
   {N : Std.Usize} (inputs : Array scalar.Scalar N) :
@@ -62150,7 +62951,7 @@ def scalar.Scalar.invert_batch.«64bit-tables»
   ok (s3, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-notables]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«64bit-notables_loop0».body
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62176,7 +62977,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-notables_loop0».body
     ok (cont (iter1, s2, s, acc1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-notables]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«64bit-notables_loop0»
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62192,7 +62993,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-notables_loop0»
     (iter, inputs, scratch, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-notables]: loop body 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«64bit-notables_loop1».body
   (scratch : Slice backend.serial.u64.scalar.Scalar52)
@@ -62219,7 +63020,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-notables_loop1».body
     ok (cont (iter1, s2, tmp))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-notables]: loop 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«64bit-notables_loop1»
   (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
@@ -62235,7 +63036,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-notables_loop1»
     (iter, inputs, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 821:4-869:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 863:4-911:5 -/
 def scalar.Scalar.invert_batch_internal.«64bit-notables»
   (inputs : Slice scalar.Scalar)
   (scratch : Slice backend.serial.u64.scalar.Scalar52) :
@@ -62274,7 +63075,7 @@ def scalar.Scalar.invert_batch_internal.«64bit-notables»
   ok (ret, inputs2, scratch2)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 789:4-795:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 831:4-837:5
     Visibility: public -/
 def scalar.Scalar.invert_batch.«64bit-notables»
   {N : Std.Usize} (inputs : Array scalar.Scalar N) :
@@ -62291,7 +63092,7 @@ def scalar.Scalar.invert_batch.«64bit-notables»
   ok (s3, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-tables]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«32bit-tables_loop0».body
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62317,7 +63118,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-tables_loop0».body
     ok (cont (iter1, s2, s, acc1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-tables]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«32bit-tables_loop0»
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62333,7 +63134,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-tables_loop0»
     (iter, inputs, scratch, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-tables]: loop body 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«32bit-tables_loop1».body
   (scratch : Slice backend.serial.u32.scalar.Scalar29)
@@ -62360,7 +63161,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-tables_loop1».body
     ok (cont (iter1, s2, tmp))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-tables]: loop 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«32bit-tables_loop1»
   (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
@@ -62376,7 +63177,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-tables_loop1»
     (iter, inputs, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 821:4-869:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 863:4-911:5 -/
 def scalar.Scalar.invert_batch_internal.«32bit-tables»
   (inputs : Slice scalar.Scalar)
   (scratch : Slice backend.serial.u32.scalar.Scalar29) :
@@ -62415,7 +63216,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-tables»
   ok (ret, inputs2, scratch2)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 789:4-795:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 831:4-837:5
     Visibility: public -/
 def scalar.Scalar.invert_batch.«32bit-tables»
   {N : Std.Usize} (inputs : Array scalar.Scalar N) :
@@ -62432,7 +63233,7 @@ def scalar.Scalar.invert_batch.«32bit-tables»
   ok (s3, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-notables]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«32bit-notables_loop0».body
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62458,7 +63259,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-notables_loop0».body
     ok (cont (iter1, s2, s, acc1))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-notables]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 834:8-844:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 876:8-886:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«32bit-notables_loop0»
   (iter : core.ops.range.Range Std.Usize) (inputs : Slice scalar.Scalar)
@@ -62474,7 +63275,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-notables_loop0»
     (iter, inputs, scratch, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-notables]: loop body 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop_body]
 def scalar.Scalar.invert_batch_internal.«32bit-notables_loop1».body
   (scratch : Slice backend.serial.u32.scalar.Scalar29)
@@ -62501,7 +63302,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-notables_loop1».body
     ok (cont (iter1, s2, tmp))
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-notables]: loop 1:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 857:8-863:9 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 899:8-905:9 -/
 @[rust_loop]
 def scalar.Scalar.invert_batch_internal.«32bit-notables_loop1»
   (iter : core.iter.adapters.rev.Rev (core.ops.range.Range Std.Usize))
@@ -62517,7 +63318,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-notables_loop1»
     (iter, inputs, acc)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_internal::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 821:4-869:5 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 863:4-911:5 -/
 def scalar.Scalar.invert_batch_internal.«32bit-notables»
   (inputs : Slice scalar.Scalar)
   (scratch : Slice backend.serial.u32.scalar.Scalar29) :
@@ -62556,7 +63357,7 @@ def scalar.Scalar.invert_batch_internal.«32bit-notables»
   ok (ret, inputs2, scratch2)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 789:4-795:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 831:4-837:5
     Visibility: public -/
 def scalar.Scalar.invert_batch.«32bit-notables»
   {N : Std.Usize} (inputs : Array scalar.Scalar N) :
@@ -62573,7 +63374,7 @@ def scalar.Scalar.invert_batch.«32bit-notables»
   ok (s3, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 789:4-795:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 831:4-837:5
     Visibility: public -/
 def scalar.Scalar.invert_batch
   {N : Std.Usize} (a : Array scalar.Scalar N) :
@@ -62591,7 +63392,7 @@ def scalar.Scalar.invert_batch
       else scalar.Scalar.invert_batch.«32bit-notables» a
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_alloc::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 812:4-819:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 854:4-861:5
     Visibility: public -/
 def scalar.Scalar.invert_batch_alloc.«64bit-tables»
   (inputs : Slice scalar.Scalar) :
@@ -62609,7 +63410,7 @@ def scalar.Scalar.invert_batch_alloc.«64bit-tables»
   ok (s2, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_alloc::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 812:4-819:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 854:4-861:5
     Visibility: public -/
 def scalar.Scalar.invert_batch_alloc.«64bit-notables»
   (inputs : Slice scalar.Scalar) :
@@ -62627,7 +63428,7 @@ def scalar.Scalar.invert_batch_alloc.«64bit-notables»
   ok (s2, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_alloc::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 812:4-819:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 854:4-861:5
     Visibility: public -/
 def scalar.Scalar.invert_batch_alloc.«32bit-tables»
   (inputs : Slice scalar.Scalar) :
@@ -62645,7 +63446,7 @@ def scalar.Scalar.invert_batch_alloc.«32bit-tables»
   ok (s2, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_alloc::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 812:4-819:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 854:4-861:5
     Visibility: public -/
 def scalar.Scalar.invert_batch_alloc.«32bit-notables»
   (inputs : Slice scalar.Scalar) :
@@ -62663,7 +63464,7 @@ def scalar.Scalar.invert_batch_alloc.«32bit-notables»
   ok (s2, inputs1)
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::invert_batch_alloc]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 812:4-819:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 854:4-861:5
     Visibility: public -/
 def scalar.Scalar.invert_batch_alloc
   (s : Slice scalar.Scalar) :
@@ -62681,7 +63482,7 @@ def scalar.Scalar.invert_batch_alloc
       else scalar.Scalar.invert_batch_alloc.«32bit-notables» s
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::div_by_2::64bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 872:4-885:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 914:4-927:5
     Visibility: public -/
 def scalar.Scalar.div_by_2.«64bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -62698,7 +63499,7 @@ def scalar.Scalar.div_by_2.«64bit-tables»
   scalar.Scalar52.pack unpacked2
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::div_by_2::64bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 872:4-885:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 914:4-927:5
     Visibility: public -/
 def scalar.Scalar.div_by_2.«64bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -62715,7 +63516,7 @@ def scalar.Scalar.div_by_2.«64bit-notables»
   scalar.Scalar52.pack unpacked2
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::div_by_2::32bit-tables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 872:4-885:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 914:4-927:5
     Visibility: public -/
 def scalar.Scalar.div_by_2.«32bit-tables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -62732,7 +63533,7 @@ def scalar.Scalar.div_by_2.«32bit-tables»
   scalar.Scalar29.pack unpacked2
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::div_by_2::32bit-notables]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 872:4-885:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 914:4-927:5
     Visibility: public -/
 def scalar.Scalar.div_by_2.«32bit-notables»
   (self : scalar.Scalar) : Result scalar.Scalar := do
@@ -62749,7 +63550,7 @@ def scalar.Scalar.div_by_2.«32bit-notables»
   scalar.Scalar29.pack unpacked2
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::Scalar}::div_by_2]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 872:4-885:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 914:4-927:5
     Visibility: public -/
 def scalar.Scalar.div_by_2 (s : scalar.Scalar) : Result scalar.Scalar := do
   let tgt ← get_target
@@ -62764,14 +63565,14 @@ def scalar.Scalar.div_by_2 (s : scalar.Scalar) : Result scalar.Scalar := do
       else scalar.Scalar.div_by_2.«32bit-notables» s
 
 /-- [curve25519_dalek::scalar::{impl core::clone::Clone for curve25519_dalek::scalar::HalfWidthScalar}::clone]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:15-1427:20
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:15-1469:20
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreCloneClone.clone
   (self : scalar.HalfWidthScalar) : Result scalar.HalfWidthScalar := do
   ok self
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::clone::Clone for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:15-1427:20 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:15-1469:20 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreCloneClone : core.clone.Clone
   scalar.HalfWidthScalar := {
@@ -62779,7 +63580,7 @@ def scalar.HalfWidthScalar.Insts.CoreCloneClone : core.clone.Clone
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::marker::Copy for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:9-1427:13 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:9-1469:13 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreMarkerCopy : core.marker.Copy
   scalar.HalfWidthScalar := {
@@ -62787,7 +63588,7 @@ def scalar.HalfWidthScalar.Insts.CoreMarkerCopy : core.marker.Copy
 }
 
 /-- [curve25519_dalek::scalar::{impl core::default::Default for curve25519_dalek::scalar::HalfWidthScalar}::default]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:29-1427:36
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:29-1469:36
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreDefaultDefault.default
   : Result scalar.HalfWidthScalar := do
@@ -62795,7 +63596,7 @@ def scalar.HalfWidthScalar.Insts.CoreDefaultDefault.default
   ok s
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::default::Default for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:29-1427:36 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:29-1469:36 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreDefaultDefault : core.default.Default
   scalar.HalfWidthScalar := {
@@ -62803,14 +63604,14 @@ def scalar.HalfWidthScalar.Insts.CoreDefaultDefault : core.default.Default
 }
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::marker::StructuralPartialEq for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:42-1427:51 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:42-1469:51 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq scalar.HalfWidthScalar := {
 }
 
 /-- [curve25519_dalek::scalar::{impl core::cmp::PartialEq<curve25519_dalek::scalar::HalfWidthScalar> for curve25519_dalek::scalar::HalfWidthScalar}::eq]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:42-1427:51
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:42-1469:51
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreCmpPartialEqHalfWidthScalar.eq
   (self : scalar.HalfWidthScalar) (other : scalar.HalfWidthScalar) :
@@ -62819,7 +63620,7 @@ def scalar.HalfWidthScalar.Insts.CoreCmpPartialEqHalfWidthScalar.eq
   scalar.Scalar.Insts.CoreCmpPartialEqScalar.eq self other
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::cmp::PartialEq<curve25519_dalek::scalar::HalfWidthScalar> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1427:42-1427:51 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1469:42-1469:51 -/
 @[reducible]
 impl_def scalar.HalfWidthScalar.Insts.CoreCmpPartialEqHalfWidthScalar :
   core.cmp.PartialEq scalar.HalfWidthScalar scalar.HalfWidthScalar := {
@@ -62829,7 +63630,7 @@ impl_def scalar.HalfWidthScalar.Insts.CoreCmpPartialEqHalfWidthScalar :
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::TryFrom<curve25519_dalek::scalar::Scalar, ()> for curve25519_dalek::scalar::HalfWidthScalar}::try_from]: loop body 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1436:8-1442:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1478:8-1484:5
     Visibility: public -/
 @[rust_loop_body]
 def
@@ -62847,7 +63648,7 @@ def
     else ok (cont iter1)
 
 /-- [curve25519_dalek::scalar::{impl core::convert::TryFrom<curve25519_dalek::scalar::Scalar, ()> for curve25519_dalek::scalar::HalfWidthScalar}::try_from]: loop 0:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1436:8-1442:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1478:8-1484:5
     Visibility: public -/
 @[rust_loop]
 def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple.try_from_loop
@@ -62861,7 +63662,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple.try_from_loop
     iter
 
 /-- [curve25519_dalek::scalar::{impl core::convert::TryFrom<curve25519_dalek::scalar::Scalar, ()> for curve25519_dalek::scalar::HalfWidthScalar}::try_from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1435:4-1442:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1477:4-1484:5
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple.try_from
   (value : scalar.Scalar) :
@@ -62876,7 +63677,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple.try_from
     value.bytes
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::TryFrom<curve25519_dalek::scalar::Scalar, ()> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1430:0-1443:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1472:0-1485:1 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple :
   core.convert.TryFrom scalar.HalfWidthScalar scalar.Scalar Unit := {
@@ -62885,26 +63686,26 @@ def scalar.HalfWidthScalar.Insts.CoreConvertTryFromScalarTuple :
 }
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::ZERO]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1447:4-1447:46
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1489:4-1489:46
     Visibility: public -/
 @[global_simps, irreducible]
 def scalar.HalfWidthScalar.ZERO : scalar.HalfWidthScalar := scalar.Scalar.ZERO
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::ONE]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1450:4-1450:44
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1492:4-1492:44
     Visibility: public -/
 @[global_simps, irreducible]
 def scalar.HalfWidthScalar.ONE : scalar.HalfWidthScalar := scalar.Scalar.ONE
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::as_scalar]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1468:4-1470:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1510:4-1512:5
     Visibility: public -/
 def scalar.HalfWidthScalar.as_scalar
   (self : scalar.HalfWidthScalar) : Result scalar.Scalar := do
   ok self
 
 /-- [curve25519_dalek::scalar::{curve25519_dalek::scalar::HalfWidthScalar}::to_bytes]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1473:4-1477:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1515:4-1519:5
     Visibility: public -/
 def scalar.HalfWidthScalar.to_bytes
   (self : scalar.HalfWidthScalar) : Result (Array Std.U8 16#usize) := do
@@ -62918,14 +63719,14 @@ def scalar.HalfWidthScalar.to_bytes
   ok (to_slice_mut_back s2)
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<curve25519_dalek::scalar::HalfWidthScalar> for curve25519_dalek::scalar::Scalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1505:4-1507:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1578:4-1580:5
     Visibility: public -/
 def scalar.Scalar.Insts.CoreConvertFromHalfWidthScalar.from
   (x : scalar.HalfWidthScalar) : Result scalar.Scalar := do
   ok x
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<curve25519_dalek::scalar::HalfWidthScalar> for curve25519_dalek::scalar::Scalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1504:0-1508:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1577:0-1581:1 -/
 @[reducible]
 def scalar.Scalar.Insts.CoreConvertFromHalfWidthScalar : core.convert.From
   scalar.Scalar scalar.HalfWidthScalar := {
@@ -62933,7 +63734,7 @@ def scalar.Scalar.Insts.CoreConvertFromHalfWidthScalar : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u8> for curve25519_dalek::scalar::HalfWidthScalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1513:12-1518:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1586:12-1591:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU8.from
   (x : Std.U8) : Result scalar.HalfWidthScalar := do
@@ -62951,7 +63752,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU8.from
   scalar.HalfWidthScalar.from_bytes bytes1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u8> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1512:8-1519:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1585:8-1592:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU8 : core.convert.From
   scalar.HalfWidthScalar Std.U8 := {
@@ -62959,7 +63760,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU8 : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u16> for curve25519_dalek::scalar::HalfWidthScalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1513:12-1518:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1586:12-1591:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU16.from
   (x : Std.U16) : Result scalar.HalfWidthScalar := do
@@ -62977,7 +63778,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU16.from
   scalar.HalfWidthScalar.from_bytes bytes1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u16> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1512:8-1519:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1585:8-1592:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU16 : core.convert.From
   scalar.HalfWidthScalar Std.U16 := {
@@ -62985,7 +63786,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU16 : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u32> for curve25519_dalek::scalar::HalfWidthScalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1513:12-1518:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1586:12-1591:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU32.from
   (x : Std.U32) : Result scalar.HalfWidthScalar := do
@@ -63003,7 +63804,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU32.from
   scalar.HalfWidthScalar.from_bytes bytes1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u32> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1512:8-1519:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1585:8-1592:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU32 : core.convert.From
   scalar.HalfWidthScalar Std.U32 := {
@@ -63011,7 +63812,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU32 : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u64> for curve25519_dalek::scalar::HalfWidthScalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1513:12-1518:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1586:12-1591:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU64.from
   (x : Std.U64) : Result scalar.HalfWidthScalar := do
@@ -63029,7 +63830,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU64.from
   scalar.HalfWidthScalar.from_bytes bytes1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u64> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1512:8-1519:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1585:8-1592:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU64 : core.convert.From
   scalar.HalfWidthScalar Std.U64 := {
@@ -63037,7 +63838,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU64 : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl core::convert::From<u128> for curve25519_dalek::scalar::HalfWidthScalar}::from]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1513:12-1518:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1586:12-1591:13; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU128.from
   (x : Std.U128) : Result scalar.HalfWidthScalar := do
@@ -63055,7 +63856,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU128.from
   scalar.HalfWidthScalar.from_bytes bytes1
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl core::convert::From<u128> for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1512:8-1519:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1523:0-1523:66 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1585:8-1592:9; this code is generated from a macro invocation at: 'curve25519-dalek/src/scalar.rs', lines 1596:0-1596:66 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.CoreConvertFromU128 : core.convert.From
   scalar.HalfWidthScalar Std.U128 := {
@@ -63063,7 +63864,7 @@ def scalar.HalfWidthScalar.Insts.CoreConvertFromU128 : core.convert.From
 }
 
 /-- [curve25519_dalek::scalar::{impl zeroize::Zeroize for curve25519_dalek::scalar::HalfWidthScalar}::zeroize]:
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1527:4-1529:5
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1600:4-1602:5
     Visibility: public -/
 def scalar.HalfWidthScalar.Insts.ZeroizeZeroize.zeroize
   (self : scalar.HalfWidthScalar) : Result scalar.HalfWidthScalar := do
@@ -63071,7 +63872,7 @@ def scalar.HalfWidthScalar.Insts.ZeroizeZeroize.zeroize
   ok s
 
 /-- Trait implementation: [curve25519_dalek::scalar::{impl zeroize::Zeroize for curve25519_dalek::scalar::HalfWidthScalar}]
-    Source: 'curve25519-dalek/src/scalar.rs', lines 1526:0-1530:1 -/
+    Source: 'curve25519-dalek/src/scalar.rs', lines 1599:0-1603:1 -/
 @[reducible]
 def scalar.HalfWidthScalar.Insts.ZeroizeZeroize : zeroize.Zeroize
   scalar.HalfWidthScalar := {

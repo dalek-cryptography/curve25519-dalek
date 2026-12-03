@@ -53,6 +53,7 @@ charon_opts=(
     --exclude 'curve25519_dalek::backend::serial::u32::scalar::{impl core::fmt::Debug for _}'
     --exclude 'curve25519_dalek::montgomery::{impl core::fmt::Debug for _}'
     --exclude 'curve25519_dalek::scalar::{impl core::fmt::Debug for _}'
+    --exclude 'curve25519_dalek::scalar::heea::{impl core::fmt::Debug for _}'
     --exclude 'curve25519_dalek::ristretto::{impl core::fmt::Debug for _}'
     --exclude 'curve25519_dalek::edwards::{impl core::fmt::Debug for _}'
     --exclude 'curve25519_dalek::edwards::affine::{impl core::fmt::Debug for _}'

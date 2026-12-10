@@ -8,8 +8,10 @@ Entries are listed in reverse chronological order per undeprecated major series.
 
 # 3.x series
 
-## Unreleased
+## 3.1.0 - 2026-11-29
 
+* Security: Require `curve25519-dalek` 5.1.0, which fixes the AVX-512 IFMA backend returning invalid points for certain valid inputs (issue [#934](https://github.com/dalek-cryptography/curve25519-dalek/issues/934)). Thank you to [`tcp-raw`](https://github.com/tcp-raw) for the report.
+* Add `VerifyingKey::verify_consensus`, implementing the ZIP-215 validation rules ([#843](https://github.com/dalek-cryptography/curve25519-dalek/pull/843))
 * Enable `ed25519/zeroize` and `sha2/zeroize` from the `zeroize` feature ([#925](https://github.com/dalek-cryptography/curve25519-dalek/pull/925))
 
 ## 3.0.0 - 2026-07-06

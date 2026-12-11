@@ -157,7 +157,7 @@ theorem mul_128_128_256_spec (a1 : scalar.HalfWidthScalar)
     (h255 _ hhi) as ⟨n4, hv4, hd4, hn4⟩
   step as ⟨ri, hri_start, hri_end, hri_ex⟩
   step as ⟨iter, hiter⟩
-  have hmax : scalar.HEEA_MAX_INDEX = 129#usize := by unfold scalar.HEEA_MAX_INDEX; rfl
+  have hmax : scalar.heea.HEEA_MAX_INDEX = 129#usize := by unfold scalar.heea.HEEA_MAX_INDEX; rfl
   rw [hmax] at hri_end ⊢
   step with loop0_spec iter n1 n2 n3 n4 129#usize (by rw [hiter, hri_start]; rfl)
     (by rw [hiter, hri_end]; decide) (by rw [hiter, hri_ex]) (by decide)
@@ -305,7 +305,7 @@ theorem mul_128_128_256_spec (a1 : scalar.HalfWidthScalar)
     (h255 _ hhi) as ⟨n4, hv4, hd4, hn4⟩
   step as ⟨ri, hri_start, hri_end, hri_ex⟩
   step as ⟨iter, hiter⟩
-  have hmax : scalar.HEEA_MAX_INDEX = 129#usize := by unfold scalar.HEEA_MAX_INDEX; rfl
+  have hmax : scalar.heea.HEEA_MAX_INDEX = 129#usize := by unfold scalar.heea.HEEA_MAX_INDEX; rfl
   rw [hmax] at hri_end ⊢
   step with loop0_spec iter n1 n2 n3 n4 129#usize (by rw [hiter, hri_start]; rfl)
     (by rw [hiter, hri_end]; decide) (by rw [hiter, hri_ex]) (by decide)
@@ -449,7 +449,7 @@ theorem mul_128_128_256_spec (a1 : scalar.HalfWidthScalar)
     (h255 _ hhi) as ⟨n4, hv4, hd4, hn4⟩
   step as ⟨ri, hri_start, hri_end, hri_ex⟩
   step as ⟨iter, hiter⟩
-  have hmax : scalar.HEEA_MAX_INDEX = 129#usize := by unfold scalar.HEEA_MAX_INDEX; rfl
+  have hmax : scalar.heea.HEEA_MAX_INDEX = 129#usize := by unfold scalar.heea.HEEA_MAX_INDEX; rfl
   rw [hmax] at hri_end ⊢
   step with loop0_spec iter n1 n2 n3 n4 129#usize (by rw [hiter, hri_start]; rfl)
     (by rw [hiter, hri_end]; decide) (by rw [hiter, hri_ex]) (by decide)
@@ -598,7 +598,7 @@ theorem mul_128_128_256_spec (a1 : scalar.HalfWidthScalar)
     (h255 _ hhi) as ⟨n4, hv4, hd4, hn4⟩
   step as ⟨ri, hri_start, hri_end, hri_ex⟩
   step as ⟨iter, hiter⟩
-  have hmax : scalar.HEEA_MAX_INDEX = 129#usize := by unfold scalar.HEEA_MAX_INDEX; rfl
+  have hmax : scalar.heea.HEEA_MAX_INDEX = 129#usize := by unfold scalar.heea.HEEA_MAX_INDEX; rfl
   rw [hmax] at hri_end ⊢
   step with loop0_spec iter n1 n2 n3 n4 129#usize (by rw [hiter, hri_start]; rfl)
     (by rw [hiter, hri_end]; decide) (by rw [hiter, hri_ex]) (by decide)

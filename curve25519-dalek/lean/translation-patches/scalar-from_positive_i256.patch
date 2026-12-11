@@ -1,0 +1,35 @@
+Translation patch: HalfWidthScalar::from_positive_i256
+
+Change: in the `debug_assert!`, `bytes[16..].iter().all(|&byte| byte == 0)` becomes `bytes[16] | bytes[17] | … | bytes[31] == 0`.
+Why: Aeneas doesn't model `Iter::all`.
+Behaviour: identical. Both conditions hold iff bytes 16 to 31 are zero, and both are evaluated only inside the `debug_assert!`.
+
+diff --git a/curve25519-dalek/src/scalar.rs b/curve25519-dalek/src/scalar.rs
+index eab5618..1e0608f 100644
+--- a/curve25519-dalek/src/scalar.rs
++++ b/curve25519-dalek/src/scalar.rs
+@@ -1525,7 +1525,23 @@ impl HalfWidthScalar {
+         debug_assert!(val >= &I256::ZERO);
+         let bytes = val.to_le_bytes();
+         debug_assert!(
+-            bytes[16..].iter().all(|&byte| byte == 0),
++            bytes[16]
++                | bytes[17]
++                | bytes[18]
++                | bytes[19]
++                | bytes[20]
++                | bytes[21]
++                | bytes[22]
++                | bytes[23]
++                | bytes[24]
++                | bytes[25]
++                | bytes[26]
++                | bytes[27]
++                | bytes[28]
++                | bytes[29]
++                | bytes[30]
++                | bytes[31]
++                == 0,
+             "value must be less than 2^128"
+         );
+ 

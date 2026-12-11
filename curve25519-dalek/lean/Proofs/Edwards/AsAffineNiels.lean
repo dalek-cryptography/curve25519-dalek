@@ -1,7 +1,8 @@
 module
 public import Curve25519Dalek.Funs
 public import Proofs.Representation.Edwards
-public import Proofs.Field.Invert
+public import Proofs.Backend.Serial.U32.Field.InvertSafegcd
+public import Proofs.Backend.Serial.U64.Field.InvertSafegcd
 import Proofs.Backend.Serial.U64.Constants.EdwardsD2
 import Proofs.Helpers.Coords
 import Proofs.Helpers.ToField

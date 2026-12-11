@@ -7,7 +7,8 @@ import Mathlib.Algebra.Field.ZMod
 import Proofs.Backend.Serial.U64.Field.ConditionalAssign
 import Proofs.Backend.Serial.U64.Field.Mul
 import Proofs.Backend.Serial.U64.Field.One
-import Proofs.Field.Invert
+import Proofs.Backend.Serial.U32.Field.InvertSafegcd
+import Proofs.Backend.Serial.U64.Field.InvertSafegcd
 import Proofs.Field.IsZero
 import Proofs.Helpers.Field
 import Proofs.Helpers.Iterator

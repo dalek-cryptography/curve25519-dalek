@@ -45,6 +45,10 @@ major series.
 
 # 4.x series
 
+## 4.1.4 - 2026-12-26
+
+* Security backport: Fix the AVX-512 IFMA backend returning invalid points for certain valid inputs (issue [#934](https://github.com/dalek-cryptography/curve25519-dalek/issues/934); PR [#933](https://github.com/dalek-cryptography/curve25519-dalek/pull/933)). Thank you to [`tcp-raw`](https://github.com/tcp-raw) for the report.
+
 ## 4.2.0 [YANKED] - 2025-07-08
 
 NOTE: yanked because `hash_to_curve` was improperly implemented (#785)

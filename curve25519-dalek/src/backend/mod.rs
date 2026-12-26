@@ -51,6 +51,8 @@ enum BackendKind {
     Serial,
 }
 
+// `cpufeatures::new!` 0.2 expands to the deprecated `u8::max_value()`
+#[allow(deprecated)]
 #[inline]
 fn get_selected_backend() -> BackendKind {
     #[cfg(all(curve25519_dalek_backend = "simd", nightly))]

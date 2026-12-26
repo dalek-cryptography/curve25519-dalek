@@ -22,6 +22,8 @@
     all(curve25519_dalek_backend = "simd", nightly),
     feature(avx512_target_feature)
 )]
+// The above features are stable since 1.89, but older nightlies still need them
+#![cfg_attr(nightly, allow(stable_features))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(docsrs, doc(auto_cfg(hide(docsrs))))]
 //------------------------------------------------------------------------

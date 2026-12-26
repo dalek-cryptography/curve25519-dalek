@@ -5,6 +5,10 @@ major series.
 
 # 5.x series
 
+## 5.1.1 - 2026-12-26
+
+* Fix build of the AVX-512 backend when `precomputed-tables` is disabled ([#943](https://github.com/dalek-cryptography/curve25519-dalek/pull/943))
+
 ## 5.1.0 - 2026-11-29
 
 * Security: Fix the AVX-512 IFMA backend returning invalid points for certain valid inputs (issue [#934](https://github.com/dalek-cryptography/curve25519-dalek/issues/934); PR [#933](https://github.com/dalek-cryptography/curve25519-dalek/pull/933)). Thank you to [`tcp-raw`](https://github.com/tcp-raw) for the report.

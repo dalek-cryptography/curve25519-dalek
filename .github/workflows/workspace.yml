@@ -31,6 +31,11 @@ jobs:
       - run: cargo test --target ${{ matrix.target }} --no-default-features
       - run: cargo test --target ${{ matrix.target }}
       - run: cargo test --target ${{ matrix.target }} --all-features
+        env:
+          # The `asm` feature uses sha2-asm, whose 32-bit x86 code can't be linked into a
+          # position-independent executable
+          RUSTFLAGS: "-D warnings ${{ startsWith(matrix.target, 'i686') && '-C relocation-model=static' || '' }}"
+          RUSTDOCFLAGS: "${{ startsWith(matrix.target, 'i686') && '-C relocation-model=static' || '' }}"
 
   test-nightly:
     name: Test Nightly

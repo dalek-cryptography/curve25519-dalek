@@ -85,6 +85,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
+    # Resolve dependencies to versions that support our MSRV. The latest versions
+    # of some of them use edition 2024, which this version of clippy can't parse
+    - uses: dtolnay/rust-toolchain@stable
+    - run: cargo generate-lockfile
+      env:
+        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
     - uses: dtolnay/rust-toolchain@1.73.0
       with:
         components: clippy

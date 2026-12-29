@@ -258,7 +258,7 @@ impl FieldElement {
         assert!(bool::from(!acc.is_zero()));
 
         // Compute the inverse of all products
-        acc = acc.invert();
+        acc = acc.invert_safegcd();
 
         // Pass through the vector backwards to compute the inverses
         // in place
@@ -280,6 +280,9 @@ impl FieldElement {
     /// This function returns zero on input zero.
     #[rustfmt::skip] // keep alignment of explanatory comments
     #[allow(clippy::let_and_return)]
+    // The serial backends invert with `invert_safegcd`: this is what the tests compare it with,
+    // and what the fiat backends use.
+    #[allow(dead_code)]
     pub(crate) fn invert(&self) -> FieldElement {
         // The bits of p-2 = 2^255 -19 -2 are 11010111111...11.
         //
@@ -428,6 +431,19 @@ impl FieldElement {
     }
 }
 
+/// The fiat backends have no division steps: for them `invert_safegcd` and `div_safegcd` are
+/// the addition chain of `invert`.
+#[cfg(curve25519_dalek_backend = "fiat")]
+impl FieldElement {
+    pub(crate) fn invert_safegcd(&self) -> FieldElement {
+        self.invert()
+    }
+
+    pub(crate) fn div_safegcd(&self, rhs: &FieldElement) -> FieldElement {
+        self * &rhs.invert()
+    }
+}
+
 /// Hashes the concatenation of the elements of `msg` with domain separator equal to the
 /// concatenation of `domain_sep`. The output is an `outlen`-length slice into `buf`. Follows
 /// https://www.rfc-editor.org/rfc/rfc9380.html#section-5.3.1
@@ -568,6 +584,98 @@ mod test {
         let a = FieldElement::from_bytes(&A_BYTES);
         let asq = FieldElement::from_bytes(&ASQ_BYTES);
         assert_eq!(a.square2(), &asq + &asq);
+    }
+
+    #[test]
+    #[cfg(not(curve25519_dalek_backend = "fiat"))]
+    fn invert_safegcd_matches_invert() {
+        // the constant of the other tests, zero, one and minus one
+        let a = FieldElement::from_bytes(&A_BYTES);
+        assert_eq!(a.invert_safegcd(), FieldElement::from_bytes(&AINV_BYTES));
+        assert_eq!(FieldElement::ZERO.invert_safegcd(), FieldElement::ZERO);
+        assert_eq!(FieldElement::ONE.invert_safegcd(), FieldElement::ONE);
+        assert_eq!(
+            FieldElement::MINUS_ONE.invert_safegcd(),
+            FieldElement::MINUS_ONE
+        );
+    }
+
+    #[test]
+    #[cfg(not(curve25519_dalek_backend = "fiat"))]
+    fn invert_safegcd_small_and_powers_of_two() {
+        // the division steps end on `f = 1` or `f = -1`, and both signs must be covered:
+        // small values, powers of two and their neighbours, and their opposites
+        let a = FieldElement::from_bytes(&A_BYTES);
+        let two = &FieldElement::ONE + &FieldElement::ONE;
+        let mut x = FieldElement::ONE;
+        for _ in 0..256 {
+            for y in [x, -&x, &x + &FieldElement::ONE, &x - &FieldElement::ONE] {
+                assert_eq!(y.invert_safegcd(), y.invert());
+                assert_eq!(a.div_safegcd(&y), &a * &y.invert());
+            }
+            x = &x * &two;
+        }
+        let mut x = FieldElement::ZERO;
+        for _ in 0..1000 {
+            assert_eq!(x.invert_safegcd(), x.invert());
+            assert_eq!((-&x).invert_safegcd(), (-&x).invert());
+            x = &x + &FieldElement::ONE;
+        }
+    }
+
+    #[test]
+    #[cfg(not(curve25519_dalek_backend = "fiat"))]
+    fn div_safegcd_matches_mul_invert() {
+        let a = FieldElement::from_bytes(&A_BYTES);
+        assert_eq!(
+            FieldElement::ONE.div_safegcd(&a),
+            FieldElement::from_bytes(&AINV_BYTES)
+        );
+        assert_eq!(a.div_safegcd(&a), FieldElement::ONE);
+        assert_eq!(a.div_safegcd(&FieldElement::ONE), a);
+        assert_eq!(a.div_safegcd(&FieldElement::ZERO), FieldElement::ZERO);
+        assert_eq!(FieldElement::ZERO.div_safegcd(&a), FieldElement::ZERO);
+    }
+
+    #[cfg(not(curve25519_dalek_backend = "fiat"))]
+    proptest::proptest! {
+        /// `invert_safegcd` agrees with `invert` on any element, also with unreduced limbs.
+        #[test]
+        fn proptest_invert_safegcd_matches_invert(
+            bytes in proptest::array::uniform32(proptest::num::u8::ANY),
+        ) {
+            let a = FieldElement::from_bytes(&A_BYTES);
+            let y = FieldElement::from_bytes(&bytes);
+            // a sum of three elements: its limbs are not reduced, but stay below 2^54
+            let x = &(&y + &y) + &a;
+
+            proptest::prop_assert_eq!(y.invert_safegcd(), y.invert());
+            proptest::prop_assert_eq!(x.invert_safegcd(), x.invert());
+            if y != FieldElement::ZERO {
+                proptest::prop_assert_eq!(&y * &y.invert_safegcd(), FieldElement::ONE);
+            }
+        }
+
+        /// `div_safegcd` agrees with a multiplication by the inverse on any two elements, also
+        /// with unreduced limbs.
+        #[test]
+        fn proptest_div_safegcd_matches_mul_invert(
+            x_bytes in proptest::array::uniform32(proptest::num::u8::ANY),
+            y_bytes in proptest::array::uniform32(proptest::num::u8::ANY),
+        ) {
+            let a = FieldElement::from_bytes(&A_BYTES);
+            let x = FieldElement::from_bytes(&x_bytes);
+            let y = FieldElement::from_bytes(&y_bytes);
+            // sums of three elements: their limbs are not reduced, but stay below 2^54
+            let xs = &(&x + &x) + &a;
+            let ys = &(&y + &y) + &a;
+
+            proptest::prop_assert_eq!(x.div_safegcd(&y), &x * &y.invert());
+            proptest::prop_assert_eq!(xs.div_safegcd(&ys), &xs * &ys.invert());
+            if y != FieldElement::ZERO {
+                proptest::prop_assert_eq!(&x.div_safegcd(&y) * &y, x);
+            }
+        }
     }
 
     #[test]

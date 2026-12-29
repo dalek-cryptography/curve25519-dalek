@@ -15,6 +15,8 @@
 //! multiplication of two \\(32\\)-bit values to a \\(64\\)-bit result
 //! is constant-time on the target platform.
 
+pub mod safegcd;
+
 pub mod field;
 
 pub mod scalar;
